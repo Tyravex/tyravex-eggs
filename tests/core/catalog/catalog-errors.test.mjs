@@ -51,6 +51,7 @@ async function withFixture(run) {
     );
 
     try {
+        await cp(join(repo, 'artwork/minecraft/icons'), join(root, 'artwork/minecraft/icons'), { recursive: true });
         for (const file of files) {
             const destination = join(root, file);
 

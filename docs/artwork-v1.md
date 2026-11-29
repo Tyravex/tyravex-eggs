@@ -50,3 +50,9 @@ The downloader pins public DNS resolution, refuses redirects and encoded respons
 Imported choices use `EGG_SOURCE`/`PROFILE_SOURCE`; these are read-only and never overwrite manual `EGG`/`PROFILE` choices. The importer publishes all choices for one Egg atomically. Source assets are reusable by content hash.
 
 Reading the Egg artwork panel requires `egg:read` or `settings:read`; importing requires `egg:manage` or `settings:manage`. Existing library editing uses settings permissions. Source declarations grant no installation approval or RBAC privileges. No migration is needed.
+
+## Optional server icon gallery
+
+The optional artwork.icons array declares up to 32 choices with stable id, name and image (path and sha256). IDs must be unique. Each file follows the same pinned-commit, size and digest checks as the default artwork. The default artwork.icon remains separate for consumers that use a single icon. Older panels with strict artwork validation require the gallery-aware update before importing this Egg. Gallery choices do not create software profiles.
+
+Minecraft Vanilla 1.2.0 includes 20 distinct original 64x64 PNG icons. The classic grass block is the default. Two supplied sword files were byte-identical and are represented once. Users select a preview in Minecraft / MOTD and icon and explicitly apply it to server-icon.png while stopped. Egg updates never replace that service file.
