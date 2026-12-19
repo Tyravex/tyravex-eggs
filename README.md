@@ -24,6 +24,8 @@ npm run validate
 
 ## Service guides
 
+- [Minecraft engine recipes](docs/minecraft-engines-v2.md): Vanilla, Paper, Spigot, Purpur, Fabric, Forge and NeoForge; select game and loader/build versions in the panel.
+
 - [Application catalog and profiles](docs/eggs/profiles.md)
 - [Application index](applications.json): 17 projects with explicit availability and requirements.
 

@@ -16,6 +16,54 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/valheim-vanilla/egg.json"
+    },
+    {
+      "id": "tyravex.minecraft.java.paper",
+      "name": "Minecraft Java - Paper",
+      "description": "Minecraft Java Paper server with a pinned official installer, version selection and persistent service data.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-paper/egg.json"
+    },
+    {
+      "id": "tyravex.minecraft.java.spigot",
+      "name": "Minecraft Java - Spigot",
+      "description": "Minecraft Java Spigot server compiled from official BuildTools. Select the game version before installation.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-spigot/egg.json"
+    },
+    {
+      "id": "tyravex.minecraft.java.purpur",
+      "name": "Minecraft Java - Purpur",
+      "description": "Minecraft Java Purpur server with a pinned official installer, version selection and persistent service data.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-purpur/egg.json"
+    },
+    {
+      "id": "tyravex.minecraft.java.fabric",
+      "name": "Minecraft Java - Fabric",
+      "description": "Minecraft Java Fabric server with a pinned official installer, version selection and persistent service data.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-fabric/egg.json"
+    },
+    {
+      "id": "tyravex.minecraft.java.forge",
+      "name": "Minecraft Java - Forge",
+      "description": "Minecraft Java Forge server with a pinned official installer, version selection and persistent service data.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-forge/egg.json"
+    },
+    {
+      "id": "tyravex.minecraft.java.neoforge",
+      "name": "Minecraft Java - NeoForge",
+      "description": "Minecraft Java NeoForge server with a pinned official installer, version selection and persistent service data.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-neoforge/egg.json"
     }
   ]
 }
