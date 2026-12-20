@@ -15,8 +15,8 @@ const catalogPromise = loadCatalog();
 test('panel lists all registered Eggs', async () => {
     const result = listPanelEggs(await catalogPromise);
 
-    assert.equal(result.items.length, 14);
-    assert.equal(result.pagination.total, 14);
+    assert.equal(result.items.length, 16);
+    assert.equal(result.pagination.total, 16);
 });
 
 test('panel searches by Egg name', async () => {
@@ -24,7 +24,7 @@ test('panel searches by Egg name', async () => {
         query: 'minecraft'
     });
 
-    assert.equal(result.items.length, 7);
+    assert.equal(result.items.length, 9);
     assert.equal(
         result.items.find(item => item.id === 'tyravex.minecraft.java.vanilla')?.id,
         'tyravex.minecraft.java.vanilla'
@@ -36,7 +36,7 @@ test('panel search ignores case and whitespace', async () => {
         query: '  MINECRAFT  '
     });
 
-    assert.equal(result.items.length, 7);
+    assert.equal(result.items.length, 9);
 });
 
 test('panel filters by category', async () => {
@@ -52,7 +52,7 @@ test('panel filters by format version', async () => {
         formatVersion: 2
     });
 
-    assert.equal(result.pagination.total, 8);
+    assert.equal(result.pagination.total, 10);
 });
 
 test('panel combines search and filters', async () => {
@@ -62,7 +62,7 @@ test('panel combines search and filters', async () => {
         formatVersion: 2
     });
 
-    assert.equal(result.pagination.total, 7);
+    assert.equal(result.pagination.total, 9);
 });
 
 test('panel supports pagination', async () => {
@@ -80,7 +80,7 @@ test('panel supports pagination', async () => {
 
     assert.equal(first.items.length, 3);
     assert.equal(second.items.length, 3);
-    assert.equal(first.pagination.totalPages, 5);
+    assert.equal(first.pagination.totalPages, 6);
     assert.equal(first.pagination.hasNextPage, true);
     assert.equal(second.pagination.hasPreviousPage, true);
 
@@ -97,7 +97,7 @@ test('panel returns empty page beyond last page', async () => {
     });
 
     assert.equal(result.items.length, 0);
-    assert.equal(result.pagination.total, 14);
+    assert.equal(result.pagination.total, 16);
     assert.equal(result.pagination.hasNextPage, false);
 });
 
@@ -137,7 +137,7 @@ test('panel provides category counts', async () => {
 
     assert.equal(
         categories.reduce((sum, item) => sum + item.count, 0),
-        14
+        16
     );
 
     assert.equal(
@@ -149,9 +149,9 @@ test('panel provides category counts', async () => {
 test('panel provides dashboard statistics', async () => {
     const stats = getPanelCatalogStats(await catalogPromise);
 
-    assert.equal(stats.total, 14);
+    assert.equal(stats.total, 16);
     assert.equal(stats.byFormat.v1, 6);
-    assert.equal(stats.byFormat.v2, 8);
+    assert.equal(stats.byFormat.v2, 10);
 });
 
 test('panel rejects invalid pagination', async () => {

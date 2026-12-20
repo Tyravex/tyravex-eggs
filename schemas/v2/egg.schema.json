@@ -234,6 +234,25 @@
                             ]
                         }
                     }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "kind",
+                        "engine"
+                    ],
+                    "properties": {
+                        "kind": {
+                            "const": "minecraft-proxy"
+                        },
+                        "engine": {
+                            "enum": [
+                                "velocity",
+                                "bungeecord"
+                            ]
+                        }
+                    }
                 }
             ]
         }

@@ -38,3 +38,5 @@ npm run validate
 ## License
 
 GPL-3.0; see [LICENSE](LICENSE).
+
+- [Minecraft proxies](docs/minecraft-proxies.md): separate Velocity and BungeeCord services, official pinned downloads and backend configuration.

@@ -39,6 +39,8 @@ const files = [
     'eggs/bots/telegram-python/egg.json',
     'eggs/applications/universal-nodejs/egg.json',
     'eggs/applications/universal-python/egg.json',
+    'eggs-v2/games/minecraft-proxy-velocity/egg.json',
+    'eggs-v2/games/minecraft-proxy-bungeecord/egg.json',
     'eggs-v2/games/minecraft-java-fabric/egg.json',
     'eggs-v2/games/minecraft-java-forge/egg.json',
     'eggs-v2/games/minecraft-java-neoforge/egg.json',
@@ -97,7 +99,7 @@ test('loads a valid isolated catalog', async () => {
     await withFixture(async root => {
         const catalog = await loadCatalog(root);
 
-        assert.equal(catalog.length, 14);
+        assert.equal(catalog.length, 16);
     });
 });
 

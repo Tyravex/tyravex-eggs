@@ -64,6 +64,22 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/minecraft-java-neoforge/egg.json"
+    },
+    {
+      "id": "tyravex.minecraft.proxy.velocity",
+      "name": "Minecraft Proxy - Velocity",
+      "description": "Velocity proxy with pinned official downloads, panel-managed backend services and an assigned TCP port. Backend forwarding and firewall configuration must be completed separately.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-proxy-velocity/egg.json"
+    },
+    {
+      "id": "tyravex.minecraft.proxy.bungeecord",
+      "name": "Minecraft Proxy - BungeeCord",
+      "description": "BungeeCord proxy with pinned official downloads, panel-managed backend services and an assigned TCP port. Backend forwarding and firewall configuration must be completed separately.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-proxy-bungeecord/egg.json"
     }
   ]
 }
