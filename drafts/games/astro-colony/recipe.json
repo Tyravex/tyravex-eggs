@@ -1,0 +1,40 @@
+{
+  "id": "astro-colony",
+  "eggKey": "tyravex.astrocolony.vanilla",
+  "name": "Astro Colony",
+  "appId": 2934900,
+  "memoryMb": 2048,
+  "diskMb": 3072,
+  "binary": "AstroColony/Binaries/Linux/AstroColonyServer",
+  "directory": "AstroColony/Binaries/Linux",
+  "configuration": "astro-colony",
+  "fixedHostPort": 7777,
+  "args": [
+    "-log",
+    "-QueryPort={{port:query}}",
+    "-SteamServerName=Tyravex"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 7778,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "server create success",
+  "upstream": "https://github.com/pterodactyl/game-eggs/tree/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/astro_colony",
+  "readyProbe": "a2s",
+  "steamRedistributables": true
+}

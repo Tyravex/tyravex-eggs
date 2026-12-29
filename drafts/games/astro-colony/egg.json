@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "metadata": {
+    "id": "tyravex.astrocolony.vanilla",
+    "name": "Astro Colony",
+    "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 2934900). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+    "version": "0.1.0",
+    "category": "games"
+  },
+  "runtime": {
+    "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+    "workingDirectory": "/app"
+  },
+  "source": {
+    "kind": "none"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "protocol": "udp",
+        "containerPort": 7777
+      },
+      {
+        "name": "query",
+        "protocol": "udp",
+        "containerPort": 7778
+      }
+    ]
+  },
+  "storage": {
+    "mounts": [
+      {
+        "name": "astro-colony-data",
+        "containerPath": "/app"
+      }
+    ]
+  },
+  "lifecycle": {
+    "start": {
+      "executable": "AstroColony/Binaries/Linux/AstroColonyServer",
+      "args": [
+        "-log",
+        "-QueryPort={{port:query}}",
+        "-SteamServerName=Tyravex"
+      ]
+    }
+  },
+  "variables": [],
+  "artwork": {
+    "banner": {
+      "path": "drafts/games/astro-colony/artwork/banner.png",
+      "sha256": "8bcfcf5e54e4d2f572f6dd7a30196faf1acaa0b133855b6cd64356f8c9aa84eb"
+    }
+  },
+  "provisioning": {
+    "kind": "steamcmd",
+    "game": "astro-colony",
+    "appId": 2934900,
+    "login": "anonymous",
+    "branch": "public",
+    "platform": "linux",
+    "architecture": "amd64",
+    "stopSignal": "SIGINT",
+    "stopTimeoutSeconds": 120
+  }
+}

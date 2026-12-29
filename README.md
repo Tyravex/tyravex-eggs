@@ -54,7 +54,10 @@ Installation declarations do not execute remote installer scripts.
 - [Citadel: Forged with Fire](eggs-v2/games/citadel-forged-with-fire/README.md)
 
 
+
 ### Candidates excluded from installation
+
+- [Astro Colony](drafts/games/astro-colony/README.md): game networking and join-path acceptance pending.
 
 - [BATTALION: Legacy](drafts/games/battalion-legacy/README.md): native startup blocked by the bundled crash reporter.
 
