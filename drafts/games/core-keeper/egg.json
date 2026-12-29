@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "metadata": {
+    "id": "tyravex.corekeeper.vanilla",
+    "name": "Core Keeper",
+    "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 1963720). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+    "version": "0.1.0",
+    "category": "games"
+  },
+  "runtime": {
+    "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+    "workingDirectory": "/app"
+  },
+  "source": {
+    "kind": "none"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "protocol": "udp",
+        "containerPort": 27015
+      }
+    ]
+  },
+  "storage": {
+    "mounts": [
+      {
+        "name": "core-keeper-data",
+        "containerPath": "/app"
+      }
+    ]
+  },
+  "lifecycle": {
+    "start": {
+      "executable": "CoreKeeperServer",
+      "args": [
+        "-batchmode",
+        "-logfile",
+        "-",
+        "-world",
+        "0",
+        "-worldname",
+        "{{env:SERVER_NAME}}",
+        "-maxplayers",
+        "{{env:MAX_PLAYERS}}",
+        "-worldmode",
+        "Normal",
+        "-port",
+        "{{port:game}}",
+        "-ip",
+        "0.0.0.0",
+        "-datapath",
+        "/app/project/data"
+      ]
+    }
+  },
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "artwork": {
+    "banner": {
+      "path": "drafts/games/core-keeper/artwork/banner.png",
+      "sha256": "bfeb13928afab94f2c230a3760d07a4330dad469d5dcabfba2a99c540fcfe0fa"
+    }
+  },
+  "provisioning": {
+    "kind": "steamcmd",
+    "game": "core-keeper",
+    "appId": 1963720,
+    "login": "anonymous",
+    "branch": "public",
+    "platform": "linux",
+    "architecture": "amd64",
+    "stopSignal": "SIGTERM",
+    "stopTimeoutSeconds": 120
+  }
+}

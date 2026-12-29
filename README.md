@@ -46,10 +46,12 @@ Installation declarations do not execute remote installer scripts.
 
 - [Counter-Strike: Source](eggs-v2/games/counter-strike-source/README.md)
 
+
 ### Candidates excluded from installation
 
 - [Banana Shooter](drafts/games/banana-shooter/README.md): anonymous Steam entitlement rejected.
 - [Craftopia](drafts/games/craftopia/README.md): native installation and socket observed; world persistence needs client acceptance.
+- [Core Keeper](drafts/games/core-keeper/README.md): startup and session observed; normal shutdown does not complete.
 
 Draft banners and definitions are retained for review; they do not advertise agent
 capabilities or appear as working catalog installations.
