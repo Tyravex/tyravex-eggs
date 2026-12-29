@@ -553,6 +553,54 @@
               "const": 120
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "counter-strike-1-6-vanilla"
+            },
+            "appId": {
+              "const": 90
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "quit"
+            }
+          }
         }
       ]
     }

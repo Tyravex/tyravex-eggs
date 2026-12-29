@@ -14,13 +14,13 @@ npm run validate
 
 ## Layout
 
-- [`registry.json`](registry.json) â€” catalog index
+- [`registry.json`](registry.json) Ă˘â‚¬â€ť catalog index
 - [`profiles/`](profiles/) - application authoring metadata
 - [`applications.json`](applications.json) - application discovery index
-- [`eggs/`](eggs/) â€” one service definition per directory
-- [`schemas/v1/`](schemas/v1/) â€” versioned JSON Schema contracts
-- [`scripts/`](scripts/) â€” repository tooling
-- [`docs/`](docs/README.md) â€” architecture, format, security, contributing
+- [`eggs/`](eggs/) Ă˘â‚¬â€ť one service definition per directory
+- [`schemas/v1/`](schemas/v1/) Ă˘â‚¬â€ť versioned JSON Schema contracts
+- [`scripts/`](scripts/) Ă˘â‚¬â€ť repository tooling
+- [`docs/`](docs/README.md) Ă˘â‚¬â€ť architecture, format, security, contributing
 
 ## Service guides
 
@@ -41,6 +41,7 @@ Installation declarations do not execute remote installer scripts.
 - [Avorion](eggs-v2/games/avorion/README.md)
 - [Barotrauma](eggs-v2/games/barotrauma/README.md)
 - [Colony Survival](eggs-v2/games/colony-survival/README.md)
+- [Counter-Strike 1.6](eggs-v2/games/counter-strike-1-6-vanilla/README.md)
 - [Palworld](eggs-v2/games/palworld/README.md)
 
 ### Candidates excluded from installation
