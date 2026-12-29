@@ -69,6 +69,8 @@ const files = [
     'artwork/counter-strike-1-6-vanilla/banner.png',
     'eggs-v2/games/counter-strike-source/egg.json',
     'artwork/counter-strike-source/banner.png',
+    'eggs-v2/games/arma-reforger/egg.json',
+    'artwork/arma-reforger/banner.png',
     'artwork/americas-army-proving-grounds/banner.png'
 ];
 

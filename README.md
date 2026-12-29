@@ -47,6 +47,8 @@ Installation declarations do not execute remote installer scripts.
 - [Counter-Strike: Source](eggs-v2/games/counter-strike-source/README.md)
 
 
+- [Arma Reforger](eggs-v2/games/arma-reforger/README.md)
+
 ### Candidates excluded from installation
 
 - [Banana Shooter](drafts/games/banana-shooter/README.md): anonymous Steam entitlement rejected.
