@@ -24,6 +24,9 @@ npm run validate
 
 ## Service guides
 
+- [Hytale](eggs-v2/games/hytale-vanilla/README.md): owner device-code authorization, pinned Java runtime and UDP networking.
+- [7 Days to Die](eggs-v2/games/7-days-to-die-vanilla/README.md): anonymous SteamCMD, managed configuration and private console control.
+
 - [Minecraft engine recipes](docs/minecraft-engines-v2.md): Vanilla, Paper, Spigot, Purpur, Fabric, Forge and NeoForge; select game and loader/build versions in the panel.
 
 - [Application catalog and profiles](docs/eggs/profiles.md)

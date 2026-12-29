@@ -29,8 +29,8 @@ test('v2 provides validated registry entries through callback', async () => {
     });
 
     assert.equal(result.valid, true);
-    assert.equal(result.count, 10);
-    assert.equal(snapshot.length, 10);
+    assert.equal(result.count, 12);
+    assert.equal(snapshot.length, 12);
     assert.ok(snapshot.every(entry => typeof entry.id === 'string'));
 });
 

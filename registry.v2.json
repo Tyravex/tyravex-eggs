@@ -80,6 +80,22 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/minecraft-proxy-bungeecord/egg.json"
+    },
+    {
+      "id": "tyravex.sevendaystodie.vanilla",
+      "name": "7 Days to Die - Vanilla",
+      "description": "7 Days to Die dedicated server, installed from Steam app 294420. Requires the matching Tyravex agent recipe and TCP/UDP port group. Worlds and the managed configuration persist across restarts.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/7-days-to-die-vanilla/egg.json"
+    },
+    {
+      "id": "tyravex.hytale.vanilla",
+      "name": "Hytale - Vanilla",
+      "description": "Hytale dedicated server with Java 25, official authenticated downloads and a panel-managed UDP allocation. Each service owner connects their own Hytale account using browser device authorization.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/hytale-vanilla/egg.json"
     }
   ]
 }

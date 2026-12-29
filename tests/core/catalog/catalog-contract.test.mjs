@@ -47,7 +47,7 @@ test('filtering does not change the original catalog', async () => {
         formatVersion: 2
     });
 
-    assert.equal(catalog.length, 16);
+    assert.equal(catalog.length, 18);
 });
 
 test('findEgg works with an empty catalog', () => {
