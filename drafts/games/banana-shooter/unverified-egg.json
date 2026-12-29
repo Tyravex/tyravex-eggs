@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "metadata": {
+    "id": "tyravex.bananashooter.vanilla",
+    "name": "Banana Shooter",
+    "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 2406780). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+    "version": "1.0.0",
+    "category": "games"
+  },
+  "runtime": {
+    "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+    "workingDirectory": "/app"
+  },
+  "source": {
+    "kind": "none"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "protocol": "udp",
+        "containerPort": 27015
+      },
+      {
+        "name": "query",
+        "protocol": "udp",
+        "containerPort": 27016
+      }
+    ]
+  },
+  "storage": {
+    "mounts": [
+      {
+        "name": "banana-shooter-data",
+        "containerPath": "/app"
+      }
+    ]
+  },
+  "lifecycle": {
+    "start": {
+      "executable": "BSDS.x86_64",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-logFile",
+        "-",
+        "+Server",
+        "Tyravex",
+        "+maxplayercount",
+        "{{env:MAX_PLAYERS}}",
+        "+port",
+        "{{port:game}}"
+      ]
+    }
+  },
+  "variables": [
+    {
+      "name": "MAX_PLAYERS",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "artwork": {
+    "banner": {
+      "path": "artwork/banana-shooter/banner.png",
+      "sha256": "3e830aba1d0c97655c9eae5ba6ea699ef5b8e6583475b4a8cdea129d592327f9"
+    }
+  },
+  "provisioning": {
+    "kind": "steamcmd",
+    "game": "banana-shooter",
+    "appId": 2406780,
+    "login": "anonymous",
+    "branch": "public",
+    "platform": "linux",
+    "architecture": "amd64",
+    "stopSignal": "SIGINT",
+    "stopTimeoutSeconds": 120
+  }
+}

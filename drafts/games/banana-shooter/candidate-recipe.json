@@ -1,0 +1,52 @@
+{
+  "id": "banana-shooter",
+  "eggKey": "tyravex.bananashooter.vanilla",
+  "name": "Banana Shooter",
+  "appId": 2406780,
+  "memoryMb": 2048,
+  "diskMb": 4096,
+  "binary": "BSDS.x86_64",
+  "directory": ".",
+  "args": [
+    "-batchmode",
+    "-nographics",
+    "-logFile",
+    "-",
+    "+Server",
+    "Tyravex",
+    "+maxplayercount",
+    "{{env:MAX_PLAYERS}}",
+    "+port",
+    "{{port:game}}"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 27015,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 27016,
+      "hostOffset": 1,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "MAX_PLAYERS",
+      "default": "40",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 40
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Connect to steam server successfully",
+  "upstream": "https://github.com/pterodactyl/game-eggs/blob/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/banana_shooter/egg-banana-shooter.json"
+}

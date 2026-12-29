@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {loadCatalog} from '../../../src/core/catalog/catalog.mjs';
+test('a provider-blocked Banana Shooter draft is not advertised as installable',async()=>{
+ const catalog=await loadCatalog();
+ assert.equal(catalog.some(entry=>entry.id==='tyravex.bananashooter.vanilla'),false);
+ const draft=JSON.parse(await readFile(new URL('../../../drafts/games/banana-shooter/unverified-egg.json',import.meta.url)));
+ const banner=await readFile(new URL('../../../drafts/games/banana-shooter/banner.png',import.meta.url));
+ assert.equal(createHash('sha256').update(banner).digest('hex'),draft.artwork.banner.sha256);
+ const note=await readFile(new URL('../../../drafts/games/banana-shooter/README.md',import.meta.url),'utf8');
+ assert.match(note,/No subscription/);
+});
