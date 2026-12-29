@@ -104,6 +104,14 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/americas-army-proving-grounds/egg.json"
+    },
+    {
+      "id": "tyravex.colonysurvival.vanilla",
+      "name": "Colony Survival",
+      "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 748090). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/colony-survival/egg.json"
     }
   ]
 }

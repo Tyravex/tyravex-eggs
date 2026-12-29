@@ -57,6 +57,8 @@ const files = [
     'artwork/hytale-vanilla/banner.png',
     'artwork/7-days-to-die-vanilla/banner.png',
     'eggs-v2/games/americas-army-proving-grounds/egg.json',
+    'eggs-v2/games/colony-survival/egg.json',
+    'artwork/colony-survival/banner.png',
     'artwork/americas-army-proving-grounds/banner.png'
 ];
 
