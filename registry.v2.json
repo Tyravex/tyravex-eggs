@@ -45,7 +45,7 @@
       "id": "tyravex.minecraft.java.fabric",
       "name": "Minecraft Java - Fabric",
       "description": "Minecraft Java Fabric server with a pinned official installer, version selection and persistent service data.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "games",
       "path": "eggs-v2/games/minecraft-java-fabric/egg.json"
     },

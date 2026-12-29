@@ -4,7 +4,7 @@
     "id": "tyravex.minecraft.java.fabric",
     "name": "Minecraft Java - Fabric",
     "description": "Minecraft Java Fabric server with a pinned official installer, version selection and persistent service data.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "games"
   },
   "runtime": {
@@ -44,8 +44,8 @@
   "variables": [],
   "artwork": {
     "banner": {
-      "path": "artwork/minecraft/vanilla/banner.png",
-      "sha256": "e9276ba9757d84122b960cc14869f0fda8cf42bbfcf1d8f40ef210534076326b"
+      "path": "artwork/minecraft/fabric/banner.png",
+      "sha256": "d75e447b3b3f15e6f5b34cfaf081e17b26b57da550c558e0fb1d9e9d26809754"
     },
     "icon": {
       "path": "artwork/minecraft/icons/01_blok_trawy_klasyczny.png",
