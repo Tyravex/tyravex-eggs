@@ -61,6 +61,8 @@ const files = [
     'artwork/colony-survival/banner.png',
     'eggs-v2/games/avorion/egg.json',
     'artwork/avorion/banner.png',
+    'eggs-v2/games/barotrauma/egg.json',
+    'artwork/barotrauma/banner.png',
     'artwork/americas-army-proving-grounds/banner.png'
 ];
 

@@ -87,7 +87,7 @@ test('supports combined filters', async () => {
 
     assert.deepEqual(
         result.map(egg => egg.id),
-        ["tyravex.americasarmy.provinggrounds", "tyravex.avorion.vanilla", "tyravex.colonysurvival.vanilla", "tyravex.hytale.vanilla", "tyravex.minecraft.java.fabric", "tyravex.minecraft.java.forge", "tyravex.minecraft.java.neoforge", "tyravex.minecraft.java.paper", "tyravex.minecraft.java.purpur", "tyravex.minecraft.java.spigot", "tyravex.minecraft.java.vanilla", "tyravex.minecraft.proxy.bungeecord", "tyravex.minecraft.proxy.velocity", "tyravex.sevendaystodie.vanilla", "tyravex.valheim.vanilla"]
+        ["tyravex.americasarmy.provinggrounds", "tyravex.avorion.vanilla", "tyravex.barotrauma.vanilla", "tyravex.colonysurvival.vanilla", "tyravex.hytale.vanilla", "tyravex.minecraft.java.fabric", "tyravex.minecraft.java.forge", "tyravex.minecraft.java.neoforge", "tyravex.minecraft.java.paper", "tyravex.minecraft.java.purpur", "tyravex.minecraft.java.spigot", "tyravex.minecraft.java.vanilla", "tyravex.minecraft.proxy.bungeecord", "tyravex.minecraft.proxy.velocity", "tyravex.sevendaystodie.vanilla", "tyravex.valheim.vanilla"]
     );
 });
 
