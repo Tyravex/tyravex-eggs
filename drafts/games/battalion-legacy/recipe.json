@@ -1,0 +1,43 @@
+{
+  "id": "battalion-legacy",
+  "eggKey": "tyravex.battalion.legacy",
+  "name": "BATTALION: Legacy",
+  "appId": 805140,
+  "memoryMb": 2048,
+  "diskMb": 6144,
+  "binary": "Battalion/Binaries/Linux/BattalionServer-Linux-Shipping",
+  "directory": ".",
+  "configuration": "battalion",
+  "args": [
+    "Battalion",
+    "-port={{port:game}}",
+    "-QueryPort={{port:query}}",
+    "-SteamServerName=Tyravex",
+    "-Queue=Wartide",
+    "-log",
+    "-defgameini=/app/project/Battalion/Config/DefaultGame_PrivateServer.ini",
+    "-defengineini=/app/project/Battalion/Saved/Config/LinuxServer/Engine.ini"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 7780,
+      "hostOffset": 3,
+      "purpose": "query"
+    }
+  ],
+  "variables": [],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "",
+  "readyProbe": "a2s",
+  "upstream": "https://github.com/pterodactyl/game-eggs/tree/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/battalion_legacy"
+}

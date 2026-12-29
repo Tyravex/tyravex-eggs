@@ -53,7 +53,10 @@ Installation declarations do not execute remote installer scripts.
 
 - [Citadel: Forged with Fire](eggs-v2/games/citadel-forged-with-fire/README.md)
 
+
 ### Candidates excluded from installation
+
+- [BATTALION: Legacy](drafts/games/battalion-legacy/README.md): native startup blocked by the bundled crash reporter.
 
 - [Banana Shooter](drafts/games/banana-shooter/README.md): anonymous Steam entitlement rejected.
 - [Craftopia](drafts/games/craftopia/README.md): native installation and socket observed; world persistence needs client acceptance.

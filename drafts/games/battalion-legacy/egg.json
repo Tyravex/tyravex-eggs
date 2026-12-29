@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "metadata": {
+    "id": "tyravex.battalion.legacy",
+    "name": "BATTALION: Legacy",
+    "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 805140). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+    "version": "0.1.0",
+    "category": "games"
+  },
+  "runtime": {
+    "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+    "workingDirectory": "/app"
+  },
+  "source": {
+    "kind": "none"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "protocol": "udp",
+        "containerPort": 7777
+      },
+      {
+        "name": "query",
+        "protocol": "udp",
+        "containerPort": 7780
+      }
+    ]
+  },
+  "storage": {
+    "mounts": [
+      {
+        "name": "battalion-legacy-data",
+        "containerPath": "/app"
+      }
+    ]
+  },
+  "lifecycle": {
+    "start": {
+      "executable": "Battalion/Binaries/Linux/BattalionServer-Linux-Shipping",
+      "args": [
+        "Battalion",
+        "-port={{port:game}}",
+        "-QueryPort={{port:query}}",
+        "-SteamServerName=Tyravex",
+        "-Queue=Wartide",
+        "-log",
+        "-defgameini=/app/project/Battalion/Config/DefaultGame_PrivateServer.ini",
+        "-defengineini=/app/project/Battalion/Saved/Config/LinuxServer/Engine.ini"
+      ]
+    }
+  },
+  "variables": [],
+  "artwork": {
+    "banner": {
+      "path": "drafts/games/battalion-legacy/artwork/banner.png",
+      "sha256": "c1b3e7b2f04dcf064d1577e956400c292f5867e76f2449288e735418eac42b22"
+    }
+  },
+  "provisioning": {
+    "kind": "steamcmd",
+    "game": "battalion-legacy",
+    "appId": 805140,
+    "login": "anonymous",
+    "branch": "public",
+    "platform": "linux",
+    "architecture": "amd64",
+    "stopSignal": "SIGINT",
+    "stopTimeoutSeconds": 120
+  }
+}
