@@ -697,6 +697,58 @@
               "const": 120
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "fistful-of-frags"
+            },
+            "appId": {
+              "const": 295230
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "quit"
+            },
+            "terminal": {
+              "const": true
+            }
+          }
         }
       ]
     }

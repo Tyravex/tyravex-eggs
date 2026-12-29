@@ -49,6 +49,8 @@ Installation declarations do not execute remote installer scripts.
 
 - [Arma Reforger](eggs-v2/games/arma-reforger/README.md)
 
+- [Fistful of Frags](eggs-v2/games/fistful-of-frags/README.md)
+
 ### Candidates excluded from installation
 
 - [Banana Shooter](drafts/games/banana-shooter/README.md): anonymous Steam entitlement rejected.
