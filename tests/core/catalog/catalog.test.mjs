@@ -87,7 +87,7 @@ test('supports combined filters', async () => {
 
     assert.deepEqual(
         result.map(egg => egg.id),
-        ["tyravex.americasarmy.provinggrounds", "tyravex.armareforger.vanilla", "tyravex.avorion.vanilla", "tyravex.barotrauma.vanilla", "tyravex.colonysurvival.vanilla", "tyravex.counterstrike.source", "tyravex.counterstrike16.vanilla", "tyravex.fistfuloffrags.vanilla", "tyravex.hytale.vanilla", "tyravex.minecraft.java.fabric", "tyravex.minecraft.java.forge", "tyravex.minecraft.java.neoforge", "tyravex.minecraft.java.paper", "tyravex.minecraft.java.purpur", "tyravex.minecraft.java.spigot", "tyravex.minecraft.java.vanilla", "tyravex.minecraft.proxy.bungeecord", "tyravex.minecraft.proxy.velocity", "tyravex.palworld.vanilla", "tyravex.sevendaystodie.vanilla", "tyravex.valheim.vanilla"]
+        ["tyravex.americasarmy.provinggrounds", "tyravex.armareforger.vanilla", "tyravex.avorion.vanilla", "tyravex.barotrauma.vanilla", "tyravex.citadel.vanilla", "tyravex.colonysurvival.vanilla", "tyravex.counterstrike.source", "tyravex.counterstrike16.vanilla", "tyravex.fistfuloffrags.vanilla", "tyravex.hytale.vanilla", "tyravex.minecraft.java.fabric", "tyravex.minecraft.java.forge", "tyravex.minecraft.java.neoforge", "tyravex.minecraft.java.paper", "tyravex.minecraft.java.purpur", "tyravex.minecraft.java.spigot", "tyravex.minecraft.java.vanilla", "tyravex.minecraft.proxy.bungeecord", "tyravex.minecraft.proxy.velocity", "tyravex.palworld.vanilla", "tyravex.sevendaystodie.vanilla", "tyravex.valheim.vanilla"]
     );
 });
 

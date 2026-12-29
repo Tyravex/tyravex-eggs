@@ -749,6 +749,50 @@
               "const": true
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "citadel-forged-with-fire"
+            },
+            "appId": {
+              "const": 489650
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
         }
       ]
     }

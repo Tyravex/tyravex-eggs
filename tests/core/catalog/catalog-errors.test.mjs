@@ -73,6 +73,9 @@ const files = [
     'artwork/arma-reforger/banner.png',
     'eggs-v2/games/fistful-of-frags/egg.json',
     'artwork/fistful-of-frags/banner.png',
+    'eggs-v2/games/citadel-forged-with-fire/egg.json',
+    'artwork/citadel-forged-with-fire/banner.png',
+    'artwork/citadel-forged-with-fire/banner-2.png',
     'artwork/americas-army-proving-grounds/banner.png'
 ];
 

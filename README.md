@@ -51,6 +51,8 @@ Installation declarations do not execute remote installer scripts.
 
 - [Fistful of Frags](eggs-v2/games/fistful-of-frags/README.md)
 
+- [Citadel: Forged with Fire](eggs-v2/games/citadel-forged-with-fire/README.md)
+
 ### Candidates excluded from installation
 
 - [Banana Shooter](drafts/games/banana-shooter/README.md): anonymous Steam entitlement rejected.
