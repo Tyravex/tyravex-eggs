@@ -421,6 +421,50 @@
               "const": 120
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "avorion"
+            },
+            "appId": {
+              "const": 565060
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
         }
       ]
     }

@@ -14,7 +14,7 @@ import {
 const catalogPromise = loadCatalog();
 
 test('panel lists all registered Eggs', async () => {
-    const result = listPanelEggs(await catalogPromise);
+    const result = listPanelEggs(await catalogPromise, { pageSize: 100 });
 
     assert.equal(result.items.length, TOTAL_EGG_COUNT);
     assert.equal(result.pagination.total, TOTAL_EGG_COUNT);

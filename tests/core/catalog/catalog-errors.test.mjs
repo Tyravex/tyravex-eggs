@@ -59,6 +59,8 @@ const files = [
     'eggs-v2/games/americas-army-proving-grounds/egg.json',
     'eggs-v2/games/colony-survival/egg.json',
     'artwork/colony-survival/banner.png',
+    'eggs-v2/games/avorion/egg.json',
+    'artwork/avorion/banner.png',
     'artwork/americas-army-proving-grounds/banner.png'
 ];
 
