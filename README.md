@@ -14,13 +14,13 @@ npm run validate
 
 ## Layout
 
-- [`registry.json`](registry.json) — catalog index
+- [`registry.json`](registry.json) â€” catalog index
 - [`profiles/`](profiles/) - application authoring metadata
 - [`applications.json`](applications.json) - application discovery index
-- [`eggs/`](eggs/) — one service definition per directory
-- [`schemas/v1/`](schemas/v1/) — versioned JSON Schema contracts
-- [`scripts/`](scripts/) — repository tooling
-- [`docs/`](docs/README.md) — architecture, format, security, contributing
+- [`eggs/`](eggs/) â€” one service definition per directory
+- [`schemas/v1/`](schemas/v1/) â€” versioned JSON Schema contracts
+- [`scripts/`](scripts/) â€” repository tooling
+- [`docs/`](docs/README.md) â€” architecture, format, security, contributing
 
 ## Service guides
 
@@ -31,6 +31,25 @@ npm run validate
 
 - [Application catalog and profiles](docs/eggs/profiles.md)
 - [Application index](applications.json): 17 projects with explicit availability and requirements.
+
+## Native Linux Steam recipes
+
+Each recipe requires the matching capability from an updated Tyravex agent.
+Installation declarations do not execute remote installer scripts.
+
+- [America's Army: Proving Grounds](eggs-v2/games/americas-army-proving-grounds/README.md)
+- [Avorion](eggs-v2/games/avorion/README.md)
+- [Barotrauma](eggs-v2/games/barotrauma/README.md)
+- [Colony Survival](eggs-v2/games/colony-survival/README.md)
+- [Palworld](eggs-v2/games/palworld/README.md)
+
+### Candidates excluded from installation
+
+- [Banana Shooter](drafts/games/banana-shooter/README.md): anonymous Steam entitlement rejected.
+- [Craftopia](drafts/games/craftopia/README.md): native installation and socket observed; world persistence needs client acceptance.
+
+Draft banners and definitions are retained for review; they do not advertise agent
+capabilities or appear as working catalog installations.
 
 ## Related projects
 

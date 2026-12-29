@@ -1,0 +1,41 @@
+{
+  "id": "craftopia",
+  "eggKey": "tyravex.craftopia.vanilla",
+  "name": "Craftopia",
+  "appId": 1670340,
+  "memoryMb": 8192,
+  "diskMb": 16384,
+  "binary": "Craftopia.x86_64",
+  "directory": ".",
+  "configuration": "craftopia",
+  "args": [
+    "-batchmode",
+    "-nographics",
+    "-logfile",
+    "-"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 6587,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [
+    {
+      "name": "MAX_PLAYERS",
+      "default": "7",
+      "secret": false,
+      "maxBytes": 1,
+      "min": 1,
+      "max": 7
+    }
+  ],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "",
+  "upstream": "https://steamdb.info/app/1670340/config/",
+  "readySaveDirectory": "DedicatedServerSave"
+}

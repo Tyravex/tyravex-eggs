@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "metadata": {
+    "id": "tyravex.craftopia.vanilla",
+    "name": "Craftopia",
+    "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 1670340). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+    "version": "0.1.0",
+    "category": "games"
+  },
+  "runtime": {
+    "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+    "workingDirectory": "/app"
+  },
+  "source": {
+    "kind": "none"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "protocol": "udp",
+        "containerPort": 6587
+      }
+    ]
+  },
+  "storage": {
+    "mounts": [
+      {
+        "name": "craftopia-data",
+        "containerPath": "/app"
+      }
+    ]
+  },
+  "lifecycle": {
+    "start": {
+      "executable": "Craftopia.x86_64",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-logfile",
+        "-"
+      ]
+    }
+  },
+  "variables": [
+    {
+      "name": "MAX_PLAYERS",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "artwork": {
+    "banner": {
+      "path": "drafts/games/craftopia/artwork/banner.png",
+      "sha256": "088083f3b87d15691915b6d63b6294ee3e716427124ef6a19316aa14d119cb66"
+    },
+    "banners": [
+      {
+        "id": "variant-2",
+        "name": "Banner 2",
+        "image": {
+          "path": "drafts/games/craftopia/artwork/banner-2.png",
+          "sha256": "97c9719f3ebb3ffe05212abfec5dc2aa883644b3ffa2d3fe33d653cdc4efea28"
+        }
+      }
+    ]
+  },
+  "provisioning": {
+    "kind": "steamcmd",
+    "game": "craftopia",
+    "appId": 1670340,
+    "login": "anonymous",
+    "branch": "public",
+    "platform": "linux",
+    "architecture": "amd64",
+    "stopSignal": "SIGINT",
+    "stopTimeoutSeconds": 120
+  }
+}
