@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "metadata": {
+    "id": "tyravex.ddnet.vanilla",
+    "name": "DDNet",
+    "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 412220). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+    "version": "0.1.0",
+    "category": "games"
+  },
+  "runtime": {
+    "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+    "workingDirectory": "/app"
+  },
+  "source": {
+    "kind": "none"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "protocol": "udp",
+        "containerPort": 8303
+      }
+    ]
+  },
+  "storage": {
+    "mounts": [
+      {
+        "name": "ddnet-data",
+        "containerPath": "/app"
+      }
+    ]
+  },
+  "lifecycle": {
+    "start": {
+      "executable": "DDNet-Server",
+      "args": [
+        "sv_port {{port:game}}",
+        "sv_name Tyravex",
+        "sv_register 0"
+      ]
+    }
+  },
+  "variables": [],
+  "artwork": {
+    "banner": {
+      "path": "drafts/games/ddnet/artwork/banner.png",
+      "sha256": "abcaacb7843dff0fdb1184be448edfcdc529d69b9f75304912fd9703fa5586b8"
+    }
+  },
+  "provisioning": {
+    "kind": "steamcmd",
+    "game": "ddnet",
+    "appId": 412220,
+    "login": "anonymous",
+    "branch": "public",
+    "platform": "linux",
+    "architecture": "amd64",
+    "stopSignal": "SIGINT",
+    "stopTimeoutSeconds": 120
+  }
+}

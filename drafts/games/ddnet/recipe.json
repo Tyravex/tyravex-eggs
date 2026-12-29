@@ -1,0 +1,29 @@
+{
+  "id": "ddnet",
+  "eggKey": "tyravex.ddnet.vanilla",
+  "name": "DDNet",
+  "appId": 412220,
+  "memoryMb": 512,
+  "diskMb": 1024,
+  "binary": "DDNet-Server",
+  "directory": ".",
+  "args": [
+    "sv_port {{port:game}}",
+    "sv_name Tyravex",
+    "sv_register 0"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 8303,
+      "hostOffset": 0,
+      "purpose": "game"
+    }
+  ],
+  "variables": [],
+  "stopSignal": "SIGINT",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "server name is",
+  "upstream": "https://raw.githubusercontent.com/pterodactyl/game-eggs/cac6e2bcf7dc9da64a72ce9b767a07284f7002fa/ddnet/egg-d-d-net.json"
+}

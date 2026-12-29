@@ -57,6 +57,8 @@ Installation declarations do not execute remote installer scripts.
 
 ### Candidates excluded from installation
 
+- [DDNet](drafts/games/ddnet/README.md): anonymous Steam route rejected; native archive route needs acceptance.
+
 - [Astro Colony](drafts/games/astro-colony/README.md): game networking and join-path acceptance pending.
 
 - [BATTALION: Legacy](drafts/games/battalion-legacy/README.md): native startup blocked by the bundled crash reporter.
