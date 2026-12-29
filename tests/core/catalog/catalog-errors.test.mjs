@@ -63,6 +63,8 @@ const files = [
     'artwork/avorion/banner.png',
     'eggs-v2/games/barotrauma/egg.json',
     'artwork/barotrauma/banner.png',
+    'eggs-v2/games/palworld/egg.json',
+    'artwork/palworld/banner.png',
     'artwork/americas-army-proving-grounds/banner.png'
 ];
 

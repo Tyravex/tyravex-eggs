@@ -5,13 +5,15 @@ import { createHash } from 'node:crypto';
 import { assertSafeFile } from '../security/safe-file.mjs';
 
 export function parseArtwork(value) {
-  if (!value || typeof value !== 'object' || Array.isArray(value) || !Object.keys(value).length || Object.keys(value).some(key => !['banner', 'icon', 'icons'].includes(key))) throw new Error('invalid artwork declaration');
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !Object.keys(value).length || Object.keys(value).some(key => !['banner', 'icon', 'icons', 'banners'].includes(key))) throw new Error('invalid artwork declaration');
   const refs = [];
   for (const kind of ['banner', 'icon']) if (value[kind] !== undefined) refs.push(parseImage(value[kind]));
-  if (value.icons !== undefined) {
-    if (!Array.isArray(value.icons) || value.icons.length < 1 || value.icons.length > 32) throw new Error('invalid icon gallery');
+  for (const [kind, maximum] of [['icons', 32], ['banners', 8]]) {
+    const gallery = value[kind];
+    if (gallery === undefined) continue;
+    if (!Array.isArray(gallery) || gallery.length < 1 || gallery.length > maximum) throw new Error('invalid icon gallery');
     const ids = new Set();
-    for (const item of value.icons) {
+    for (const item of gallery) {
       if (!item || typeof item !== 'object' || Array.isArray(item) || Object.keys(item).length !== 3 || Object.keys(item).some(key => !['id', 'name', 'image'].includes(key)) ||
         typeof item.id !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(item.id) || ids.has(item.id) ||
         typeof item.name !== 'string' || !item.name.trim() || item.name.length > 100 || /[\u0000-\u001f\u007f]/.test(item.name)) throw new Error('invalid icon gallery entry');

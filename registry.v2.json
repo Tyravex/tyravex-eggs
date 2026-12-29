@@ -128,6 +128,14 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/barotrauma/egg.json"
+    },
+    {
+      "id": "tyravex.palworld.vanilla",
+      "name": "Palworld",
+      "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 2394010). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/palworld/egg.json"
     }
   ]
 }
