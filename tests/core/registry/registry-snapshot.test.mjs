@@ -1,3 +1,4 @@
+import { V2_EGG_COUNT } from '../../helpers/catalog-counts.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
@@ -29,8 +30,8 @@ test('v2 provides validated registry entries through callback', async () => {
     });
 
     assert.equal(result.valid, true);
-    assert.equal(result.count, 12);
-    assert.equal(snapshot.length, 12);
+    assert.equal(result.count, V2_EGG_COUNT);
+    assert.equal(snapshot.length, V2_EGG_COUNT);
     assert.ok(snapshot.every(entry => typeof entry.id === 'string'));
 });
 

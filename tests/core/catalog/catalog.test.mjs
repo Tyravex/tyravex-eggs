@@ -1,3 +1,4 @@
+import { V2_EGG_COUNT, TOTAL_EGG_COUNT } from '../../helpers/catalog-counts.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -10,8 +11,8 @@ import {
 test('loads all registered Eggs', async () => {
     const catalog = await loadCatalog();
 
-    assert.equal(catalog.length, 18);
-    assert.equal(new Set(catalog.map(egg => egg.id)).size, 18);
+    assert.equal(catalog.length, TOTAL_EGG_COUNT);
+    assert.equal(new Set(catalog.map(egg => egg.id)).size, TOTAL_EGG_COUNT);
 });
 
 test('catalog is sorted by ID', async () => {
@@ -73,7 +74,7 @@ test('filters Eggs by format version', async () => {
     });
 
     assert.equal(v1.length, 6);
-    assert.equal(v2.length, 12);
+    assert.equal(v2.length, V2_EGG_COUNT);
 });
 
 test('supports combined filters', async () => {
@@ -86,7 +87,7 @@ test('supports combined filters', async () => {
 
     assert.deepEqual(
         result.map(egg => egg.id),
-        ["tyravex.hytale.vanilla", "tyravex.minecraft.java.fabric", "tyravex.minecraft.java.forge", "tyravex.minecraft.java.neoforge", "tyravex.minecraft.java.paper", "tyravex.minecraft.java.purpur", "tyravex.minecraft.java.spigot", "tyravex.minecraft.java.vanilla", "tyravex.minecraft.proxy.bungeecord", "tyravex.minecraft.proxy.velocity", "tyravex.sevendaystodie.vanilla", "tyravex.valheim.vanilla"]
+        ["tyravex.americasarmy.provinggrounds", "tyravex.hytale.vanilla", "tyravex.minecraft.java.fabric", "tyravex.minecraft.java.forge", "tyravex.minecraft.java.neoforge", "tyravex.minecraft.java.paper", "tyravex.minecraft.java.purpur", "tyravex.minecraft.java.spigot", "tyravex.minecraft.java.vanilla", "tyravex.minecraft.proxy.bungeecord", "tyravex.minecraft.proxy.velocity", "tyravex.sevendaystodie.vanilla", "tyravex.valheim.vanilla"]
     );
 });
 

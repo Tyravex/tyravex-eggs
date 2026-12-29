@@ -1,3 +1,4 @@
+import { V2_EGG_COUNT } from '../../../helpers/catalog-counts.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -73,7 +74,7 @@ test('Minecraft Vanilla is registered without v1 collision', async () => {
     const result = await validateRegistryV2();
 
     assert.equal(result.valid, true, result.errors.join('\n'));
-    assert.equal(result.count, 12);
+    assert.equal(result.count, V2_EGG_COUNT);
 });
 
 test('Minecraft defaults to every official release without selecting a version', () => {

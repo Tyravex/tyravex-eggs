@@ -1,3 +1,4 @@
+import { V2_EGG_COUNT, TOTAL_EGG_COUNT } from '../../helpers/catalog-counts.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -15,8 +16,8 @@ const catalogPromise = loadCatalog();
 test('panel lists all registered Eggs', async () => {
     const result = listPanelEggs(await catalogPromise);
 
-    assert.equal(result.items.length, 18);
-    assert.equal(result.pagination.total, 18);
+    assert.equal(result.items.length, TOTAL_EGG_COUNT);
+    assert.equal(result.pagination.total, TOTAL_EGG_COUNT);
 });
 
 test('panel searches by Egg name', async () => {
@@ -52,7 +53,7 @@ test('panel filters by format version', async () => {
         formatVersion: 2
     });
 
-    assert.equal(result.pagination.total, 12);
+    assert.equal(result.pagination.total, V2_EGG_COUNT);
 });
 
 test('panel combines search and filters', async () => {
@@ -80,7 +81,7 @@ test('panel supports pagination', async () => {
 
     assert.equal(first.items.length, 3);
     assert.equal(second.items.length, 3);
-    assert.equal(first.pagination.totalPages, 6);
+    assert.equal(first.pagination.totalPages, Math.ceil(TOTAL_EGG_COUNT / 3));
     assert.equal(first.pagination.hasNextPage, true);
     assert.equal(second.pagination.hasPreviousPage, true);
 
@@ -97,7 +98,7 @@ test('panel returns empty page beyond last page', async () => {
     });
 
     assert.equal(result.items.length, 0);
-    assert.equal(result.pagination.total, 18);
+    assert.equal(result.pagination.total, TOTAL_EGG_COUNT);
     assert.equal(result.pagination.hasNextPage, false);
 });
 
@@ -137,7 +138,7 @@ test('panel provides category counts', async () => {
 
     assert.equal(
         categories.reduce((sum, item) => sum + item.count, 0),
-        18
+        TOTAL_EGG_COUNT
     );
 
     assert.equal(
@@ -149,9 +150,9 @@ test('panel provides category counts', async () => {
 test('panel provides dashboard statistics', async () => {
     const stats = getPanelCatalogStats(await catalogPromise);
 
-    assert.equal(stats.total, 18);
+    assert.equal(stats.total, TOTAL_EGG_COUNT);
     assert.equal(stats.byFormat.v1, 6);
-    assert.equal(stats.byFormat.v2, 12);
+    assert.equal(stats.byFormat.v2, V2_EGG_COUNT);
 });
 
 test('panel rejects invalid pagination', async () => {

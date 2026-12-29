@@ -1,3 +1,4 @@
+import { TOTAL_EGG_COUNT } from '../../helpers/catalog-counts.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -54,7 +55,9 @@ const files = [
     'eggs-v2/games/hytale-vanilla/egg.json',
     'eggs-v2/games/7-days-to-die-vanilla/egg.json',
     'artwork/hytale-vanilla/banner.png',
-    'artwork/7-days-to-die-vanilla/banner.png'
+    'artwork/7-days-to-die-vanilla/banner.png',
+    'eggs-v2/games/americas-army-proving-grounds/egg.json',
+    'artwork/americas-army-proving-grounds/banner.png'
 ];
 
 async function withFixture(run) {
@@ -103,7 +106,7 @@ test('loads a valid isolated catalog', async () => {
     await withFixture(async root => {
         const catalog = await loadCatalog(root);
 
-        assert.equal(catalog.length, 18);
+        assert.equal(catalog.length, TOTAL_EGG_COUNT);
     });
 });
 

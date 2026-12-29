@@ -96,6 +96,14 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/hytale-vanilla/egg.json"
+    },
+    {
+      "id": "tyravex.americasarmy.provinggrounds",
+      "name": "America's Army: Proving Grounds",
+      "description": "Native Linux dedicated server installed anonymously from Steam app 203300. Requires the matching Tyravex native Steam recipe. The panel allocates and controls gameplay, authentication and query ports.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/americas-army-proving-grounds/egg.json"
     }
   ]
 }

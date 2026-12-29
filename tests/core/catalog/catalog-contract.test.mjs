@@ -1,3 +1,4 @@
+import { TOTAL_EGG_COUNT } from '../../helpers/catalog-counts.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -47,7 +48,7 @@ test('filtering does not change the original catalog', async () => {
         formatVersion: 2
     });
 
-    assert.equal(catalog.length, 18);
+    assert.equal(catalog.length, TOTAL_EGG_COUNT);
 });
 
 test('findEgg works with an empty catalog', () => {
