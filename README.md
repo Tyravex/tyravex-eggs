@@ -44,6 +44,8 @@ Installation declarations do not execute remote installer scripts.
 - [Counter-Strike 1.6](eggs-v2/games/counter-strike-1-6-vanilla/README.md)
 - [Palworld](eggs-v2/games/palworld/README.md)
 
+- [Counter-Strike: Source](eggs-v2/games/counter-strike-source/README.md)
+
 ### Candidates excluded from installation
 
 - [Banana Shooter](drafts/games/banana-shooter/README.md): anonymous Steam entitlement rejected.
