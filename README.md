@@ -81,3 +81,7 @@ capabilities or appear as working catalog installations.
 GPL-3.0; see [LICENSE](LICENSE).
 
 - [Minecraft proxies](docs/minecraft-proxies.md): separate Velocity and BungeeCord services, official pinned downloads and backend configuration.
+
+## Native archive recipes
+
+- [AssaultCube](eggs-v2/games/assaultcube/README.md): verified official Linux archive, managed UDP pair and private owner key.

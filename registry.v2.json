@@ -192,6 +192,14 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/archean/egg.json"
+    },
+    {
+      "id": "tyravex.assaultcube.vanilla",
+      "name": "AssaultCube",
+      "description": "Native Linux server from the immutable official AssaultCube archive. The agent verifies size and SHA-256 before safe extraction. LAN mode is the default; public discovery requires the owner server key.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/assaultcube/egg.json"
     }
   ]
 }

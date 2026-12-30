@@ -889,6 +889,53 @@
               "const": 120
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "terminal",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "assaultcube"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://github.com/assaultcube/AC/releases/download/v1.3.0.2/AssaultCube_v1.3.0.2_LockdownEdition_RC1.tar.bz2",
+                "sha256": "9b3118e7929253f0114fa06cad8310faab646d177b4660406011152f34086b55",
+                "bytes": 52071427,
+                "format": "tar.bz2",
+                "maxEntries": 5000,
+                "maxUnpackedBytes": 134217728
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "terminal": {
+              "const": true
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
         }
       ]
     }
