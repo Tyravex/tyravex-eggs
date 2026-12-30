@@ -91,3 +91,5 @@ GPL-3.0; see [LICENSE](LICENSE).
 - [Factorio Headless](eggs-v2/games/factorio/README.md): official checked Linux archive, preserved worlds and protected optional public-listing credentials.
 
 - [Half-Life 2: Deathmatch](eggs-v2/games/half-life-2-deathmatch/README.md): official native Linux dedicated server with managed UDP and private console shutdown.
+
+- [KissMP Server](eggs-v2/games/kissmp/README.md): reviewed native ZIP for BeamNG.drive, managed UDP and preserved owner JSON settings.

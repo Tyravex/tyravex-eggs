@@ -224,6 +224,14 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 232370). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "category": "games",
       "path": "eggs-v2/games/half-life-2-deathmatch/egg.json"
+    },
+    {
+      "id": "tyravex.kissmp.vanilla",
+      "name": "KissMP Server",
+      "version": "1.0.0",
+      "description": "Native Linux KissMP server for BeamNG.drive, using a reviewed official release and panel-managed UDP.",
+      "category": "games",
+      "path": "eggs-v2/games/kissmp/egg.json"
     }
   ]
 }
