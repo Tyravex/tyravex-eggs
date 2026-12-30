@@ -79,6 +79,8 @@ const files = [
     'artwork/citadel-forged-with-fire/banner-2.png',
     'eggs-v2/games/dont-starve-together/egg.json',
     'artwork/dont-starve-together/banner.png',
+    'eggs-v2/games/archean/egg.json',
+    'artwork/archean/banner.png',
     'artwork/americas-army-proving-grounds/banner.png'
 ];
 

@@ -184,6 +184,14 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/dont-starve-together/egg.json"
+    },
+    {
+      "id": "tyravex.archean.vanilla",
+      "name": "Archean",
+      "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 3557220). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/archean/egg.json"
     }
   ]
 }
