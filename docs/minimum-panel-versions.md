@@ -29,3 +29,7 @@ For new Eggs, confirm the first panel release containing their installer before 
 ## BeamMP extension
 
 BeamMP requires panel `1.0.0-rc.16`, the first release with its reviewed ELF provisioning recipe. Its acceptance and agent capability are independent of public server-list authentication.
+
+## CS2D extension
+
+CS2D requires panel `1.0.0-rc.17`, the first release with independently verified base assets and dedicated-server provisioning. Agent capability and real application acceptance remain separate checks.

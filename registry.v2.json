@@ -279,6 +279,15 @@
       "category": "games",
       "path": "eggs-v2/games/beammp/egg.json",
       "minPanelVersion": "1.0.0-rc.16"
+    },
+    {
+      "id": "tyravex.cs2d.vanilla",
+      "name": "CS2D",
+      "version": "1.0.0",
+      "description": "Official CS2D 1.0.1.8 native Linux dedicated server with separately verified base assets and allocated UDP.",
+      "category": "games",
+      "path": "eggs-v2/games/cs2d/egg.json",
+      "minPanelVersion": "1.0.0-rc.17"
     }
   ]
 }

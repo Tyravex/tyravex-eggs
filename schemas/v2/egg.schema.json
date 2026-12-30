@@ -1223,6 +1223,64 @@
               "const": true
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "supportArtifact",
+            "platform",
+            "architecture",
+            "terminal",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "cs2d"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://www.unrealsoftware.de/files_pub/cs2d_dedicated_linux.zip",
+                "sha256": "a1b39e1f0aaca1903dc150dd9dfbfe67fcae67a264de56c3de1a7ba3b20ca7b0",
+                "bytes": 3903595,
+                "format": "zip",
+                "maxEntries": 2,
+                "maxUnpackedBytes": 16777216
+              }
+            },
+            "supportArtifact": {
+              "const": {
+                "url": "https://www.unrealsoftware.de/get.php?get=cs2d_1018_linux.zip&p=1",
+                "sha256": "855314b79c1cca60e93834461784882464fe00bf6a5aa2e86017c4ecbc4b16b1",
+                "bytes": 29404443,
+                "format": "zip",
+                "maxEntries": 1500,
+                "maxUnpackedBytes": 83886080
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "terminal": {
+              "const": true
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
         }
       ]
     }
@@ -1730,6 +1788,109 @@
               "stopCommand": "exit",
               "consoleInput": true,
               "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.cs2d.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "cs2d_dedicated",
+                "args": [
+                  "-port",
+                  "{game}"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 36963
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "cs2d-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "cs2d",
+              "artifact": {
+                "url": "https://www.unrealsoftware.de/files_pub/cs2d_dedicated_linux.zip",
+                "sha256": "a1b39e1f0aaca1903dc150dd9dfbfe67fcae67a264de56c3de1a7ba3b20ca7b0",
+                "bytes": 3903595,
+                "format": "zip",
+                "maxEntries": 2,
+                "maxUnpackedBytes": 16777216
+              },
+              "supportArtifact": {
+                "url": "https://www.unrealsoftware.de/get.php?get=cs2d_1018_linux.zip&p=1",
+                "sha256": "855314b79c1cca60e93834461784882464fe00bf6a5aa2e86017c4ecbc4b16b1",
+                "bytes": 29404443,
+                "format": "zip",
+                "maxEntries": 1500,
+                "maxUnpackedBytes": 83886080
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "terminal": true,
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60
             }
           }
         }
