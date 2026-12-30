@@ -37,3 +37,7 @@ CS2D requires panel `1.0.0-rc.17`, the first release with independently verified
 ## GTA Connected extension
 
 GTA Connected requires panel `1.0.0-rc.18`, the first release containing its reviewed archive, game selection and TCP/UDP contract. Agent capabilities and actual game-client acceptance are separate requirements.
+
+## Mindustry extension
+
+Mindustry requires panel `1.0.0-rc.19`, the first release containing its reviewed Java/JAR, save-before-exit and TCP/UDP contract. The agent capability is checked independently.

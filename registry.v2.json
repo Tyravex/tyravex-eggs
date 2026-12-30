@@ -297,6 +297,15 @@
       "category": "games",
       "path": "eggs-v2/games/gtac/egg.json",
       "minPanelVersion": "1.0.0-rc.18"
+    },
+    {
+      "id": "tyravex.mindustry.vanilla",
+      "name": "Mindustry",
+      "version": "1.0.0",
+      "description": "Official Mindustry 160.9 headless Java server, allocated TCP/UDP and acknowledged world-save shutdown.",
+      "category": "games",
+      "path": "eggs-v2/games/mindustry/egg.json",
+      "minPanelVersion": "1.0.0-rc.19"
     }
   ]
 }

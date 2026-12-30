@@ -1324,6 +1324,65 @@
               "const": 60
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "javaMajor",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "consoleInput",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "mindustry"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://github.com/Anuken/Mindustry/releases/download/v160.9/server-release.jar",
+                "sha256": "426719062d280a3c5cef02a203ea37d708b829873ea8055877932e10a651839d",
+                "bytes": 19359009,
+                "format": "jar",
+                "maxEntries": 6000,
+                "maxUnpackedBytes": 67108864
+              }
+            },
+            "javaMajor": {
+              "const": 21
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            },
+            "stopCommand": {
+              "const": "exit"
+            },
+            "consoleInput": {
+              "const": true
+            },
+            "terminal": {
+              "const": true
+            }
+          }
         }
       ]
     }
@@ -2043,6 +2102,107 @@
               "architecture": "amd64",
               "stopSignal": "SIGINT",
               "stopTimeoutSeconds": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.mindustry.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "server.jar",
+                "args": [
+                  "-Xms64M",
+                  "-XX:MaxRAMPercentage=70",
+                  "-jar",
+                  "server.jar",
+                  "config port {game},playerlimit {MAX_PLAYERS},config name {SERVER_NAME},config autosave true,config autosaveSpacing 300,{world}"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-tcp",
+                  "protocol": "tcp",
+                  "containerPort": 6567
+                },
+                {
+                  "name": "game-udp",
+                  "protocol": "udp",
+                  "containerPort": 6567
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "mindustry-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "mindustry",
+              "artifact": {
+                "url": "https://github.com/Anuken/Mindustry/releases/download/v160.9/server-release.jar",
+                "sha256": "426719062d280a3c5cef02a203ea37d708b829873ea8055877932e10a651839d",
+                "bytes": 19359009,
+                "format": "jar",
+                "maxEntries": 6000,
+                "maxUnpackedBytes": 67108864
+              },
+              "javaMajor": 21,
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "exit",
+              "consoleInput": true,
+              "terminal": true
             }
           }
         }

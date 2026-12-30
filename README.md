@@ -105,3 +105,5 @@ See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg rel
 - [CS2D native Linux server](eggs-v2/games/cs2d/README.md)
 
 - [GTA Connected native Linux server](eggs-v2/games/gtac/README.md)
+
+- [Mindustry headless Java server](eggs-v2/games/mindustry/README.md)
