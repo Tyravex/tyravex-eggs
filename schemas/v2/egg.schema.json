@@ -983,6 +983,53 @@
               "const": 60
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "terminal",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "factorio"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://factorio.com/get-download/2.1.28/headless/linux64",
+                "bytes": 62999124,
+                "sha256": "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb",
+                "format": "tar.xz",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 536870912
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "terminal": {
+              "const": true
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
         }
       ]
     }

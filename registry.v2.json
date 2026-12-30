@@ -208,6 +208,14 @@
       "description": "Native Linux DDNet server from a reviewed official release archive.",
       "category": "games",
       "path": "eggs-v2/games/ddnet/egg.json"
+    },
+    {
+      "id": "tyravex.factorio.vanilla",
+      "name": "Factorio Headless",
+      "version": "1.0.0",
+      "description": "Native Linux Factorio Headless from a reviewed official release with persistent saves and managed UDP.",
+      "category": "games",
+      "path": "eggs-v2/games/factorio/egg.json"
     }
   ]
 }
