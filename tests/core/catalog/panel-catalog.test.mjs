@@ -25,7 +25,7 @@ test('panel searches by Egg name', async () => {
         query: 'minecraft'
     });
 
-    assert.equal(result.items.length, 9);
+    assert.equal(result.items.length, 10);
     assert.equal(
         result.items.find(item => item.id === 'tyravex.minecraft.java.vanilla')?.id,
         'tyravex.minecraft.java.vanilla'
@@ -37,7 +37,7 @@ test('panel search ignores case and whitespace', async () => {
         query: '  MINECRAFT  '
     });
 
-    assert.equal(result.items.length, 9);
+    assert.equal(result.items.length, 10);
 });
 
 test('panel filters by category', async () => {
@@ -63,7 +63,7 @@ test('panel combines search and filters', async () => {
         formatVersion: 2
     });
 
-    assert.equal(result.pagination.total, 9);
+    assert.equal(result.pagination.total, 10);
 });
 
 test('panel supports pagination', async () => {

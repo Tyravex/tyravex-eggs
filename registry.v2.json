@@ -232,6 +232,14 @@
       "description": "Native Linux KissMP server for BeamNG.drive, using a reviewed official release and panel-managed UDP.",
       "category": "games",
       "path": "eggs-v2/games/kissmp/egg.json"
+    },
+    {
+      "id": "tyravex.cuberite.vanilla",
+      "name": "Cuberite",
+      "version": "1.0.0",
+      "description": "Native C++ Minecraft-compatible server, official Linux build 445, with preserved worlds and Lua plugins.",
+      "category": "games",
+      "path": "eggs-v2/games/cuberite/egg.json"
     }
   ]
 }

@@ -1125,6 +1125,49 @@
               "const": 60
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "cuberite"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://builds.cuberite.org/job/linux-x86_64/445/artifact/Cuberite.tar.gz",
+                "bytes": 4964571,
+                "sha256": "929293822b419c631493d7502b31f3fa04ba82deef82c79c83dea3316d1e2aae",
+                "format": "tar.gz",
+                "maxEntries": 1024,
+                "maxUnpackedBytes": 33554432
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
         }
       ]
     }
@@ -1468,6 +1511,61 @@
             }
           }
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.cuberite.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "Cuberite",
+                "args": [
+                  "--detached",
+                  "--no-output-buffering",
+                  "--no-log-file"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "tcp",
+                  "containerPort": 25565
+                }
+              ]
+            }
+          },
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          }
+        },
+        "type": "object"
       }
     }
   ]

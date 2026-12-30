@@ -93,3 +93,5 @@ GPL-3.0; see [LICENSE](LICENSE).
 - [Half-Life 2: Deathmatch](eggs-v2/games/half-life-2-deathmatch/README.md): official native Linux dedicated server with managed UDP and private console shutdown.
 
 - [KissMP Server](eggs-v2/games/kissmp/README.md): reviewed native ZIP for BeamNG.drive, managed UDP and preserved owner JSON settings.
+
+- [Cuberite](eggs-v2/games/cuberite/README.md): fixed native C++ build, preserved repeated world/plugin configuration and verified status/save/restart.
