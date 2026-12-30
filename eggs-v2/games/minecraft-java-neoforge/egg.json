@@ -4,7 +4,7 @@
     "id": "tyravex.minecraft.java.neoforge",
     "name": "Minecraft Java - NeoForge",
     "description": "Minecraft Java NeoForge server with a pinned official installer, version selection and persistent service data.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "games"
   },
   "runtime": {
@@ -44,8 +44,8 @@
   "variables": [],
   "artwork": {
     "banner": {
-      "path": "artwork/minecraft/vanilla/banner.png",
-      "sha256": "e9276ba9757d84122b960cc14869f0fda8cf42bbfcf1d8f40ef210534076326b"
+      "path": "artwork/minecraft/neoforge/banner.png",
+      "sha256": "8b4fdea390943508b47e78bf44f417eeed2a23898e07b293bb172ee7bf91511f"
     },
     "icon": {
       "path": "artwork/minecraft/icons/01_blok_trawy_klasyczny.png",

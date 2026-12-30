@@ -68,7 +68,7 @@
       "id": "tyravex.minecraft.java.neoforge",
       "name": "Minecraft Java - NeoForge",
       "description": "Minecraft Java NeoForge server with a pinned official installer, version selection and persistent service data.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "games",
       "path": "eggs-v2/games/minecraft-java-neoforge/egg.json",
       "minPanelVersion": "1.0.0-rc.8"

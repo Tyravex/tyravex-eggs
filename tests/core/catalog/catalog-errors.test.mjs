@@ -51,6 +51,7 @@ const files = [
     'eggs-v2/games/minecraft-java-vanilla/egg.json',
     'artwork/minecraft/vanilla/banner.png',
     'artwork/minecraft/fabric/banner.png',
+    'artwork/minecraft/neoforge/banner.png',
     'eggs-v2/games/valheim-vanilla/egg.json',
     'artwork/valheim/banner.png',
     'eggs-v2/games/hytale-vanilla/egg.json',
