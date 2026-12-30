@@ -103,3 +103,5 @@ See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg rel
 - [BeamMP Server](eggs-v2/games/beammp/README.md): official native Linux server, allocated TCP/UDP and protected owner Keymaster settings.
 
 - [CS2D native Linux server](eggs-v2/games/cs2d/README.md)
+
+- [GTA Connected native Linux server](eggs-v2/games/gtac/README.md)

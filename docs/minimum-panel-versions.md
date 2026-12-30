@@ -33,3 +33,7 @@ BeamMP requires panel `1.0.0-rc.16`, the first release with its reviewed ELF pro
 ## CS2D extension
 
 CS2D requires panel `1.0.0-rc.17`, the first release with independently verified base assets and dedicated-server provisioning. Agent capability and real application acceptance remain separate checks.
+
+## GTA Connected extension
+
+GTA Connected requires panel `1.0.0-rc.18`, the first release containing its reviewed archive, game selection and TCP/UDP contract. Agent capabilities and actual game-client acceptance are separate requirements.

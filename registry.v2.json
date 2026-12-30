@@ -288,6 +288,15 @@
       "category": "games",
       "path": "eggs-v2/games/cs2d/egg.json",
       "minPanelVersion": "1.0.0-rc.17"
+    },
+    {
+      "id": "tyravex.gtac.vanilla",
+      "name": "Grand Theft Auto Connected",
+      "version": "1.0.0",
+      "description": "Official GTA Connected 1.7.3 Linux amd64 sandbox server with allocated gameplay UDP and HTTP resource transfer.",
+      "category": "games",
+      "path": "eggs-v2/games/gtac/egg.json",
+      "minPanelVersion": "1.0.0-rc.18"
     }
   ]
 }
