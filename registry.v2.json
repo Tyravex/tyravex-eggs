@@ -176,6 +176,14 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/citadel-forged-with-fire/egg.json"
+    },
+    {
+      "id": "tyravex.dontstarvetogether.vanilla",
+      "name": "Don't Starve Together",
+      "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 343050). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/dont-starve-together/egg.json"
     }
   ]
 }
