@@ -1,5 +1,7 @@
 # Valheim Vanilla
 
+Minimum Tyravex Panel: **1.0.0-rc.1**. Agent installer capabilities are also required.
+
 Install app 896660 anonymously through SteamCMD. The only supported platform is Linux amd64 containers, including Docker Desktop with Linux containers.
 
 Requires panel and agent capability `service.steamcmd.valheim.v1`. Egg schema validation alone does not establish execution support.

@@ -1,5 +1,7 @@
 # Cuberite
 
+Minimum Tyravex Panel: **1.0.0-rc.15**. Agent installer capabilities are also required.
+
 Original Tyravex native Linux amd64 Egg for official Cuberite build 445.
 The immutable build URL, 4,964,571-byte GZIP archive and reviewed SHA-256 are
 pinned in panel and agent. Requires 1024 MiB RAM/disk and

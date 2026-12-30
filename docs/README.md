@@ -37,3 +37,7 @@ definitions for the Tyravex hosting ecosystem.
 
 The Panel owns catalog browsing, approval and automatic update policy.
 This repository provides the versioned data and validation tooling.
+
+## Panel compatibility
+
+See [minimum panel versions](minimum-panel-versions.md) for the per-Egg release requirements and import behavior.

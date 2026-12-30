@@ -7,7 +7,8 @@
       "description": "Minecraft Java Vanilla template with default artwork and administrator-controlled official version availability. Execution requires Minecraft provisioning support in the panel and agent.",
       "category": "games",
       "version": "1.2.0",
-      "path": "eggs-v2/games/minecraft-java-vanilla/egg.json"
+      "path": "eggs-v2/games/minecraft-java-vanilla/egg.json",
+      "minPanelVersion": "1.0.0-rc.1"
     },
     {
       "id": "tyravex.valheim.vanilla",
@@ -15,7 +16,8 @@
       "description": "Valheim dedicated server installed anonymously with SteamCMD. Requires the Valheim SteamCMD capability in the panel and agent, Linux amd64 containers and two consecutive UDP allocations.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/valheim-vanilla/egg.json"
+      "path": "eggs-v2/games/valheim-vanilla/egg.json",
+      "minPanelVersion": "1.0.0-rc.1"
     },
     {
       "id": "tyravex.minecraft.java.paper",
@@ -23,7 +25,8 @@
       "description": "Minecraft Java Paper server with a pinned official installer, version selection and persistent service data.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/minecraft-java-paper/egg.json"
+      "path": "eggs-v2/games/minecraft-java-paper/egg.json",
+      "minPanelVersion": "1.0.0-rc.8"
     },
     {
       "id": "tyravex.minecraft.java.spigot",
@@ -31,7 +34,8 @@
       "description": "Minecraft Java Spigot server compiled from official BuildTools. Select the game version before installation.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/minecraft-java-spigot/egg.json"
+      "path": "eggs-v2/games/minecraft-java-spigot/egg.json",
+      "minPanelVersion": "1.0.0-rc.8"
     },
     {
       "id": "tyravex.minecraft.java.purpur",
@@ -39,7 +43,8 @@
       "description": "Minecraft Java Purpur server with a pinned official installer, version selection and persistent service data.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/minecraft-java-purpur/egg.json"
+      "path": "eggs-v2/games/minecraft-java-purpur/egg.json",
+      "minPanelVersion": "1.0.0-rc.8"
     },
     {
       "id": "tyravex.minecraft.java.fabric",
@@ -47,7 +52,8 @@
       "description": "Minecraft Java Fabric server with a pinned official installer, version selection and persistent service data.",
       "version": "1.0.1",
       "category": "games",
-      "path": "eggs-v2/games/minecraft-java-fabric/egg.json"
+      "path": "eggs-v2/games/minecraft-java-fabric/egg.json",
+      "minPanelVersion": "1.0.0-rc.8"
     },
     {
       "id": "tyravex.minecraft.java.forge",
@@ -55,7 +61,8 @@
       "description": "Minecraft Java Forge server with a pinned official installer, version selection and persistent service data.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/minecraft-java-forge/egg.json"
+      "path": "eggs-v2/games/minecraft-java-forge/egg.json",
+      "minPanelVersion": "1.0.0-rc.8"
     },
     {
       "id": "tyravex.minecraft.java.neoforge",
@@ -63,7 +70,8 @@
       "description": "Minecraft Java NeoForge server with a pinned official installer, version selection and persistent service data.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/minecraft-java-neoforge/egg.json"
+      "path": "eggs-v2/games/minecraft-java-neoforge/egg.json",
+      "minPanelVersion": "1.0.0-rc.8"
     },
     {
       "id": "tyravex.minecraft.proxy.velocity",
@@ -71,7 +79,8 @@
       "description": "Velocity proxy with pinned official downloads, panel-managed backend services and an assigned TCP port. Backend forwarding and firewall configuration must be completed separately.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/minecraft-proxy-velocity/egg.json"
+      "path": "eggs-v2/games/minecraft-proxy-velocity/egg.json",
+      "minPanelVersion": "1.0.0-rc.9"
     },
     {
       "id": "tyravex.minecraft.proxy.bungeecord",
@@ -79,7 +88,8 @@
       "description": "BungeeCord proxy with pinned official downloads, panel-managed backend services and an assigned TCP port. Backend forwarding and firewall configuration must be completed separately.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/minecraft-proxy-bungeecord/egg.json"
+      "path": "eggs-v2/games/minecraft-proxy-bungeecord/egg.json",
+      "minPanelVersion": "1.0.0-rc.9"
     },
     {
       "id": "tyravex.sevendaystodie.vanilla",
@@ -87,7 +97,8 @@
       "description": "7 Days to Die dedicated server, installed from Steam app 294420. Requires the matching Tyravex agent recipe and TCP/UDP port group. Worlds and the managed configuration persist across restarts.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/7-days-to-die-vanilla/egg.json"
+      "path": "eggs-v2/games/7-days-to-die-vanilla/egg.json",
+      "minPanelVersion": "1.0.0-rc.12"
     },
     {
       "id": "tyravex.hytale.vanilla",
@@ -95,7 +106,8 @@
       "description": "Hytale dedicated server with Java 25, official authenticated downloads and a panel-managed UDP allocation. Each service owner connects their own Hytale account using browser device authorization.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/hytale-vanilla/egg.json"
+      "path": "eggs-v2/games/hytale-vanilla/egg.json",
+      "minPanelVersion": "1.0.0-rc.12"
     },
     {
       "id": "tyravex.americasarmy.provinggrounds",
@@ -103,7 +115,8 @@
       "description": "Native Linux dedicated server installed anonymously from Steam app 203300. Requires the matching Tyravex native Steam recipe. The panel allocates and controls gameplay, authentication and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/americas-army-proving-grounds/egg.json"
+      "path": "eggs-v2/games/americas-army-proving-grounds/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.colonysurvival.vanilla",
@@ -111,7 +124,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 748090). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/colony-survival/egg.json"
+      "path": "eggs-v2/games/colony-survival/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.avorion.vanilla",
@@ -119,7 +133,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 565060). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/avorion/egg.json"
+      "path": "eggs-v2/games/avorion/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.barotrauma.vanilla",
@@ -127,7 +142,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 1026340). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/barotrauma/egg.json"
+      "path": "eggs-v2/games/barotrauma/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.palworld.vanilla",
@@ -135,7 +151,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 2394010). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/palworld/egg.json"
+      "path": "eggs-v2/games/palworld/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.counterstrike16.vanilla",
@@ -143,7 +160,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 90). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/counter-strike-1-6-vanilla/egg.json"
+      "path": "eggs-v2/games/counter-strike-1-6-vanilla/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.counterstrike.source",
@@ -151,7 +169,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 232330). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/counter-strike-source/egg.json"
+      "path": "eggs-v2/games/counter-strike-source/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.armareforger.vanilla",
@@ -159,7 +178,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 1874900). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/arma-reforger/egg.json"
+      "path": "eggs-v2/games/arma-reforger/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.fistfuloffrags.vanilla",
@@ -167,7 +187,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 295230). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/fistful-of-frags/egg.json"
+      "path": "eggs-v2/games/fistful-of-frags/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.citadel.vanilla",
@@ -175,7 +196,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 489650). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/citadel-forged-with-fire/egg.json"
+      "path": "eggs-v2/games/citadel-forged-with-fire/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.dontstarvetogether.vanilla",
@@ -183,7 +205,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 343050). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/dont-starve-together/egg.json"
+      "path": "eggs-v2/games/dont-starve-together/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.archean.vanilla",
@@ -191,7 +214,8 @@
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 3557220). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/archean/egg.json"
+      "path": "eggs-v2/games/archean/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.assaultcube.vanilla",
@@ -199,7 +223,8 @@
       "description": "Native Linux server from the immutable official AssaultCube archive. The agent verifies size and SHA-256 before safe extraction. LAN mode is the default; public discovery requires the owner server key.",
       "version": "1.0.0",
       "category": "games",
-      "path": "eggs-v2/games/assaultcube/egg.json"
+      "path": "eggs-v2/games/assaultcube/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.ddnet.vanilla",
@@ -207,7 +232,8 @@
       "version": "1.0.0",
       "description": "Native Linux DDNet server from a reviewed official release archive.",
       "category": "games",
-      "path": "eggs-v2/games/ddnet/egg.json"
+      "path": "eggs-v2/games/ddnet/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.factorio.vanilla",
@@ -215,7 +241,8 @@
       "version": "1.0.0",
       "description": "Native Linux Factorio Headless from a reviewed official release with persistent saves and managed UDP.",
       "category": "games",
-      "path": "eggs-v2/games/factorio/egg.json"
+      "path": "eggs-v2/games/factorio/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.halflife2.deathmatch",
@@ -223,7 +250,8 @@
       "version": "1.0.0",
       "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 232370). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
       "category": "games",
-      "path": "eggs-v2/games/half-life-2-deathmatch/egg.json"
+      "path": "eggs-v2/games/half-life-2-deathmatch/egg.json",
+      "minPanelVersion": "1.0.0-rc.14"
     },
     {
       "id": "tyravex.kissmp.vanilla",
@@ -231,7 +259,8 @@
       "version": "1.0.0",
       "description": "Native Linux KissMP server for BeamNG.drive, using a reviewed official release and panel-managed UDP.",
       "category": "games",
-      "path": "eggs-v2/games/kissmp/egg.json"
+      "path": "eggs-v2/games/kissmp/egg.json",
+      "minPanelVersion": "1.0.0-rc.15"
     },
     {
       "id": "tyravex.cuberite.vanilla",
@@ -239,7 +268,8 @@
       "version": "1.0.0",
       "description": "Native C++ Minecraft-compatible server, official Linux build 445, with preserved worlds and Lua plugins.",
       "category": "games",
-      "path": "eggs-v2/games/cuberite/egg.json"
+      "path": "eggs-v2/games/cuberite/egg.json",
+      "minPanelVersion": "1.0.0-rc.15"
     }
   ]
 }

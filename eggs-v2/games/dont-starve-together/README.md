@@ -1,5 +1,7 @@
 # Don't Starve Together
 
+Minimum Tyravex Panel: **1.0.0-rc.14**. Agent installer capabilities are also required.
+
 Original Tyravex native Linux recipe for Steam application 343050. Requires
 2 GiB RAM and 8 GiB service disk space. One Master world is supported; caves
 and multiple shards require a separate reviewed lifecycle and are not spawned.

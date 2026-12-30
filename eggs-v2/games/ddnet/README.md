@@ -1,5 +1,7 @@
 # DDraceNetwork (DDNet)
 
+Minimum Tyravex Panel: **1.0.0-rc.14**. Agent installer capabilities are also required.
+
 Original Tyravex native archive recipe for official DDNet 20.3, Linux amd64.
 It requires the matching panel and `service.native-archive.ddnet.v1`, at least
 512 MiB RAM and 1024 MiB disk. The reviewed 46,164,876-byte XZ artifact and its

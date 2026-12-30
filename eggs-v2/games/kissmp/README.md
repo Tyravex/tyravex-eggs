@@ -1,5 +1,7 @@
 # KissMP Server
 
+Minimum Tyravex Panel: **1.0.0-rc.15**. Agent installer capabilities are also required.
+
 Original Tyravex native Linux amd64 Egg for KissMP 0.8.0, a BeamNG.drive
 multiplayer server. Requires `service.native-archive.kissmp.v1`, 512 MiB RAM
 and 1024 MiB disk. The official GitHub ZIP URL, exact 23,342,449-byte length,

@@ -95,3 +95,7 @@ GPL-3.0; see [LICENSE](LICENSE).
 - [KissMP Server](eggs-v2/games/kissmp/README.md): reviewed native ZIP for BeamNG.drive, managed UDP and preserved owner JSON settings.
 
 - [Cuberite](eggs-v2/games/cuberite/README.md): fixed native C++ build, preserved repeated world/plugin configuration and verified status/save/restart.
+
+## Panel compatibility
+
+See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg release requirements and import behavior.

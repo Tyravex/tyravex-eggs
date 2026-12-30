@@ -160,7 +160,8 @@ export async function validateRegistryV1(rootDir = repositoryRoot, options = {})
       const ids = new Set(); const paths = new Set();
       for (const [i, entry] of registry.eggs.entries()) {
         const where = `registry.eggs[${i}]`;
-        if (!allowed(entry, ['id', 'name', 'description', 'category', 'version', 'path'], where)) continue;
+        if (!object(entry, ['id', 'name', 'description', 'category', 'version', 'path'], ['minPanelVersion'], where)) continue;
+        if ('minPanelVersion' in entry && (typeof entry.minPanelVersion !== 'string' || entry.minPanelVersion.length > 80 || entry.minPanelVersion.trim() !== entry.minPanelVersion || !/^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})(?:-(?:beta|rc)\.(0|[1-9][0-9]{0,8}))?$/.test(entry.minPanelVersion))) fail(where, 'invalid minimum panel version');
         if (!idOk(entry.id) || !str(entry.name, 3, 100) || !str(entry.description, 0, 500) || !versionOk(entry.version) || !categories.has(entry.category)) fail(where, 'invalid metadata');
         if (ids.has(entry.id)) fail(where, 'duplicate id'); ids.add(entry.id);
         if (paths.has(entry.path)) fail(where, 'duplicate path'); paths.add(entry.path);

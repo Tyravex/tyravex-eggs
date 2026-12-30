@@ -1,0 +1,27 @@
+# Minimum panel versions
+
+Every published catalog entry declares `minPanelVersion`. The requirement belongs to the Eggs repository, not a hardcoded panel identity map.
+
+It records the first released panel containing the supported installer, not the date an Egg JSON file was created or the current game version. Updating an Egg does not automatically raise this minimum. Raise it when a new definition actually requires newer host behavior.
+
+## Audited release history
+
+| Minimum panel | Eggs | First installer support |
+| --- | --- | --- |
+| 1.0.0-rc.1 | Discord Bot - Node.js, Discord Bot - Python, Telegram Bot - Python, Telegram Bot - Node.js, Universal Node.js, Universal Python, Minecraft Java - Vanilla, Valheim - Vanilla | `4684540`; release tag `v1.0.0-rc.1` |
+| 1.0.0-rc.8 | Minecraft Java - Paper, Minecraft Java - Spigot, Minecraft Java - Purpur, Minecraft Java - Fabric, Minecraft Java - Forge, Minecraft Java - NeoForge | `cfaed71`; release tag `v1.0.0-rc.8` |
+| 1.0.0-rc.9 | Minecraft Proxy - Velocity, Minecraft Proxy - BungeeCord | `70e9ddc`; release tag `v1.0.0-rc.9` |
+| 1.0.0-rc.12 | 7 Days to Die - Vanilla, Hytale - Vanilla | `c74da20`; release tag `v1.0.0-rc.12` |
+| 1.0.0-rc.14 | America's Army: Proving Grounds, Colony Survival, Avorion, Barotrauma, Palworld, Counter-Strike 1.6 - Vanilla, Counter-Strike: Source, Arma Reforger, Fistful of Frags, Citadel: Forged with Fire, Don't Starve Together, Archean, AssaultCube, DDraceNetwork (DDNet), Factorio Headless, Half-Life 2: Deathmatch | `b0d902f`; release tag `v1.0.0-rc.14` |
+| 1.0.0-rc.15 | KissMP Server, Cuberite | `582c101 / f2200d1`; release tag `v1.0.0-rc.15` |
+
+## Compatibility behavior
+
+- Values use canonical `MAJOR.MINOR.PATCH`, optionally `-beta.N` or `-rc.N`; no `v` prefix. RC sequence numbers are compared numerically.
+- The new panel catalog shows the minimum and refuses imports/synchronization below it. A source checkout without a release version is explicitly identified as development; compiled installer and agent capability checks still apply.
+- Older panels may ignore this additive catalog field. Their installer capability checks remain essential; this field cannot retroactively add a guard to an old release.
+- Minimums stay outside immutable Egg manifests. Existing imported versions retain their hashes and do not become conflicting definitions just because catalog metadata was added.
+- Unpublished recipes under `drafts/` have no claimed released minimum and remain unavailable. Application profiles reuse their parent Egg requirement and still have their own runtime/application constraints.
+- Agent capabilities, Linux support, allocated ports, license/authentication requirements and actual installation readiness are separate checks. This field is not a guarantee of game-client compatibility.
+
+For new Eggs, confirm the first panel release containing their installer before publishing. The registry schemas accept legacy missing fields for format compatibility; the published-catalog coverage test requires a minimum on every official entry.

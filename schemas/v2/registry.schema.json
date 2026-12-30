@@ -5,7 +5,10 @@
   "description": "Versioned registry of declarative Egg v2 manifests.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "eggs"],
+  "required": [
+    "schemaVersion",
+    "eggs"
+  ],
   "properties": {
     "schemaVersion": {
       "const": 2
@@ -44,7 +47,11 @@
           "minLength": 1
         },
         "category": {
-          "enum": ["bots", "games", "applications"]
+          "enum": [
+            "bots",
+            "games",
+            "applications"
+          ]
         },
         "version": {
           "type": "string",
@@ -53,6 +60,12 @@
         "path": {
           "type": "string",
           "pattern": "^eggs-v2/(bots|games|applications)/[a-z0-9-]+/egg\\.json$"
+        },
+        "minPanelVersion": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})(?:-(?:beta|rc)\\.(0|[1-9][0-9]{0,8}))?$(?![\\s\\S])",
+          "description": "First released Tyravex panel supporting this Egg installer; independent of the Egg and game versions."
         }
       }
     }

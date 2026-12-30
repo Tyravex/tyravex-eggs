@@ -52,6 +52,12 @@
           "path": {
             "type": "string",
             "pattern": "^eggs/[a-z0-9-]+/[a-z0-9-]+/egg\\.json$"
+          },
+          "minPanelVersion": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})(?:-(?:beta|rc)\\.(0|[1-9][0-9]{0,8}))?$(?![\\s\\S])",
+            "description": "First released Tyravex panel supporting this Egg installer; independent of the Egg and game versions."
           }
         }
       }

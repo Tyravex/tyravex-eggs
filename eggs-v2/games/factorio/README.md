@@ -1,5 +1,7 @@
 # Factorio Headless
 
+Minimum Tyravex Panel: **1.0.0-rc.14**. Agent installer capabilities are also required.
+
 Original Tyravex native archive Egg for official Factorio Headless 2.1.28,
 Linux amd64. Requires `service.native-archive.factorio.v1`, 2048 MiB RAM and
 2048 MiB disk. The reviewed 62,999,124-byte official XZ archive, versioned URL

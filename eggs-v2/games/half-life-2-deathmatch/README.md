@@ -1,5 +1,7 @@
 # Half-Life 2: Deathmatch
 
+Minimum Tyravex Panel: **1.0.0-rc.14**. Agent installer capabilities are also required.
+
 Original Tyravex Egg for the official Linux dedicated server installed
 anonymously with SteamCMD App ID 232370. No client files, Windows emulation,
 third-party launch scripts or alternate account credentials are required.

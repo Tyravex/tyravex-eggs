@@ -1,5 +1,7 @@
 # Counter-Strike 1.6 - Vanilla
 
+Minimum Tyravex Panel: **1.0.0-rc.14**. Agent installer capabilities are also required.
+
 Original Tyravex v2 recipe for the native Linux dedicated server. Files are
 installed anonymously with SteamCMD App ID 90; no Windows emulation
 or remote installer shell scripts are used. Requires an updated panel and an

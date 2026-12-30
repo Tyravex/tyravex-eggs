@@ -1,5 +1,7 @@
 # 7 Days to Die - Vanilla
 
+Minimum Tyravex Panel: **1.0.0-rc.12**. Agent installer capabilities are also required.
+
 This recipe uses the official anonymous SteamCMD dedicated-server App ID **294420**. It requires `service.steamcmd.sevendaystodie.v1`, Linux amd64 containers, at least 8192 MiB RAM and 20480 MiB disk. Plan additional disk for worlds, generated maps and backups.
 
 The panel allocates one TCP port and four consecutive UDP ports: internally TCP 26900 and UDP 26900-26903. Never expose the private Telnet control port 8081. The agent generates its control password outside the browsable project and uses container loopback for commands and graceful shutdown.

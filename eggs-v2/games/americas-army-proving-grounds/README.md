@@ -1,5 +1,7 @@
 # America's Army: Proving Grounds
 
+Minimum Tyravex Panel: **1.0.0-rc.14**. Agent installer capabilities are also required.
+
 Native Linux dedicated server installed anonymously with SteamCMD (App ID 203300).
 The Egg is a Tyravex v2 declaration. It does not contain a third-party installer
 script or require Wine/Proton.

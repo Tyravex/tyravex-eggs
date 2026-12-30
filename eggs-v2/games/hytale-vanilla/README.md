@@ -1,5 +1,7 @@
 # Hytale - Vanilla
 
+Minimum Tyravex Panel: **1.0.0-rc.12**. Agent installer capabilities are also required.
+
 This recipe requires the Tyravex agent capability `service.hytale.v1`, Linux amd64 containers, Java 25, at least 4096 MiB RAM and 16384 MiB disk. Docker Desktop must use Linux containers. Larger releases may need more disk for the download archive and extracted assets.
 
 The service owner authorizes **two separate clients** in the panel: the official downloader and the game server. The server authorization also requires selecting a profile belonging to that account. The owner enters a short-lived code on the Hytale website; passwords never enter Tyravex. Account entitlement and provider limits still apply.

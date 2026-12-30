@@ -1,5 +1,7 @@
 # AssaultCube
 
+Minimum Tyravex Panel: **1.0.0-rc.14**. Agent installer capabilities are also required.
+
 Original Tyravex native archive recipe for AssaultCube 1.3.0.2 (official Linux
 artifact filename includes `RC1`). Requires the matching panel and agent capability
 `service.native-archive.assaultcube.v1`, 512 MiB RAM and 1024 MiB disk minimum.
