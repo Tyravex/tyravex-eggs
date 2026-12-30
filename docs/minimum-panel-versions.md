@@ -45,3 +45,7 @@ Mindustry requires panel `1.0.0-rc.19`, the first release containing its reviewe
 ## Limbo extension
 
 Limbo requires panel `1.0.0-rc.20`, the first release containing its reviewed Java/main-class, properties and TCP lobby contract. Its provider ALPHA status and the matching agent capability are independent of the Egg definition version.
+
+## Impostor extension
+
+Impostor requires panel `1.0.0-rc.21`, the first release containing its reviewed ASP.NET Core 10 provisioning, paired TCP/UDP and administrator-owned advertised IPv4 contract. Modern client HTTPS requirements remain separate from Egg definition and provider versions.

@@ -1443,6 +1443,53 @@
               "const": true
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "dotnetMajor",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "impostor"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://github.com/Impostor/Impostor/releases/download/v1.10.10/Impostor-Server_1.10.10_linux-x64.tar.gz",
+                "bytes": 649809,
+                "sha256": "39362bc4fe5f09098fb60140be8ea55ca05a4c020a06a2a6e594269b71b0905d",
+                "format": "tar.gz",
+                "maxEntries": 32,
+                "maxUnpackedBytes": 4194304
+              }
+            },
+            "dotnetMajor": {
+              "const": 10
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
         }
       ]
     }
@@ -2360,6 +2407,87 @@
               "stopCommand": "stop",
               "consoleInput": true,
               "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.impostor.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "Impostor.Server",
+                "args": []
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-udp",
+                  "protocol": "udp",
+                  "containerPort": 22023
+                },
+                {
+                  "name": "matchmaking-http",
+                  "protocol": "tcp",
+                  "containerPort": 22023
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "impostor-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": []
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "impostor",
+              "artifact": {
+                "url": "https://github.com/Impostor/Impostor/releases/download/v1.10.10/Impostor-Server_1.10.10_linux-x64.tar.gz",
+                "bytes": 649809,
+                "sha256": "39362bc4fe5f09098fb60140be8ea55ca05a4c020a06a2a6e594269b71b0905d",
+                "format": "tar.gz",
+                "maxEntries": 32,
+                "maxUnpackedBytes": 4194304
+              },
+              "dotnetMajor": 10,
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60
             }
           }
         }

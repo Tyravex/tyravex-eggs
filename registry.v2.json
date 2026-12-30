@@ -315,6 +315,15 @@
       "category": "games",
       "path": "eggs-v2/games/limbo/egg.json",
       "minPanelVersion": "1.0.0-rc.20"
+    },
+    {
+      "id": "tyravex.impostor.vanilla",
+      "name": "Among Us - Impostor",
+      "version": "1.0.0",
+      "description": "Impostor 1.10.10 native Among Us server with pinned ASP.NET Core 10, allocated TCP/UDP and administrator-owned advertised IPv4. Modern clients also require an external HTTPS matchmaking reverse proxy.",
+      "category": "games",
+      "path": "eggs-v2/games/impostor/egg.json",
+      "minPanelVersion": "1.0.0-rc.21"
     }
   ]
 }
