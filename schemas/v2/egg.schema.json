@@ -1383,6 +1383,66 @@
               "const": true
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "javaMajor",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "consoleInput",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "limbo"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://cdn.modrinth.com/data/gIDqs3gn/versions/ok8llpBH/Limbo-2026.0.6-ALPHA-26.4.1.jar",
+                "bytes": 9051179,
+                "sha256": "b19bfe2f32f7419cba7e4a3f5ca05547939e84a33b30f588415bc38647d15a0a",
+                "format": "jar",
+                "mainClass": "com.loohp.limbo.Limbo",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 67108864
+              }
+            },
+            "javaMajor": {
+              "const": 21
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            },
+            "stopCommand": {
+              "const": "stop"
+            },
+            "consoleInput": {
+              "const": true
+            },
+            "terminal": {
+              "const": true
+            }
+          }
         }
       ]
     }
@@ -2201,6 +2261,103 @@
               "stopSignal": "SIGINT",
               "stopTimeoutSeconds": 60,
               "stopCommand": "exit",
+              "consoleInput": true,
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.limbo.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "server.jar",
+                "args": [
+                  "-Xms64M",
+                  "-XX:MaxRAMPercentage=70",
+                  "-jar",
+                  "server.jar",
+                  "--nogui"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-tcp",
+                  "protocol": "tcp",
+                  "containerPort": 25565
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "limbo-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "limbo",
+              "artifact": {
+                "url": "https://cdn.modrinth.com/data/gIDqs3gn/versions/ok8llpBH/Limbo-2026.0.6-ALPHA-26.4.1.jar",
+                "bytes": 9051179,
+                "sha256": "b19bfe2f32f7419cba7e4a3f5ca05547939e84a33b30f588415bc38647d15a0a",
+                "format": "jar",
+                "mainClass": "com.loohp.limbo.Limbo",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 67108864
+              },
+              "javaMajor": 21,
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "stop",
               "consoleInput": true,
               "terminal": true
             }

@@ -107,3 +107,5 @@ See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg rel
 - [GTA Connected native Linux server](eggs-v2/games/gtac/README.md)
 
 - [Mindustry headless Java server](eggs-v2/games/mindustry/README.md)
+
+- [Limbo standalone Minecraft lobby (ALPHA)](eggs-v2/games/limbo/README.md)

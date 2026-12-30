@@ -83,6 +83,8 @@ const files = [
     'artwork/archean/banner.png',
     'eggs-v2/games/factorio/egg.json',
     'artwork/factorio/banner.png',
+    'eggs-v2/games/limbo/egg.json',
+    'artwork/limbo/banner.png',
     'eggs-v2/games/mindustry/egg.json',
     'artwork/mindustry/banner.png',
     'eggs-v2/games/gtac/egg.json',

@@ -306,6 +306,15 @@
       "category": "games",
       "path": "eggs-v2/games/mindustry/egg.json",
       "minPanelVersion": "1.0.0-rc.19"
+    },
+    {
+      "id": "tyravex.limbo.vanilla",
+      "name": "Limbo Minecraft Lobby (ALPHA)",
+      "version": "1.0.0",
+      "description": "Official Limbo 2026.0.6-ALPHA for Minecraft 26.4.1: standalone AFK/waiting-room server, not a survival engine.",
+      "category": "games",
+      "path": "eggs-v2/games/limbo/egg.json",
+      "minPanelVersion": "1.0.0-rc.20"
     }
   ]
 }

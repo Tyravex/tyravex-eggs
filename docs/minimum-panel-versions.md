@@ -41,3 +41,7 @@ GTA Connected requires panel `1.0.0-rc.18`, the first release containing its rev
 ## Mindustry extension
 
 Mindustry requires panel `1.0.0-rc.19`, the first release containing its reviewed Java/JAR, save-before-exit and TCP/UDP contract. The agent capability is checked independently.
+
+## Limbo extension
+
+Limbo requires panel `1.0.0-rc.20`, the first release containing its reviewed Java/main-class, properties and TCP lobby contract. Its provider ALPHA status and the matching agent capability are independent of the Egg definition version.
