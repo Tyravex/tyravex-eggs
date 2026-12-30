@@ -25,3 +25,7 @@ It records the first released panel containing the supported installer, not the 
 - Agent capabilities, Linux support, allocated ports, license/authentication requirements and actual installation readiness are separate checks. This field is not a guarantee of game-client compatibility.
 
 For new Eggs, confirm the first panel release containing their installer before publishing. The registry schemas accept legacy missing fields for format compatibility; the published-catalog coverage test requires a minimum on every official entry.
+
+## BeamMP extension
+
+BeamMP requires panel `1.0.0-rc.16`, the first release with its reviewed ELF provisioning recipe. Its acceptance and agent capability are independent of public server-list authentication.

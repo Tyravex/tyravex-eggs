@@ -99,3 +99,5 @@ GPL-3.0; see [LICENSE](LICENSE).
 ## Panel compatibility
 
 See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg release requirements and import behavior.
+
+- [BeamMP Server](eggs-v2/games/beammp/README.md): official native Linux server, allocated TCP/UDP and protected owner Keymaster settings.

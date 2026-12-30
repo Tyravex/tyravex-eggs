@@ -270,6 +270,15 @@
       "category": "games",
       "path": "eggs-v2/games/cuberite/egg.json",
       "minPanelVersion": "1.0.0-rc.15"
+    },
+    {
+      "id": "tyravex.beammp.vanilla",
+      "name": "BeamMP Server",
+      "version": "1.0.0",
+      "description": "Official BeamMP 3.9.3 native Linux server for BeamNG.drive, managed TCP/UDP and private owner authentication.",
+      "category": "games",
+      "path": "eggs-v2/games/beammp/egg.json",
+      "minPanelVersion": "1.0.0-rc.16"
     }
   ]
 }
