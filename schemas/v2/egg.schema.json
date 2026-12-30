@@ -936,6 +936,53 @@
               "const": 60
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "terminal",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "ddnet"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://ddnet.org/downloads/DDNet-20.3-linux_x86_64.tar.xz",
+                "sha256": "b99e55ba3acd1f83aa7a175ef6ec022eeabae02b3c02b37fff85a533d590691d",
+                "bytes": 46164876,
+                "format": "tar.xz",
+                "maxEntries": 2000,
+                "maxUnpackedBytes": 201326592
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "terminal": {
+              "const": true
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
         }
       ]
     }

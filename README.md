@@ -85,3 +85,5 @@ GPL-3.0; see [LICENSE](LICENSE).
 ## Native archive recipes
 
 - [AssaultCube](eggs-v2/games/assaultcube/README.md): verified official Linux archive, managed UDP pair and private owner key.
+
+- [DDraceNetwork / DDNet](eggs-v2/games/ddnet/README.md): official checked Linux archive, persistent ranks, protected RCON and two supplied artwork choices.

@@ -5,9 +5,10 @@ import {createHash} from 'node:crypto';
 import {validateEggV2} from '../../../../src/core/validation/egg-v2.mjs';
 const root=new URL('../../../../',import.meta.url);
 const egg=JSON.parse(await readFile(new URL('drafts/games/ddnet/egg.json',root)));
-test('DDNet remains unavailable until game networking is accepted',async()=>{
+test('The rejected DDNet Steam draft remains invalid while the accepted archive is available',async()=>{
  const registry=JSON.parse(await readFile(new URL('registry.v2.json',root)));
- assert.equal(registry.eggs.some(e=>e.id===egg.metadata.id),false);
+ const entry=registry.eggs.find(e=>e.id===egg.metadata.id);assert.equal(entry.path,'eggs-v2/games/ddnet/egg.json');
+ const accepted=JSON.parse(await readFile(new URL(entry.path,root)));assert.equal(accepted.provisioning.kind,'native-archive');
  assert.equal(validateEggV2(egg).valid,false);
 });
 test('DDNet draft preserves the supplied artwork checksum',async()=>{

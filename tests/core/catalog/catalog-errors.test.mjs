@@ -81,6 +81,9 @@ const files = [
     'artwork/dont-starve-together/banner.png',
     'eggs-v2/games/archean/egg.json',
     'artwork/archean/banner.png',
+    'eggs-v2/games/ddnet/egg.json',
+    'artwork/ddnet/banner.png',
+    'artwork/ddnet/banner-alternative.png',
     'eggs-v2/games/assaultcube/egg.json',
     'artwork/assaultcube/banner.png',
     'artwork/americas-army-proving-grounds/banner.png'

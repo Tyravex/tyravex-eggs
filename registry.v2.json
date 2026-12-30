@@ -200,6 +200,14 @@
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/assaultcube/egg.json"
+    },
+    {
+      "id": "tyravex.ddnet.vanilla",
+      "name": "DDraceNetwork (DDNet)",
+      "version": "1.0.0",
+      "description": "Native Linux DDNet server from a reviewed official release archive.",
+      "category": "games",
+      "path": "eggs-v2/games/ddnet/egg.json"
     }
   ]
 }

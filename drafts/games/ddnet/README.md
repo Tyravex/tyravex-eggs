@@ -16,3 +16,7 @@ This draft and supplied artwork are outside the installable registry, schema,
 panel recipe list and agent capabilities. Activate only after a supported
 source route and the real native lifecycle are accepted. No upstream installer,
 script or description is included.
+
+## Superseded installation route
+
+The anonymous Steam candidate remains rejected as recorded above. The separate original native archive recipe under `eggs-v2/games/ddnet` now provides the accepted installation route. This historical draft and its tag do not become executable.
