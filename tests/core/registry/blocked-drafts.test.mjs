@@ -12,3 +12,12 @@ test('a provider-blocked Banana Shooter draft is not advertised as installable',
  const note=await readFile(new URL('../../../drafts/games/banana-shooter/README.md',import.meta.url),'utf8');
  assert.match(note,/No subscription/);
 });
+
+test('download-limited Sauerbraten stays outside the installable catalog',async()=>{
+ const catalog=await loadCatalog();assert.equal(catalog.some(e=>e.id==='tyravex.sauerbraten.vanilla'),false);
+ const draft=JSON.parse(await readFile(new URL('../../../drafts/games/sauerbraten/egg.json',import.meta.url)));
+ const banner=await readFile(new URL('../../../drafts/games/sauerbraten/artwork/banner.png',import.meta.url));
+ assert.equal(createHash('sha256').update(banner).digest('hex'),draft.artwork.banner.sha256);
+ const note=await readFile(new URL('../../../drafts/games/sauerbraten/README.md',import.meta.url),'utf8');
+ assert.match(note,/100 GB total batch budget/);assert.match(note,/not a supported installation/);
+});
