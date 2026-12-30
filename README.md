@@ -89,3 +89,5 @@ GPL-3.0; see [LICENSE](LICENSE).
 - [DDraceNetwork / DDNet](eggs-v2/games/ddnet/README.md): official checked Linux archive, persistent ranks, protected RCON and two supplied artwork choices.
 
 - [Factorio Headless](eggs-v2/games/factorio/README.md): official checked Linux archive, preserved worlds and protected optional public-listing credentials.
+
+- [Half-Life 2: Deathmatch](eggs-v2/games/half-life-2-deathmatch/README.md): official native Linux dedicated server with managed UDP and private console shutdown.

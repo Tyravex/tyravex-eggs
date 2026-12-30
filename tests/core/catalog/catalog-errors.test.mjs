@@ -88,6 +88,8 @@ const files = [
     'artwork/ddnet/banner-alternative.png',
     'eggs-v2/games/assaultcube/egg.json',
     'artwork/assaultcube/banner.png',
+    'eggs-v2/games/half-life-2-deathmatch/egg.json',
+    'artwork/half-life-2-deathmatch/banner.png',
     'artwork/americas-army-proving-grounds/banner.png'
 ];
 

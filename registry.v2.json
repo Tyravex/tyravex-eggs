@@ -216,6 +216,14 @@
       "description": "Native Linux Factorio Headless from a reviewed official release with persistent saves and managed UDP.",
       "category": "games",
       "path": "eggs-v2/games/factorio/egg.json"
+    },
+    {
+      "id": "tyravex.halflife2.deathmatch",
+      "name": "Half-Life 2: Deathmatch",
+      "version": "1.0.0",
+      "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 232370). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
+      "category": "games",
+      "path": "eggs-v2/games/half-life-2-deathmatch/egg.json"
     }
   ]
 }
