@@ -1,0 +1,2973 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Tyravex/tyravex-eggs/blob/main/schemas/v2/egg.schema.json",
+  "title": "Tyravex Egg v2 draft",
+  "description": "Declarative manifest contract; not an execution permission or installer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "metadata",
+    "runtime",
+    "source",
+    "network",
+    "storage",
+    "lifecycle",
+    "variables"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "runtime": {
+      "$ref": "#/$defs/image"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ports"
+      ],
+      "properties": {
+        "ports": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/port"
+          }
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mounts"
+      ],
+      "properties": {
+        "mounts": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/mount"
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/process"
+        }
+      }
+    },
+    "variables": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/variable"
+      }
+    },
+    "artwork": {
+      "$ref": "#/$defs/artwork"
+    },
+    "provisioning": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "versions"
+          ],
+          "properties": {
+            "kind": {
+              "const": "minecraft-vanilla"
+            },
+            "versions": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "channels",
+                "allowlist"
+              ],
+              "properties": {
+                "channels": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 4,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "release",
+                      "snapshot",
+                      "old_beta",
+                      "old_alpha"
+                    ]
+                  }
+                },
+                "allowlist": {
+                  "type": "array",
+                  "maxItems": 1000,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^[A-Za-z0-9_.+ -]+$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "valheim"
+            },
+            "appId": {
+              "const": 896660
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "versions",
+            "engine"
+          ],
+          "properties": {
+            "kind": {
+              "const": "minecraft"
+            },
+            "versions": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "channels",
+                "allowlist"
+              ],
+              "properties": {
+                "channels": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 4,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "release",
+                      "snapshot",
+                      "old_beta",
+                      "old_alpha"
+                    ]
+                  }
+                },
+                "allowlist": {
+                  "type": "array",
+                  "maxItems": 1000,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^[A-Za-z0-9_.+ -]+$"
+                  }
+                }
+              }
+            },
+            "engine": {
+              "enum": [
+                "paper",
+                "spigot",
+                "purpur",
+                "fabric",
+                "forge",
+                "neoforge"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "engine"
+          ],
+          "properties": {
+            "kind": {
+              "const": "minecraft-proxy"
+            },
+            "engine": {
+              "enum": [
+                "velocity",
+                "bungeecord"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "7-days-to-die"
+            },
+            "appId": {
+              "const": 294420
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "javaMajor",
+            "platform",
+            "architecture",
+            "authentication",
+            "downloaderUrl",
+            "downloaderSha256"
+          ],
+          "properties": {
+            "kind": {
+              "const": "hytale"
+            },
+            "javaMajor": {
+              "const": 25
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "authentication": {
+              "const": "owner-device-code"
+            },
+            "downloaderUrl": {
+              "const": "https://downloader.hytale.com/hytale-downloader.zip"
+            },
+            "downloaderSha256": {
+              "const": "9f6939cce346d2ad09490728bbd4b8a5bbe5cb3fd7f3934f2b52e3f2fa0b0aaf"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "americas-army-proving-grounds"
+            },
+            "appId": {
+              "const": 203300
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "colony-survival"
+            },
+            "appId": {
+              "const": 748090
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "avorion"
+            },
+            "appId": {
+              "const": 565060
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "barotrauma"
+            },
+            "appId": {
+              "const": 1026340
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "palworld"
+            },
+            "appId": {
+              "const": 2394010
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "counter-strike-1-6-vanilla"
+            },
+            "appId": {
+              "const": 90
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "quit"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "counter-strike-source"
+            },
+            "appId": {
+              "const": 232330
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "quit"
+            },
+            "terminal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "arma-reforger"
+            },
+            "appId": {
+              "const": 1874900
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "fistful-of-frags"
+            },
+            "appId": {
+              "const": 295230
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "quit"
+            },
+            "terminal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "citadel-forged-with-fire"
+            },
+            "appId": {
+              "const": 489650
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "dont-starve-together"
+            },
+            "appId": {
+              "const": 343050
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "c_shutdown()"
+            },
+            "terminal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "archean"
+            },
+            "appId": {
+              "const": 3557220
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "terminal",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "assaultcube"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://github.com/assaultcube/AC/releases/download/v1.3.0.2/AssaultCube_v1.3.0.2_LockdownEdition_RC1.tar.bz2",
+                "sha256": "9b3118e7929253f0114fa06cad8310faab646d177b4660406011152f34086b55",
+                "bytes": 52071427,
+                "format": "tar.bz2",
+                "maxEntries": 5000,
+                "maxUnpackedBytes": 134217728
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "terminal": {
+              "const": true
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "terminal",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "ddnet"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://ddnet.org/downloads/DDNet-20.3-linux_x86_64.tar.xz",
+                "sha256": "b99e55ba3acd1f83aa7a175ef6ec022eeabae02b3c02b37fff85a533d590691d",
+                "bytes": 46164876,
+                "format": "tar.xz",
+                "maxEntries": 2000,
+                "maxUnpackedBytes": 201326592
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "terminal": {
+              "const": true
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "terminal",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "factorio"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://factorio.com/get-download/2.1.28/headless/linux64",
+                "bytes": 62999124,
+                "sha256": "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb",
+                "format": "tar.xz",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 536870912
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "terminal": {
+              "const": true
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "half-life-2-deathmatch"
+            },
+            "appId": {
+              "const": 232370
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "quit"
+            },
+            "terminal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "kissmp"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://github.com/TheHellBox/KISS-multiplayer/releases/download/v0.8.0/KissMP_v0.8.0.zip",
+                "bytes": 23342449,
+                "sha256": "b0de0d10608e892e2a10faf8fba53177c9dd5a46a2ade5025848bfd59be1a05d",
+                "format": "zip",
+                "maxEntries": 32,
+                "maxUnpackedBytes": 100663296
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGTERM"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "cuberite"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://builds.cuberite.org/job/linux-x86_64/445/artifact/Cuberite.tar.gz",
+                "bytes": 4964571,
+                "sha256": "929293822b419c631493d7502b31f3fa04ba82deef82c79c83dea3316d1e2aae",
+                "format": "tar.gz",
+                "maxEntries": 1024,
+                "maxUnpackedBytes": 33554432
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "consoleInput",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "beammp"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://github.com/BeamMP/BeamMP-Server/releases/download/v3.9.3/BeamMP-Server.ubuntu.24.04.x86_64",
+                "bytes": 12331560,
+                "sha256": "7de765ccbb9c2ae685c5394c70518a1a948801fb488ea419150fb54f5b41bd0b",
+                "format": "elf",
+                "maxEntries": 1,
+                "maxUnpackedBytes": 16777216
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            },
+            "stopCommand": {
+              "const": "exit"
+            },
+            "consoleInput": {
+              "const": true
+            },
+            "terminal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "supportArtifact",
+            "platform",
+            "architecture",
+            "terminal",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "cs2d"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://www.unrealsoftware.de/files_pub/cs2d_dedicated_linux.zip",
+                "sha256": "a1b39e1f0aaca1903dc150dd9dfbfe67fcae67a264de56c3de1a7ba3b20ca7b0",
+                "bytes": 3903595,
+                "format": "zip",
+                "maxEntries": 2,
+                "maxUnpackedBytes": 16777216
+              }
+            },
+            "supportArtifact": {
+              "const": {
+                "url": "https://www.unrealsoftware.de/get.php?get=cs2d_1018_linux.zip&p=1",
+                "sha256": "855314b79c1cca60e93834461784882464fe00bf6a5aa2e86017c4ecbc4b16b1",
+                "bytes": 29404443,
+                "format": "zip",
+                "maxEntries": 1500,
+                "maxUnpackedBytes": 83886080
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "terminal": {
+              "const": true
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "gtac"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://gtaconnected.com/downloads/server/GTAC-Server-Linux-1.7.3.tar.gz",
+                "sha256": "033b9e7ba00695f35948bd75d10e44b8c616d535c314b26c48f5b0f972dac3ba",
+                "bytes": 13446184,
+                "format": "tar.gz",
+                "maxEntries": 20,
+                "maxUnpackedBytes": 67108864
+              }
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "javaMajor",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "consoleInput",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "mindustry"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://github.com/Anuken/Mindustry/releases/download/v160.9/server-release.jar",
+                "sha256": "426719062d280a3c5cef02a203ea37d708b829873ea8055877932e10a651839d",
+                "bytes": 19359009,
+                "format": "jar",
+                "maxEntries": 6000,
+                "maxUnpackedBytes": 67108864
+              }
+            },
+            "javaMajor": {
+              "const": 21
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            },
+            "stopCommand": {
+              "const": "exit"
+            },
+            "consoleInput": {
+              "const": true
+            },
+            "terminal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "javaMajor",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "consoleInput",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "limbo"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://cdn.modrinth.com/data/gIDqs3gn/versions/ok8llpBH/Limbo-2026.0.6-ALPHA-26.4.1.jar",
+                "bytes": 9051179,
+                "sha256": "b19bfe2f32f7419cba7e4a3f5ca05547939e84a33b30f588415bc38647d15a0a",
+                "format": "jar",
+                "mainClass": "com.loohp.limbo.Limbo",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 67108864
+              }
+            },
+            "javaMajor": {
+              "const": 21
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            },
+            "stopCommand": {
+              "const": "stop"
+            },
+            "consoleInput": {
+              "const": true
+            },
+            "terminal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "dotnetMajor",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "impostor"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://github.com/Impostor/Impostor/releases/download/v1.10.10/Impostor-Server_1.10.10_linux-x64.tar.gz",
+                "bytes": 649809,
+                "sha256": "39362bc4fe5f09098fb60140be8ea55ca05a4c020a06a2a6e594269b71b0905d",
+                "format": "tar.gz",
+                "maxEntries": 32,
+                "maxUnpackedBytes": 4194304
+              }
+            },
+            "dotnetMajor": {
+              "const": 10
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "counter-strike-2"
+            },
+            "appId": {
+              "const": 730
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "quit"
+            },
+            "terminal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "black-mesa"
+            },
+            "appId": {
+              "const": 346680
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "quit"
+            },
+            "terminal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "ark-survival-evolved"
+            },
+            "appId": {
+              "const": 376030
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGTERM"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "version",
+        "category"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "category": {
+          "enum": [
+            "bots",
+            "games",
+            "applications"
+          ]
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "workingDirectory"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:/-]*@sha256:[a-f0-9]{64}$"
+        },
+        "workingDirectory": {
+          "const": "/app"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "none",
+            "archive"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^?#\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "protocol",
+        "containerPort"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "protocol": {
+          "enum": [
+            "tcp",
+            "udp"
+          ]
+        },
+        "containerPort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      }
+    },
+    "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "containerPath"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "containerPath": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^/(?!.*(?:^|/)\\.\\.(?:/|$))[a-zA-Z0-9_./-]+$"
+        }
+      }
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executable",
+        "args"
+      ],
+      "properties": {
+        "executable": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[a-zA-Z0-9_./-]+$"
+        },
+        "args": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "required"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "secret"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "artworkImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)*\\.(?:png|jpe?g|webp)$",
+          "not": {
+            "pattern": "(^|/)(\\.|\\.\\.)(/|$)"
+          }
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "artwork": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "banner": {
+          "$ref": "#/$defs/artworkImage"
+        },
+        "icon": {
+          "$ref": "#/$defs/artworkImage"
+        },
+        "icons": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "image"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]*\\S[^\\u0000-\\u001f\\u007f]*$"
+              },
+              "image": {
+                "$ref": "#/$defs/artworkImage"
+              }
+            }
+          }
+        },
+        "banners": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "image"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]*\\S[^\\u0000-\\u001f\\u007f]*$"
+              },
+              "image": {
+                "$ref": "#/$defs/artworkImage"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "archive"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "object",
+            "required": [
+              "url",
+              "sha256"
+            ],
+            "properties": {
+              "url": true,
+              "sha256": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "object",
+            "properties": {
+              "url": false,
+              "sha256": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.cuberite.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "Cuberite",
+                "args": [
+                  "--detached",
+                  "--no-output-buffering",
+                  "--no-log-file"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "tcp",
+                  "containerPort": 25565
+                }
+              ]
+            }
+          },
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.beammp.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "BeamMP-Server",
+                "args": [
+                  "--port={game}",
+                  "--config=/app/.native-beammp/ServerConfig.toml"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-tcp",
+                  "protocol": "tcp",
+                  "containerPort": 30814
+                },
+                {
+                  "name": "game-udp",
+                  "protocol": "udp",
+                  "containerPort": 30814
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "beammp-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_CARS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "AUTH_KEY",
+                "type": "secret",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "beammp",
+              "artifact": {
+                "url": "https://github.com/BeamMP/BeamMP-Server/releases/download/v3.9.3/BeamMP-Server.ubuntu.24.04.x86_64",
+                "bytes": 12331560,
+                "sha256": "7de765ccbb9c2ae685c5394c70518a1a948801fb488ea419150fb54f5b41bd0b",
+                "format": "elf",
+                "maxEntries": 1,
+                "maxUnpackedBytes": 16777216
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "exit",
+              "consoleInput": true,
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.cs2d.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "cs2d_dedicated",
+                "args": [
+                  "-port",
+                  "{game}"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 36963
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "cs2d-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "cs2d",
+              "artifact": {
+                "url": "https://www.unrealsoftware.de/files_pub/cs2d_dedicated_linux.zip",
+                "sha256": "a1b39e1f0aaca1903dc150dd9dfbfe67fcae67a264de56c3de1a7ba3b20ca7b0",
+                "bytes": 3903595,
+                "format": "zip",
+                "maxEntries": 2,
+                "maxUnpackedBytes": 16777216
+              },
+              "supportArtifact": {
+                "url": "https://www.unrealsoftware.de/get.php?get=cs2d_1018_linux.zip&p=1",
+                "sha256": "855314b79c1cca60e93834461784882464fe00bf6a5aa2e86017c4ecbc4b16b1",
+                "bytes": 29404443,
+                "format": "zip",
+                "maxEntries": 1500,
+                "maxUnpackedBytes": 83886080
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "terminal": true,
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.gtac.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "Server",
+                "args": [
+                  "-noinput",
+                  "-port",
+                  "{game}",
+                  "-httpport",
+                  "{game}",
+                  "-maxplayers",
+                  "{MAX_PLAYERS}"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-udp",
+                  "protocol": "udp",
+                  "containerPort": 22000
+                },
+                {
+                  "name": "resources-http",
+                  "protocol": "tcp",
+                  "containerPort": 22000
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "gtac-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "GAME_TYPE",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "gtac",
+              "artifact": {
+                "url": "https://gtaconnected.com/downloads/server/GTAC-Server-Linux-1.7.3.tar.gz",
+                "sha256": "033b9e7ba00695f35948bd75d10e44b8c616d535c314b26c48f5b0f972dac3ba",
+                "bytes": 13446184,
+                "format": "tar.gz",
+                "maxEntries": 20,
+                "maxUnpackedBytes": 67108864
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.mindustry.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "server.jar",
+                "args": [
+                  "-Xms64M",
+                  "-XX:MaxRAMPercentage=70",
+                  "-jar",
+                  "server.jar",
+                  "config port {game},playerlimit {MAX_PLAYERS},config name {SERVER_NAME},config autosave true,config autosaveSpacing 300,{world}"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-tcp",
+                  "protocol": "tcp",
+                  "containerPort": 6567
+                },
+                {
+                  "name": "game-udp",
+                  "protocol": "udp",
+                  "containerPort": 6567
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "mindustry-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "mindustry",
+              "artifact": {
+                "url": "https://github.com/Anuken/Mindustry/releases/download/v160.9/server-release.jar",
+                "sha256": "426719062d280a3c5cef02a203ea37d708b829873ea8055877932e10a651839d",
+                "bytes": 19359009,
+                "format": "jar",
+                "maxEntries": 6000,
+                "maxUnpackedBytes": 67108864
+              },
+              "javaMajor": 21,
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "exit",
+              "consoleInput": true,
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.limbo.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "server.jar",
+                "args": [
+                  "-Xms64M",
+                  "-XX:MaxRAMPercentage=70",
+                  "-jar",
+                  "server.jar",
+                  "--nogui"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-tcp",
+                  "protocol": "tcp",
+                  "containerPort": 25565
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "limbo-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "limbo",
+              "artifact": {
+                "url": "https://cdn.modrinth.com/data/gIDqs3gn/versions/ok8llpBH/Limbo-2026.0.6-ALPHA-26.4.1.jar",
+                "bytes": 9051179,
+                "sha256": "b19bfe2f32f7419cba7e4a3f5ca05547939e84a33b30f588415bc38647d15a0a",
+                "format": "jar",
+                "mainClass": "com.loohp.limbo.Limbo",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 67108864
+              },
+              "javaMajor": 21,
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "stop",
+              "consoleInput": true,
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.impostor.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "Impostor.Server",
+                "args": []
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-udp",
+                  "protocol": "udp",
+                  "containerPort": 22023
+                },
+                {
+                  "name": "matchmaking-http",
+                  "protocol": "tcp",
+                  "containerPort": 22023
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "impostor-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": []
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "impostor",
+              "artifact": {
+                "url": "https://github.com/Impostor/Impostor/releases/download/v1.10.10/Impostor-Server_1.10.10_linux-x64.tar.gz",
+                "bytes": 649809,
+                "sha256": "39362bc4fe5f09098fb60140be8ea55ca05a4c020a06a2a6e594269b71b0905d",
+                "format": "tar.gz",
+                "maxEntries": 32,
+                "maxUnpackedBytes": 4194304
+              },
+              "dotnetMajor": 10,
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.counterstrike2.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "game/bin/linuxsteamrt64/cs2",
+                "args": [
+                  "-dedicated",
+                  "-console",
+                  "-strictportbind",
+                  "-ip",
+                  "0.0.0.0",
+                  "-port",
+                  "{{port:game}}",
+                  "-maxplayers",
+                  "{{env:MAX_PLAYERS}}",
+                  "+sv_lan",
+                  "{{env:LAN_ONLY}}",
+                  "+sv_setsteamaccount",
+                  "{{env:GSLT}}",
+                  "+tv_enable",
+                  "0",
+                  "+rcon_password",
+                  "",
+                  "+game_type",
+                  "0",
+                  "+game_mode",
+                  "1",
+                  "+map",
+                  "de_dust2",
+                  "+tv_enable",
+                  "0",
+                  "+rcon_password",
+                  ""
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 27015
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "counter-strike-2-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "GSLT",
+                "type": "secret",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "counter-strike-2",
+              "appId": 730,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 120,
+              "stopCommand": "quit",
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.blackmesa.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "srcds_linux",
+                "args": [
+                  "-game",
+                  "bms",
+                  "-console",
+                  "-strictportbind",
+                  "-ip",
+                  "0.0.0.0",
+                  "-port",
+                  "{{port:game}}",
+                  "-maxplayers",
+                  "{{env:MAX_PLAYERS}}",
+                  "+sv_lan",
+                  "{{env:LAN_ONLY}}",
+                  "+tv_enable",
+                  "0",
+                  "+rcon_password",
+                  "",
+                  "+map",
+                  "dm_crossfire",
+                  "+tv_enable",
+                  "0",
+                  "+rcon_password",
+                  ""
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 27015
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "black-mesa-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "black-mesa",
+              "appId": 346680,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 120,
+              "stopCommand": "quit",
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.ark.survivalevolved"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "ShooterGame/Binaries/Linux/ShooterGameServer",
+                "args": [
+                  "TheIsland?listen?Port={{port:game}}?QueryPort={{port:query}}?RCONEnabled=True?RCONPort=29000?MaxPlayers={{env:MAX_PLAYERS}}",
+                  "-server",
+                  "-log",
+                  "-NoBattlEye"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 7777
+                },
+                {
+                  "name": "peer",
+                  "protocol": "udp",
+                  "containerPort": 7778
+                },
+                {
+                  "name": "query",
+                  "protocol": "udp",
+                  "containerPort": 7779
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "ark-survival-evolved-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "SERVER_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "ADMIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "ark-survival-evolved",
+              "appId": 376030,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGTERM",
+              "stopTimeoutSeconds": 120
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "ark-survival-evolved",
+  "eggKey": "tyravex.ark.survivalevolved",
+  "name": "ARK: Survival Evolved",
+  "appId": 376030,
+  "memoryMb": 8192,
+  "diskMb": 49152,
+  "binary": "ShooterGame/Binaries/Linux/ShooterGameServer",
+  "directory": "ShooterGame/Binaries/Linux",
+  "configuration": "ark",
+  "libraryDirectories": [
+    "ShooterGame/Binaries/Linux",
+    "Engine/Binaries/Linux"
+  ],
+  "args": [
+    "TheIsland?listen?Port={{port:game}}?QueryPort={{port:query}}?RCONEnabled=True?RCONPort=29000?MaxPlayers={{env:MAX_PLAYERS}}",
+    "-server",
+    "-log",
+    "-NoBattlEye"
+  ],
+  "ports": [
+    {
+      "name": "game",
+      "protocol": "udp",
+      "containerPort": 7777,
+      "hostOffset": 0,
+      "purpose": "game"
+    },
+    {
+      "name": "peer",
+      "protocol": "udp",
+      "containerPort": 7778,
+      "hostOffset": 1,
+      "purpose": "game"
+    },
+    {
+      "name": "query",
+      "protocol": "udp",
+      "containerPort": 7779,
+      "hostOffset": 2,
+      "purpose": "query"
+    }
+  ],
+  "variables": [
+    {
+      "name": "SERVER_NAME",
+      "default": "Tyravex",
+      "secret": false,
+      "maxBytes": 80
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "default": "12",
+      "secret": false,
+      "maxBytes": 2,
+      "min": 1,
+      "max": 70
+    },
+    {
+      "name": "SERVER_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "default": "",
+      "secret": true,
+      "maxBytes": 64
+    }
+  ],
+  "stopSignal": "SIGTERM",
+  "stopTimeoutSeconds": 120,
+  "readyPattern": "Full Startup:",
+  "readyProbe": "a2s",
+  "installTimeoutSeconds": 7200,
+  "upstream": "https://ark.wiki.gg/wiki/Dedicated_server_setup"
+}

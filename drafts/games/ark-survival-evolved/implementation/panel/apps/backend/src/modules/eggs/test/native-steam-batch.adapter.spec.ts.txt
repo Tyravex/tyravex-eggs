@@ -1,0 +1,47 @@
+import ark from './fixtures/catalog-v2/ark-survival-evolved.json';
+import blackMesa from './fixtures/catalog-v2/black-mesa.json';
+import { adaptRepositoryEgg } from '../catalog/egg-repository.adapter';
+import { steamGameEnvironment, steamGameRecipe } from '@shared/types';
+
+describe('Reviewed ARK and Black Mesa contracts', () => {
+  it.each([ark, blackMesa])(
+    'rejects foreign binaries and incomplete port groups for $metadata.id',
+    (fixture) => {
+      expect(adaptRepositoryEgg(fixture).id).toBe(fixture.metadata.id);
+      const invalid = structuredClone(fixture);
+      invalid.lifecycle.start.executable = '/bin/sh';
+      expect(() => adaptRepositoryEgg(invalid)).toThrow(
+        'GAME_RECIPE_UNSUPPORTED',
+      );
+      const missingPort = structuredClone(fixture);
+      missingPort.network.ports.pop();
+      expect(() => adaptRepositoryEgg(missingPort)).toThrow(
+        'GAME_RECIPE_UNSUPPORTED',
+      );
+    },
+  );
+
+  it('keeps ARK control private and rejects unsafe owner passwords and port overrides', () => {
+    const recipe = steamGameRecipe(ark.metadata.id)!;
+    expect(recipe.appId).toBe(376030);
+    expect(recipe.ports).toHaveLength(3);
+    expect(recipe.ports.every((port) => port.protocol === 'udp')).toBe(true);
+    expect(steamGameEnvironment(recipe, {}).ADMIN_PASSWORD).toBe('');
+    const invalidValues: Record<string, string>[] = [
+      { ADMIN_PASSWORD: 'short' },
+      { ADMIN_PASSWORD: 'a'.repeat(65) },
+      { ADMIN_PASSWORD: `${'a'.repeat(23)}!` },
+      { PORT: '7777' },
+      { RCON_PORT: '29000' },
+      { MAX_PLAYERS: '71' },
+    ];
+    for (const values of invalidValues)
+      expect(() => steamGameEnvironment(recipe, values)).toThrow(
+        'STEAM_GAME_CONFIGURATION_INVALID',
+      );
+    expect(
+      steamGameEnvironment(recipe, { ADMIN_PASSWORD: 'Ab9'.repeat(8) })
+        .ADMIN_PASSWORD,
+    ).toHaveLength(24);
+  });
+});

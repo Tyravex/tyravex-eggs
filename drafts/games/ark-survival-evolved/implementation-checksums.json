@@ -1,0 +1,21 @@
+{
+  "agent/internal/games/steamgames/ark_stop.py": "1ea5795d65ccd32966dc1d73bbaebf463afb897efe7f07fe81908c31f089903d",
+  "agent/internal/games/steamgames/ark_test.go": "aa27161963ef73b4d06460c72031ec843196b14aff5b1065642184eb61ac7c59",
+  "agent/internal/games/steamgames/configuration/ark.py": "5e5b195e4e43d8d03e92fc1881f617f52ae284fb11992c6d72e64c7eefde3b9d",
+  "agent/internal/games/steamgames/recipes/ark-survival-evolved.json": "ff7d65f5b6460372fdc8badc12d2ebb8b1e0d8ccc060cd0553881d2a083787dd",
+  "agent/internal/installation/ark_stop.go": "64f1c484c31ad9649547b210adb79688b88a048aa221c0228c0a1a396fecde82",
+  "agent/internal/installation/ark_stop_test.go": "537c73aca78116a41c4c1b5100be0fa5896804aa0c121e022a145f591e36b974",
+  "agent/internal/games/steamgames/registry.go": "4e9c7afbadf41e4e331dd896e5d527b3c6dc8abf14becde42fce06006339365e",
+  "agent/internal/installation/native_steam_stop.go": "abff7c66d691b888e5dc873bf18f5054a9a0866e46e9f5704d25046e5cad19aa",
+  "agent/internal/installation/native_steam_live_test.go": "4336518456859eb613a89de0ba473831bd15faa75c3dcd687e543702564615c9",
+  "agent/internal/installation/native_steam_batch_live_test.go": "de118fe924ac3f823f479a47cfd3438edda2ee694a8cb040437f7548ca3c8be0",
+  "panel/packages/types/src/services/games/steam/steam-game-recipes.ts": "a88e0a67d5af55cb0bad042b0a3540fd91047eeac4167fd2a00dd0b0283d427f",
+  "panel/packages/types/src/services/games/steam/recipes/ark-survival-evolved.json": "ff7d65f5b6460372fdc8badc12d2ebb8b1e0d8ccc060cd0553881d2a083787dd",
+  "panel/apps/backend/src/modules/eggs/test/steam-game.adapter.spec.ts": "c86305afa9bf4d7771ad26d0761d556d1029bd673b3508b8409657f2367a4bcd",
+  "panel/apps/backend/src/modules/eggs/test/egg-tags.spec.ts": "60e4e774e6763bb44b19ef1ee2591c82ea19fdbc4ccd9007cc08d31150c5d50e",
+  "panel/apps/backend/src/modules/eggs/test/native-steam-batch.adapter.spec.ts": "55e493b2438ac934b557b0943beace09db41fc39e9fc6a3d4984b38d0ceb3dd0",
+  "tyravex-eggs/registry.v2.json": "0f579acda3295d1a06deae0879a30b42cfc7e919bae1cc245a37247b7431fda6",
+  "tyravex-eggs/schemas/v2/egg.schema.json": "e324f7270de80e34154b3c3c5d2d654c4aa4e25b0f8d18670dccb7d29931c45e",
+  "tyravex-eggs/tests/helpers/catalog-counts.mjs": "e6c62a6943a4645afc29dc6482b4ab12ded24bfb10903104099aaf599788e421",
+  "tyravex-eggs/tests/core/catalog/catalog-errors.test.mjs": "07608c7085466d019a0f19a5408970e3757647c49db37596efcbff27b270b992"
+}
