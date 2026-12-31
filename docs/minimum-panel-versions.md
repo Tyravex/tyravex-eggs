@@ -75,3 +75,7 @@ Rust Egg 1.0.0 first requires panel `1.0.0-rc.27` and agent `0.5.0-rc.16` advert
 ## Cube 2: Sauerbraten
 
 First support requires panel `1.0.0-rc.28` and agent `0.5.0-rc.17` advertising `service.native-archive.sauerbraten.v1`. Egg 1.0.0 is distinct from the pinned upstream Collect Edition package. The archived 0.1.0 draft is not executable support.
+
+## Necesse
+
+First support requires panel `1.0.0-rc.29`, agent `0.5.0-rc.18` and `service.steamcmd.necesse.v1`. Egg 1.0.0 is separate from the Steam game version.

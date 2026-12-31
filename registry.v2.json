@@ -387,6 +387,15 @@
       "category": "games",
       "path": "eggs-v2/games/sauerbraten/egg.json",
       "minPanelVersion": "1.0.0-rc.28"
+    },
+    {
+      "id": "tyravex.necesse.vanilla",
+      "name": "Necesse",
+      "description": "Native Linux Necesse dedicated server with bundled Java, allocated UDP, persistent ZIP worlds, application console and verified saved shutdown. Original Tyravex adapter; anonymous official SteamCMD installation.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/necesse/egg.json",
+      "minPanelVersion": "1.0.0-rc.29"
     }
   ]
 }
