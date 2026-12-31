@@ -98,6 +98,8 @@ const files = [
     'eggs-v2/games/nanolimbo/egg.json',
     'eggs-v2/games/openmp/egg.json',
     'eggs-v2/games/luanti/egg.json',
+    'eggs-v2/games/sauerbraten/egg.json',
+    'artwork/sauerbraten/banner.png',
     'artwork/luanti/banner.png',
     'artwork/openmp/banner.png',
     'artwork/nanolimbo/banner.png',

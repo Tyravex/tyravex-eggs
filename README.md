@@ -125,3 +125,5 @@ See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg rel
 Minecraft Java - Folia is available with a separate reviewed engine contract; see [its requirements and limits](eggs-v2/games/minecraft-java-folia/README.md).
 
 - [Rust](eggs-v2/games/rust/README.md): one official Linux server Egg with Standard and explicit opt-in Auto Wipe profiles, private console and verified safety backups.
+
+- [Cube 2: Sauerbraten](eggs-v2/games/sauerbraten/README.md): reviewed native Linux server, allocated UDP pair and private administration configuration.

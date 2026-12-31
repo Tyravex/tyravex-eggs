@@ -71,3 +71,7 @@ Quilt Egg 1.0.0 first requires panel `1.0.0-rc.25` and agent `0.5.0-rc.14` adver
 ## Rust profiles
 
 Rust Egg 1.0.0 first requires panel `1.0.0-rc.27` and agent `0.5.0-rc.16` advertising `service.steamcmd.rust.v1`. Standard and Auto Wipe are profiles of one Egg. Selection never enables destructive automation. Every wipe requires a stopped service, fresh verified project backup and explicit schedule consent.
+
+## Cube 2: Sauerbraten
+
+First support requires panel `1.0.0-rc.28` and agent `0.5.0-rc.17` advertising `service.native-archive.sauerbraten.v1`. Egg 1.0.0 is distinct from the pinned upstream Collect Edition package. The archived 0.1.0 draft is not executable support.

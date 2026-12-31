@@ -13,8 +13,8 @@ test('a provider-blocked Banana Shooter draft is not advertised as installable',
  assert.match(note,/No subscription/);
 });
 
-test('download-limited Sauerbraten stays outside the installable catalog',async()=>{
- const catalog=await loadCatalog();assert.equal(catalog.some(e=>e.id==='tyravex.sauerbraten.vanilla'),false);
+test('the historical Sauerbraten draft remains distinct from the accepted Egg',async()=>{
+ const catalog=await loadCatalog();assert.equal(catalog.some(e=>e.id==='tyravex.sauerbraten.vanilla'),true);
  const draft=JSON.parse(await readFile(new URL('../../../drafts/games/sauerbraten/egg.json',import.meta.url)));
  const banner=await readFile(new URL('../../../drafts/games/sauerbraten/artwork/banner.png',import.meta.url));
  assert.equal(createHash('sha256').update(banner).digest('hex'),draft.artwork.banner.sha256);

@@ -378,6 +378,15 @@
       "category": "games",
       "path": "eggs-v2/games/rust/egg.json",
       "minPanelVersion": "1.0.0-rc.27"
+    },
+    {
+      "id": "tyravex.sauerbraten.vanilla",
+      "name": "Cube 2: Sauerbraten",
+      "description": "Original native Linux Sauerbraten adapter with pinned official Collect Edition archive, managed game/query UDP, private optional administration password and persistent simple owner settings. Console output only.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/sauerbraten/egg.json",
+      "minPanelVersion": "1.0.0-rc.28"
     }
   ]
 }
