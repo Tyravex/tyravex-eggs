@@ -1913,6 +1913,25 @@
             "stopTimeoutSeconds": 60,
             "terminal": true
           }
+        },
+        {
+          "const": {
+            "kind": "native-archive",
+            "game": "openra",
+            "artifact": {
+              "url": "https://github.com/OpenRA/OpenRA/releases/download/playtest-20261026/OpenRA-playtest-20261026-source.tar.bz2",
+              "sha256": "72d51efe388542954caccec90309a044564ebe7811b9acdfaef904400f11ea16",
+              "bytes": 36820794,
+              "format": "tar.bz2",
+              "maxEntries": 5000,
+              "maxUnpackedBytes": 134217728
+            },
+            "dotnetMajor": 10,
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 30
+          }
         }
       ]
     },
@@ -4928,6 +4947,126 @@
               "stopSignal": "SIGTERM",
               "stopTimeoutSeconds": 60,
               "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.openra.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "tcp",
+                  "containerPort": 1234
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "openra-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "bin/OpenRA.Server.dll",
+                "args": [
+                  "Engine.EngineDir=/app/project",
+                  "Engine.SupportDir=/app/.native-openra/{GAME_MOD}",
+                  "Game.Mod={GAME_MOD}",
+                  "Server.Name={SERVER_NAME}",
+                  "Server.ListenPort={game}",
+                  "Server.AdvertiseOnline={ADVERTISE_ONLINE}",
+                  "Server.AdvertiseOnLocalNetwork=false",
+                  "Server.DiscoverNatDevices=false",
+                  "Server.EnableGeoIP=false",
+                  "Server.ShareAnonymizedIPs=false",
+                  "Server.QueryMapRepository=false",
+                  "Server.EnableSingleplayer={ENABLE_SINGLEPLAYER}",
+                  "Server.RecordReplays=false"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "GAME_MOD",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "ADVERTISE_ONLINE",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "ENABLE_SINGLEPLAYER",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "JOIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "openra",
+              "artifact": {
+                "url": "https://github.com/OpenRA/OpenRA/releases/download/playtest-20261026/OpenRA-playtest-20261026-source.tar.bz2",
+                "sha256": "72d51efe388542954caccec90309a044564ebe7811b9acdfaef904400f11ea16",
+                "bytes": 36820794,
+                "format": "tar.bz2",
+                "maxEntries": 5000,
+                "maxUnpackedBytes": 134217728
+              },
+              "dotnetMajor": 10,
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 30
             }
           }
         }

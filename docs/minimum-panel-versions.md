@@ -115,3 +115,5 @@ First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.nat
 - `tyravex.insurgency.sandstorm` **1.0.0** requires panel **1.0.0-rc.41** and agent **0.5.0-rc.30** for the native dedicated-server adapter.
 
 - `tyravex.operationharshdoorstop.vanilla` **1.0.0** requires panel **1.0.0-rc.42** and agent **0.5.0-rc.31**.
+
+- `tyravex.openra.vanilla` **1.0.0** requires panel **1.0.0-rc.43** and agent **0.5.0-rc.32**.

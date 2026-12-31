@@ -513,6 +513,15 @@
       "category": "games",
       "path": "eggs-v2/games/operation-harsh-doorstop/egg.json",
       "minPanelVersion": "1.0.0-rc.42"
+    },
+    {
+      "id": "tyravex.openra.vanilla",
+      "name": "OpenRA (Red Alert / Tiberian Dawn / Dune 2000)",
+      "version": "1.0.0",
+      "description": "Headless OpenRA playtest-20261026 on .NET 10. One Egg with ra/cnc/d2k variants; requires matching playtest clients. Authoritative TCP allocation, private optional joining password, no client content download and output-only console.",
+      "category": "games",
+      "path": "eggs-v2/games/openra/egg.json",
+      "minPanelVersion": "1.0.0-rc.43"
     }
   ]
 }

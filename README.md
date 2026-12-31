@@ -155,3 +155,5 @@ Native Project Zomboid requires panelrc35 /agentrc24. See [the recipe guide](egg
 Insurgency: Sandstorm **1.0.0** adds the native Linux stock Farmhouse Checkpoint profile; panel RC.41 and agent RC.30 are required.
 
 Operation: Harsh Doorstop **1.0.0** adds the native Steam stock AAS Test Map profile; panel RC.42 and agent RC.31 are required.
+
+OpenRA **1.0.0** adds one pinned headless playtest Egg with Red Alert, Tiberian Dawn and Dune 2000 variants; see its guide before choosing matching clients.
