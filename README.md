@@ -119,3 +119,5 @@ See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg rel
 - [open.mp for GTA San Andreas](eggs-v2/games/openmp/README.md): small native Linux server, allocated UDP and preserved Pawn configuration.
 
 - [Luanti with Minetest Game](eggs-v2/games/luanti/README.md): small headless Linux engine, pinned game and persistent worlds.
+
+- [Minecraft Java - Quilt](eggs-v2/games/minecraft-java-quilt/README.md): official pinned installer, stable loader selection and persistent service data.

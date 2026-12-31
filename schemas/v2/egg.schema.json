@@ -230,7 +230,8 @@
                 "purpur",
                 "fabric",
                 "forge",
-                "neoforge"
+                "neoforge",
+                "quilt"
               ]
             }
           }

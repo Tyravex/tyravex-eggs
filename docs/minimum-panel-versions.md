@@ -61,3 +61,7 @@ The open.mp recipe first requires panel `1.0.0-rc.23` and agent `0.5.0-rc.12`. E
 ## Luanti / Minetest Game extension
 
 First support requires panel `1.0.0-rc.24` and agent `0.5.0-rc.13`. Egg 1.0.0 is separate from the headless engine 5.18.0 and pinned game-source revision. Earlier hosts cannot execute this compiled contract.
+
+## Quilt extension
+
+Quilt Egg 1.0.0 first requires panel `1.0.0-rc.25` and agent `0.5.0-rc.14` advertising `service.minecraft.quilt.v1`. Minecraft, Loader and installer versions remain separate. Earlier hosts cannot execute this compiled contract.

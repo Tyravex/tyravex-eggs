@@ -351,6 +351,15 @@
       "category": "games",
       "path": "eggs-v2/games/luanti/egg.json",
       "minPanelVersion": "1.0.0-rc.24"
+    },
+    {
+      "id": "tyravex.minecraft.java.quilt",
+      "name": "Minecraft Java - Quilt",
+      "description": "Minecraft Java Quilt server with an official checksum-pinned installer, stable loader selection and persistent service data. Quilt-compatible mods only.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-quilt/egg.json",
+      "minPanelVersion": "1.0.0-rc.25"
     }
   ]
 }
