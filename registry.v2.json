@@ -369,6 +369,15 @@
       "category": "games",
       "path": "eggs-v2/games/minecraft-java-folia/egg.json",
       "minPanelVersion": "1.0.0-rc.26"
+    },
+    {
+      "id": "tyravex.rust.vanilla",
+      "name": "Rust",
+      "description": "Native Linux Rust dedicated server with Standard and explicit opt-in Auto Wipe profiles. Scheduled map and blueprint resets require a verified project backup and owner confirmation; profile selection never deletes data. Private WebRCON is not publicly allocated.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/rust/egg.json",
+      "minPanelVersion": "1.0.0-rc.27"
     }
   ]
 }

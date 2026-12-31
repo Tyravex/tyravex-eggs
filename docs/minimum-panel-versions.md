@@ -67,3 +67,7 @@ First support requires panel `1.0.0-rc.24` and agent `0.5.0-rc.13`. Egg 1.0.0 is
 Quilt Egg 1.0.0 first requires panel `1.0.0-rc.25` and agent `0.5.0-rc.14` advertising `service.minecraft.quilt.v1`. Minecraft, Loader and installer versions remain separate. Earlier hosts cannot execute this compiled contract.
 
 - `tyravex.minecraft.java.folia`: **1.0.0-rc.26** (agent **0.5.0-rc.15**, `service.minecraft.folia.v1`).
+
+## Rust profiles
+
+Rust Egg 1.0.0 first requires panel `1.0.0-rc.27` and agent `0.5.0-rc.16` advertising `service.steamcmd.rust.v1`. Standard and Auto Wipe are profiles of one Egg. Selection never enables destructive automation. Every wipe requires a stopped service, fresh verified project backup and explicit schedule consent.

@@ -26,6 +26,8 @@ const v1Registry = 'registry.json';
 const v2Registry = 'registry.v2.json';
 
 const files = [
+    'eggs-v2/games/rust/egg.json',
+    'artwork/rust/auto-wipe.png',
     v1Registry,
     v2Registry,
     'schemas/v1/egg.schema.json',

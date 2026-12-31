@@ -1599,6 +1599,73 @@
             "stopSignal": "SIGINT",
             "stopTimeoutSeconds": 30
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopCommand",
+            "stopSignal",
+            "stopTimeoutSeconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "rust"
+            },
+            "appId": {
+              "const": 258550
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 120
+            },
+            "stopCommand": {
+              "const": "quit"
+            }
+          }
+        }
+      ]
+    },
+    "profiles": {
+      "const": [
+        {
+          "id": "standard",
+          "name": "Standard"
+        },
+        {
+          "id": "auto-wipe",
+          "name": "Auto Wipe",
+          "automation": "rust-wipe",
+          "artwork": {
+            "banner": {
+              "path": "artwork/rust/auto-wipe.png",
+              "sha256": "e9367e7f5d86ddfb45db764e005cda30077ec1a4d4ff014bf58f62a951eb8add"
+            }
+          }
         }
       ]
     }
@@ -2916,6 +2983,30 @@
             }
           }
         }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "profiles"
+        ],
+        "type": "object",
+        "properties": {
+          "profiles": {}
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.rust.vanilla"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
       }
     }
   ]

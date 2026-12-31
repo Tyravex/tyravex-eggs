@@ -123,3 +123,5 @@ See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg rel
 - [Minecraft Java - Quilt](eggs-v2/games/minecraft-java-quilt/README.md): official pinned installer, stable loader selection and persistent service data.
 
 Minecraft Java - Folia is available with a separate reviewed engine contract; see [its requirements and limits](eggs-v2/games/minecraft-java-folia/README.md).
+
+- [Rust](eggs-v2/games/rust/README.md): one official Linux server Egg with Standard and explicit opt-in Auto Wipe profiles, private console and verified safety backups.
