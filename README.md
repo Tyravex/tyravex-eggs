@@ -137,3 +137,5 @@ Minecraft Java - Folia is available with a separate reviewed engine contract; se
 - [Garry's Mod](eggs-v2/games/garrys-mod/README.md): native stable Linux Sandbox, reviewed maps, managed UDP and application terminal.
 
 - [Left 4 Dead 2](eggs-v2/games/left-4-dead-2/README.md): native Linux Co-op, Realism and Versus in one Egg, managed UDP and application terminal.
+
+Native Left 4 Dead Co-op requires panelrc34 /agentrc23. See [the recipe guide](eggs-v2/games/left-4-dead/README.md).

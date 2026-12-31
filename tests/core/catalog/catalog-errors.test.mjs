@@ -101,6 +101,8 @@ const files = [
     'eggs-v2/games/sauerbraten/egg.json',
     'eggs-v2/games/necesse/egg.json',
     'eggs-v2/games/left-4-dead-2/egg.json',
+    'eggs-v2/games/left-4-dead/egg.json',
+    'artwork/left-4-dead/banner.png',
     'artwork/left-4-dead-2/banner.png',
     'eggs-v2/games/garrys-mod/egg.json',
     'artwork/garrys-mod/banner.png',
