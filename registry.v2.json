@@ -540,6 +540,15 @@
       "category": "games",
       "path": "eggs-v2/games/mcgalaxy/egg.json",
       "minPanelVersion": "1.0.0-rc.45"
+    },
+    {
+      "id": "tyravex.justcause3.multiplayer",
+      "name": "Just Cause 3 Multiplayer",
+      "description": "Official native Linux Just Cause 3 Multiplayer server. Stable anonymous Steam installation, assigned game/query/HTTP ports, private joining password, stock freeroam packages and persistent native console with graceful quit.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/jc3mp/egg.json",
+      "minPanelVersion": "1.0.0-rc.46"
     }
   ]
 }

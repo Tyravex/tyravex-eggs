@@ -161,3 +161,5 @@ OpenRA **1.0.0** adds one pinned headless playtest Egg with Red Alert, Tiberian 
 OpenRCT2 **1.0.0** adds a reviewed native headless park server with saved-park reload and verified save-before-quit.
 
 ClassiCube / MCGalaxy **1.0.0** adds a reviewed .NET10 SQLite server with authenticated identities, native console and saved maps.
+
+Just Cause 3 Multiplayer **1.0.0** adds a native Linux server with managed UDP/HTTP ports, private configuration and supervised native console.

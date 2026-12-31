@@ -121,3 +121,5 @@ First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.nat
 - `tyravex.openrct2.vanilla` **1.0.0** requires panel **1.0.0-rc.44** and agent **0.5.0-rc.33**.
 
 - `tyravex.classicube.mcgalaxy` **1.0.0** requires panel **1.0.0-rc.45** and agent **0.5.0-rc.34**.
+
+- `tyravex.justcause3.multiplayer` **1.0.0** requires panel **1.0.0-rc.46** and agent **0.5.0-rc.35**.

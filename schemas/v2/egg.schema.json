@@ -1972,6 +1972,20 @@
             "stopCommand": "/shutdown 1",
             "stopTimeoutSeconds": 60
           }
+        },
+        {
+          "const": {
+            "kind": "steamcmd",
+            "game": "jc3mp",
+            "appId": 619960,
+            "login": "anonymous",
+            "branch": "public",
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopCommand": "quit",
+            "stopTimeoutSeconds": 60
+          }
         }
       ]
     },
@@ -5333,6 +5347,117 @@
               "consoleInput": true,
               "stopSignal": "SIGINT",
               "stopCommand": "/shutdown 1",
+              "stopTimeoutSeconds": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.justcause3.multiplayer"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 4200
+                },
+                {
+                  "name": "query",
+                  "protocol": "udp",
+                  "containerPort": 4201
+                },
+                {
+                  "name": "packages-http",
+                  "protocol": "tcp",
+                  "containerPort": 4203
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "jc3mp-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "Server",
+                "args": []
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "JOIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "ADVERTISE_ONLINE",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_TICK_RATE",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "jc3mp",
+              "appId": 619960,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopCommand": "quit",
               "stopTimeoutSeconds": 60
             }
           }
