@@ -53,3 +53,7 @@ Impostor requires panel `1.0.0-rc.21`, the first release containing its reviewed
 ## NanoLimbo extension
 
 NanoLimbo requires panel `1.0.0-rc.22`, the first release with its reviewed Java/main-class, block-style YAML and allocated TCP contract. Agent `0.5.0-rc.11` supplies the matching capability. Egg version 1.0.0 and upstream NanoLimbo 1.14.0 are independent.
+
+## open.mp extension
+
+The open.mp recipe first requires panel `1.0.0-rc.23` and agent `0.5.0-rc.12`. Egg 1.0.0 and upstream open.mp 1.6.7.3218 have independent versions. Earlier hosts cannot safely install this compiled contract.

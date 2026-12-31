@@ -115,3 +115,5 @@ See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg rel
 - [ARK: Survival Evolved draft](drafts/games/ark-survival-evolved/README.md): not installable; normal shutdown acceptance pending.
 
 - [NanoLimbo](eggs-v2/games/nanolimbo/README.md): official small Java lobby, allocated TCP and verified clean lifecycle.
+
+- [open.mp for GTA San Andreas](eggs-v2/games/openmp/README.md): small native Linux server, allocated UDP and preserved Pawn configuration.
