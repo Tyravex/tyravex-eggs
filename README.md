@@ -149,3 +149,5 @@ Native Project Zomboid requires panelrc35 /agentrc24. See [the recipe guide](egg
 - **Clone Hero Standalone Server**: native Linux server-only profile, one authoritative UDP lobby, private owner settings and verified signal lifecycle. No client or music/chart content. See [guide](eggs-v2/games/clone-hero/README.md).
 
 - **Puck**: native stock server with shared authoritative TCP/UDP, preserved owner rules and verified SIGINT lifecycle. See [guide](eggs-v2/games/puck/README.md).
+
+- **PowerNukkitX (Bedrock)**: pinned Java21 server, reviewed NetherNet allocation, private owner YAML/worlds and explicit software-license acceptance. See [guide](eggs-v2/games/powernukkitx/README.md).

@@ -108,6 +108,8 @@ const files = [
     'eggs-v2/games/rimworld-together/egg.json',
     'eggs-v2/games/multi-theft-auto/egg.json',
     'eggs-v2/games/clone-hero/egg.json',
+    'eggs-v2/games/powernukkitx/egg.json',
+    'artwork/powernukkitx/banner.png',
     'artwork/clone-hero/banner.png',
     'artwork/multi-theft-auto/banner.png',
     'artwork/rimworld-together/banner.png',

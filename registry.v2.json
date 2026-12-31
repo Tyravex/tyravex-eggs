@@ -486,6 +486,15 @@
       "category": "games",
       "path": "eggs-v2/games/puck/egg.json",
       "minPanelVersion": "1.0.0-rc.39"
+    },
+    {
+      "id": "tyravex.powernukkitx.vanilla",
+      "name": "PowerNukkitX (Bedrock)",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Official PowerNukkitX 3.0.8 Linux Bedrock server on Java 21. Built-in NetherNet TCP signalling and assigned UDP media, private owner YAML/worlds, authenticated players and explicit software-license acceptance. Not Minecraft Java/RakNet.",
+      "path": "eggs-v2/games/powernukkitx/egg.json",
+      "minPanelVersion": "1.0.0-rc.40"
     }
   ]
 }
