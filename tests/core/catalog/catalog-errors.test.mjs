@@ -103,6 +103,8 @@ const files = [
     'eggs-v2/games/left-4-dead-2/egg.json',
     'eggs-v2/games/left-4-dead/egg.json',
     'eggs-v2/games/project-zomboid/egg.json',
+    'eggs-v2/games/puck/egg.json',
+    'artwork/puck/banner.png',
     'eggs-v2/games/rimworld-together/egg.json',
     'eggs-v2/games/multi-theft-auto/egg.json',
     'eggs-v2/games/clone-hero/egg.json',

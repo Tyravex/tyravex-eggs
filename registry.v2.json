@@ -477,6 +477,15 @@
       "category": "games",
       "path": "eggs-v2/games/clone-hero/egg.json",
       "minPanelVersion": "1.0.0-rc.38"
+    },
+    {
+      "id": "tyravex.puck.vanilla",
+      "name": "Puck",
+      "description": "Official native Linux Puck stock dedicated server with managed shared TCP/UDP allocation, private owner configuration and signal shutdown. Public game mode; no music library, mods or join-password option in this first reviewed profile.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/puck/egg.json",
+      "minPanelVersion": "1.0.0-rc.39"
     }
   ]
 }

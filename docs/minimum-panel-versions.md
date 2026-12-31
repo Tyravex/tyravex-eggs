@@ -107,3 +107,5 @@ First support requires panel `1.0.0-rc.36`, agent `0.5.0-rc.25` and `service.nat
 First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.native-archive.multi-theft-auto.v1`. All three reviewed vendor packages and private-output supervisor are required together.
 
 - `tyravex.clonehero.vanilla` **1.0.0** requires panel **1.0.0-rc.38** and agent **0.5.0-rc.27** for the native standalone server adapter.
+
+- `tyravex.puck.vanilla` **1.0.0** requires panel **1.0.0-rc.39** and agent **0.5.0-rc.28** for the native stock-server adapter.

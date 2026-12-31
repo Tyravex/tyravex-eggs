@@ -147,3 +147,5 @@ Native Project Zomboid requires panelrc35 /agentrc24. See [the recipe guide](egg
 - [Multi Theft Auto](eggs-v2/games/multi-theft-auto/README.md): native MTA:SA play/Freeroam, three pinned vendor packages, allocated game/HTTP/ASE ports and private console. Requires panel RC.37 and agent RC.26.
 
 - **Clone Hero Standalone Server**: native Linux server-only profile, one authoritative UDP lobby, private owner settings and verified signal lifecycle. No client or music/chart content. See [guide](eggs-v2/games/clone-hero/README.md).
+
+- **Puck**: native stock server with shared authoritative TCP/UDP, preserved owner rules and verified SIGINT lifecycle. See [guide](eggs-v2/games/puck/README.md).

@@ -1848,6 +1848,20 @@
             "stopTimeoutSeconds": 30,
             "terminal": true
           }
+        },
+        {
+          "const": {
+            "kind": "steamcmd",
+            "game": "puck",
+            "appId": 3481440,
+            "login": "anonymous",
+            "branch": "public",
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 45,
+            "terminal": true
+          }
         }
       ]
     },
@@ -4439,6 +4453,109 @@
               "architecture": "amd64",
               "stopSignal": "SIGINT",
               "stopTimeoutSeconds": 30,
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.puck.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 30609
+                },
+                {
+                  "name": "browser",
+                  "protocol": "tcp",
+                  "containerPort": 30609
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "puck-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "Puck",
+                "args": [
+                  "-batchmode",
+                  "-nographics",
+                  "--serverConfigPath",
+                  "/app/project/server_config.json",
+                  "--musicPath",
+                  "/app/.puck-no-music"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "PUBLIC",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "puck",
+              "appId": 3481440,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 45,
               "terminal": true
             }
           }
