@@ -342,6 +342,15 @@
       "category": "games",
       "path": "eggs-v2/games/openmp/egg.json",
       "minPanelVersion": "1.0.0-rc.23"
+    },
+    {
+      "id": "tyravex.luanti.minetest",
+      "name": "Luanti - Minetest Game",
+      "version": "1.0.0",
+      "description": "Small native Linux Luanti 5.18.0 headless build by ROllerozxa with pinned official Minetest Game, allocated UDP and persistent worlds. Log console only; upstream client is not bundled.",
+      "category": "games",
+      "path": "eggs-v2/games/luanti/egg.json",
+      "minPanelVersion": "1.0.0-rc.24"
     }
   ]
 }
