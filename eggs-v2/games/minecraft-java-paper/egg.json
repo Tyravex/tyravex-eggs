@@ -4,7 +4,7 @@
     "id": "tyravex.minecraft.java.paper",
     "name": "Minecraft Java - Paper",
     "description": "Minecraft Java Paper server with a pinned official installer, version selection and persistent service data.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "games"
   },
   "runtime": {
@@ -44,8 +44,8 @@
   "variables": [],
   "artwork": {
     "banner": {
-      "path": "artwork/minecraft/vanilla/banner.png",
-      "sha256": "e9276ba9757d84122b960cc14869f0fda8cf42bbfcf1d8f40ef210534076326b"
+      "path": "artwork/minecraft/paper/banner.png",
+      "sha256": "25924ff583a35a547c1393ecdc4bc28975c10757e3af1a7d6078f7ef0aa9eade"
     },
     "icon": {
       "path": "artwork/minecraft/icons/01_blok_trawy_klasyczny.png",

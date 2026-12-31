@@ -23,7 +23,7 @@
       "id": "tyravex.minecraft.java.paper",
       "name": "Minecraft Java - Paper",
       "description": "Minecraft Java Paper server with a pinned official installer, version selection and persistent service data.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "games",
       "path": "eggs-v2/games/minecraft-java-paper/egg.json",
       "minPanelVersion": "1.0.0-rc.8"
