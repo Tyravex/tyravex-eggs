@@ -504,6 +504,15 @@
       "category": "games",
       "path": "eggs-v2/games/insurgency-sandstorm/egg.json",
       "minPanelVersion": "1.0.0-rc.41"
+    },
+    {
+      "id": "tyravex.operationharshdoorstop.vanilla",
+      "name": "Operation: Harsh Doorstop",
+      "description": "Official native Linux Operation: Harsh Doorstop dedicated server. Reviewed native Steam transport, stock AAS Test Map, 1–8 slots, authoritative adjacent UDP gameplay/query ports and verified native SIGTERM shutdown. Output-only console; remote RCON and Workshop automation are not enabled by this profile.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/operation-harsh-doorstop/egg.json",
+      "minPanelVersion": "1.0.0-rc.42"
     }
   ]
 }

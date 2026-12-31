@@ -153,3 +153,5 @@ Native Project Zomboid requires panelrc35 /agentrc24. See [the recipe guide](egg
 - **PowerNukkitX (Bedrock)**: pinned Java21 server, reviewed NetherNet allocation, private owner YAML/worlds and explicit software-license acceptance. See [guide](eggs-v2/games/powernukkitx/README.md).
 
 Insurgency: Sandstorm **1.0.0** adds the native Linux stock Farmhouse Checkpoint profile; panel RC.41 and agent RC.30 are required.
+
+Operation: Harsh Doorstop **1.0.0** adds the native Steam stock AAS Test Map profile; panel RC.42 and agent RC.31 are required.
