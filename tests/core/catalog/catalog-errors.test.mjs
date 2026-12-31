@@ -100,6 +100,8 @@ const files = [
     'eggs-v2/games/luanti/egg.json',
     'eggs-v2/games/sauerbraten/egg.json',
     'eggs-v2/games/necesse/egg.json',
+    'eggs-v2/games/garrys-mod/egg.json',
+    'artwork/garrys-mod/banner.png',
     'eggs-v2/games/no-more-room-in-hell/egg.json',
     'eggs-v2/games/quake-live/egg.json',
     'artwork/quake-live/banner.png',

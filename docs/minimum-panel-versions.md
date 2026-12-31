@@ -87,3 +87,7 @@ First support requires panel `1.0.0-rc.30`, agent `0.5.0-rc.19` and `service.ste
 ## Quake Live
 
 First support requires panel `1.0.0-rc.31`, agent `0.5.0-rc.20` and `service.steamcmd.quake-live.v1`. One Egg covers four reviewed game-mode choices.
+
+## Garrys Mod
+
+First support requires panel `1.0.0-rc.32`, agent `0.5.0-rc.21` and `service.steamcmd.garrys-mod.v1`. Public Steam identity remains owner-controlled.

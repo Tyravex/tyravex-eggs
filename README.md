@@ -133,3 +133,5 @@ Minecraft Java - Folia is available with a separate reviewed engine contract; se
 - [No More Room in Hell](eggs-v2/games/no-more-room-in-hell/README.md): one native Linux server for objective/survival stock maps, managed UDP and application terminal.
 
 - [Quake Live](eggs-v2/games/quake-live/README.md): one native Linux server for FFA, Duel, Clan Arena and TDM; authoritative UDP and application terminal.
+
+- [Garry's Mod](eggs-v2/games/garrys-mod/README.md): native stable Linux Sandbox, reviewed maps, managed UDP and application terminal.
