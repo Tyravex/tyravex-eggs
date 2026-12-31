@@ -495,6 +495,15 @@
       "description": "Official PowerNukkitX 3.0.8 Linux Bedrock server on Java 21. Built-in NetherNet TCP signalling and assigned UDP media, private owner YAML/worlds, authenticated players and explicit software-license acceptance. Not Minecraft Java/RakNet.",
       "path": "eggs-v2/games/powernukkitx/egg.json",
       "minPanelVersion": "1.0.0-rc.40"
+    },
+    {
+      "id": "tyravex.insurgency.sandstorm",
+      "name": "Insurgency: Sandstorm",
+      "description": "Official native Linux Insurgency: Sandstorm stock Farmhouse Checkpoint Security server. Authoritative adjacent UDP game/query ports, 1–8 human slots, private bounded owner configuration and verified signal shutdown. Voice and RCON disabled in this initial profile.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/insurgency-sandstorm/egg.json",
+      "minPanelVersion": "1.0.0-rc.41"
     }
   ]
 }

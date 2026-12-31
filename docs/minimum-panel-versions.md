@@ -111,3 +111,5 @@ First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.nat
 - `tyravex.puck.vanilla` **1.0.0** requires panel **1.0.0-rc.39** and agent **0.5.0-rc.28** for the native stock-server adapter.
 
 - `tyravex.powernukkitx.vanilla` **1.0.0** requires panel **1.0.0-rc.40** and agent **0.5.0-rc.29** for the native Bedrock/NetherNet adapter.
+
+- `tyravex.insurgency.sandstorm` **1.0.0** requires panel **1.0.0-rc.41** and agent **0.5.0-rc.30** for the native dedicated-server adapter.
