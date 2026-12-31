@@ -113,3 +113,5 @@ See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg rel
 - [Among Us - Impostor](eggs-v2/games/impostor/README.md)
 
 - [ARK: Survival Evolved draft](drafts/games/ark-survival-evolved/README.md): not installable; normal shutdown acceptance pending.
+
+- [NanoLimbo](eggs-v2/games/nanolimbo/README.md): official small Java lobby, allocated TCP and verified clean lifecycle.

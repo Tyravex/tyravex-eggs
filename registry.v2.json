@@ -324,6 +324,15 @@
       "category": "games",
       "path": "eggs-v2/games/impostor/egg.json",
       "minPanelVersion": "1.0.0-rc.21"
+    },
+    {
+      "id": "tyravex.nanolimbo.vanilla",
+      "name": "NanoLimbo",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Official NanoLimbo 1.14.0 standalone Minecraft lobby on pinned Java 21, allocated TCP and persistent owner settings. This is not a survival engine or proxy.",
+      "path": "eggs-v2/games/nanolimbo/egg.json",
+      "minPanelVersion": "1.0.0-rc.22"
     }
   ]
 }

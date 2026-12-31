@@ -49,3 +49,7 @@ Limbo requires panel `1.0.0-rc.20`, the first release containing its reviewed Ja
 ## Impostor extension
 
 Impostor requires panel `1.0.0-rc.21`, the first release containing its reviewed ASP.NET Core 10 provisioning, paired TCP/UDP and administrator-owned advertised IPv4 contract. Modern client HTTPS requirements remain separate from Egg definition and provider versions.
+
+## NanoLimbo extension
+
+NanoLimbo requires panel `1.0.0-rc.22`, the first release with its reviewed Java/main-class, block-style YAML and allocated TCP contract. Agent `0.5.0-rc.11` supplies the matching capability. Egg version 1.0.0 and upstream NanoLimbo 1.14.0 are independent.

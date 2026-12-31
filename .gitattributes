@@ -2,3 +2,5 @@
 *.json text eol=lf
 *.mjs text eol=lf
 *.md text eol=lf
+# Preserve archived implementation bytes across Windows checkouts and source exports.
+drafts/games/ark-survival-evolved/implementation/** -text

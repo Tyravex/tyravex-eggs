@@ -1490,6 +1490,66 @@
               "const": 60
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "artifact",
+            "javaMajor",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "consoleInput",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "native-archive"
+            },
+            "game": {
+              "const": "nanolimbo"
+            },
+            "artifact": {
+              "const": {
+                "url": "https://github.com/Nan1t/NanoLimbo/releases/download/v1.14.0/NanoLimbo.jar",
+                "bytes": 5447859,
+                "sha256": "5d821d704271022dff02db6480be35852b071454677c5002a6bc2f022c995113",
+                "format": "jar",
+                "mainClass": "ua.nanit.limbo.NanoLimbo",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 67108864
+              }
+            },
+            "javaMajor": {
+              "const": 21
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            },
+            "stopCommand": {
+              "const": "stop"
+            },
+            "consoleInput": {
+              "const": true
+            },
+            "terminal": {
+              "const": true
+            }
+          }
         }
       ]
     }
@@ -2488,6 +2548,103 @@
               "architecture": "amd64",
               "stopSignal": "SIGINT",
               "stopTimeoutSeconds": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "id": {
+                "const": "tyravex.nanolimbo.vanilla"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "server.jar",
+                "args": [
+                  "-Xms16M",
+                  "-XX:MaxRAMPercentage=50",
+                  "-XX:ActiveProcessorCount=1",
+                  "-jar",
+                  "server.jar"
+                ]
+              }
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-tcp",
+                  "protocol": "tcp",
+                  "containerPort": 25565
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "nanolimbo-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "nanolimbo",
+              "artifact": {
+                "url": "https://github.com/Nan1t/NanoLimbo/releases/download/v1.14.0/NanoLimbo.jar",
+                "bytes": 5447859,
+                "sha256": "5d821d704271022dff02db6480be35852b071454677c5002a6bc2f022c995113",
+                "format": "jar",
+                "mainClass": "ua.nanit.limbo.NanoLimbo",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 67108864
+              },
+              "javaMajor": 21,
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "stop",
+              "consoleInput": true,
+              "terminal": true
             }
           }
         }

@@ -87,6 +87,8 @@ const files = [
     'eggs-v2/games/impostor/egg.json',
     'artwork/impostor/banner.png',
     'eggs-v2/games/limbo/egg.json',
+    'eggs-v2/games/nanolimbo/egg.json',
+    'artwork/nanolimbo/banner.png',
     'artwork/limbo/banner.png',
     'eggs-v2/games/mindustry/egg.json',
     'artwork/mindustry/banner.png',
