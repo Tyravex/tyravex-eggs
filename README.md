@@ -129,3 +129,5 @@ Minecraft Java - Folia is available with a separate reviewed engine contract; se
 - [Cube 2: Sauerbraten](eggs-v2/games/sauerbraten/README.md): reviewed native Linux server, allocated UDP pair and private administration configuration.
 
 - [Necesse](eggs-v2/games/necesse/README.md): native Linux server, bundled Java, saved ZIP worlds and three original banner choices.
+
+- [No More Room in Hell](eggs-v2/games/no-more-room-in-hell/README.md): one native Linux server for objective/survival stock maps, managed UDP and application terminal.

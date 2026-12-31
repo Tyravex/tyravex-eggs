@@ -1681,6 +1681,21 @@
             "stopCommand": "stop",
             "terminal": true
           }
+        },
+        {
+          "const": {
+            "kind": "steamcmd",
+            "game": "no-more-room-in-hell",
+            "appId": 317670,
+            "login": "anonymous",
+            "branch": "public",
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 60,
+            "stopCommand": "quit",
+            "terminal": true
+          }
         }
       ]
     },
@@ -3252,6 +3267,114 @@
               "stopSignal": "SIGINT",
               "stopTimeoutSeconds": 60,
               "stopCommand": "stop",
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.nmrih.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 27015
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "no-more-room-in-hell-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "srcds_linux",
+                "args": [
+                  "-game",
+                  "nmrih",
+                  "-console",
+                  "-strictportbind",
+                  "-ip",
+                  "0.0.0.0",
+                  "-port",
+                  "{{port:game}}",
+                  "-nohltv",
+                  "+map",
+                  "{{env:STARTUP_MAP}}",
+                  "+maxplayers",
+                  "{{env:MAX_PLAYERS}}",
+                  "+sv_lan",
+                  "{{env:LAN_ONLY}}"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "STARTUP_MAP",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "no-more-room-in-hell",
+              "appId": 317670,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "quit",
               "terminal": true
             }
           }

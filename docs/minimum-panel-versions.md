@@ -79,3 +79,7 @@ First support requires panel `1.0.0-rc.28` and agent `0.5.0-rc.17` advertising `
 ## Necesse
 
 First support requires panel `1.0.0-rc.29`, agent `0.5.0-rc.18` and `service.steamcmd.necesse.v1`. Egg 1.0.0 is separate from the Steam game version.
+
+## No More Room in Hell
+
+First support requires panel `1.0.0-rc.30`, agent `0.5.0-rc.19` and `service.steamcmd.no-more-room-in-hell.v1`. One Egg covers objective/survival startup maps.

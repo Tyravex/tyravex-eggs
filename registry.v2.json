@@ -396,6 +396,15 @@
       "category": "games",
       "path": "eggs-v2/games/necesse/egg.json",
       "minPanelVersion": "1.0.0-rc.29"
+    },
+    {
+      "id": "tyravex.nmrih.vanilla",
+      "name": "No More Room in Hell",
+      "description": "Original native Linux No More Room in Hell server adapter. Anonymous official SteamCMD installation, allocated gameplay UDP, application terminal and reviewed objective/survival startup maps in one Egg. LAN mode is the default.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/no-more-room-in-hell/egg.json",
+      "minPanelVersion": "1.0.0-rc.30"
     }
   ]
 }
