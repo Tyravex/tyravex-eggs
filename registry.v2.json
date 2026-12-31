@@ -531,6 +531,15 @@
       "category": "games",
       "path": "eggs-v2/games/openrct2/egg.json",
       "minPanelVersion": "1.0.0-rc.44"
+    },
+    {
+      "id": "tyravex.classicube.mcgalaxy",
+      "name": "ClassiCube - MCGalaxy",
+      "version": "1.0.0",
+      "description": "Native MCGalaxy 1.9.5.5 ClassiCube server rebuilt for .NET 10 using the upstream SQLite-only standalone profile. Managed TCP, authenticated identities, optional whitelist, native console and saved maps. No MySQL driver, compiler or automatic binary updater in service containers.",
+      "category": "games",
+      "path": "eggs-v2/games/mcgalaxy/egg.json",
+      "minPanelVersion": "1.0.0-rc.45"
     }
   ]
 }

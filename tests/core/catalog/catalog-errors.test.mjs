@@ -115,6 +115,8 @@ const files = [
     'eggs-v2/games/powernukkitx/egg.json',
     'eggs-v2/games/openra/egg.json',
     'eggs-v2/games/openrct2/egg.json',
+    'eggs-v2/games/mcgalaxy/egg.json',
+    'artwork/mcgalaxy/banner.png',
     'artwork/openrct2/banner.png',
     'artwork/openra/ra.png',
     'artwork/openra/cnc.png',
