@@ -522,6 +522,15 @@
       "category": "games",
       "path": "eggs-v2/games/openra/egg.json",
       "minPanelVersion": "1.0.0-rc.43"
+    },
+    {
+      "id": "tyravex.openrct2.vanilla",
+      "name": "OpenRCT2",
+      "version": "1.0.0",
+      "description": "Native OpenRCT2 0.5.8 headless source build. Private optional joining password, authoritative TCP allocation, saved park reload and verified save-before-quit. Includes a small upstream test park; no original game assets, music or scripting plugins are installed.",
+      "category": "games",
+      "path": "eggs-v2/games/openrct2/egg.json",
+      "minPanelVersion": "1.0.0-rc.44"
     }
   ]
 }

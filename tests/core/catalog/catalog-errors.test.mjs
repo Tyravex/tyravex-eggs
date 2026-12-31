@@ -114,6 +114,8 @@ const files = [
     'eggs-v2/games/clone-hero/egg.json',
     'eggs-v2/games/powernukkitx/egg.json',
     'eggs-v2/games/openra/egg.json',
+    'eggs-v2/games/openrct2/egg.json',
+    'artwork/openrct2/banner.png',
     'artwork/openra/ra.png',
     'artwork/openra/cnc.png',
     'artwork/openra/d2k.png',

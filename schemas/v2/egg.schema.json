@@ -1932,6 +1932,25 @@
             "stopSignal": "SIGINT",
             "stopTimeoutSeconds": 30
           }
+        },
+        {
+          "const": {
+            "kind": "native-archive",
+            "game": "openrct2",
+            "artifact": {
+              "url": "https://codeload.github.com/OpenRCT2/OpenRCT2/tar.gz/refs/tags/v0.5.8",
+              "sha256": "5a62a2e18f04603ced27b8f12453e7af23a190f6e4a4e715042808d2eb3eafd6",
+              "bytes": 31488389,
+              "format": "tar.gz",
+              "maxEntries": 16000,
+              "maxUnpackedBytes": 134217728
+            },
+            "platform": "linux",
+            "architecture": "amd64",
+            "consoleInput": true,
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 60
+          }
         }
       ]
     },
@@ -5067,6 +5086,125 @@
               "architecture": "amd64",
               "stopSignal": "SIGINT",
               "stopTimeoutSeconds": 30
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.openrct2.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "tcp",
+                  "containerPort": 11753
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "openrct2-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "bin/openrct2-cli",
+                "args": [
+                  "host",
+                  "{world}",
+                  "--headless",
+                  "--verbose",
+                  "--port",
+                  "{game}",
+                  "--address",
+                  "0.0.0.0",
+                  "--user-data-path",
+                  "/app/project/userdata",
+                  "--openrct2-data-path",
+                  "/app/project/share/openrct2"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "ADVERTISE_ONLINE",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "PAUSE_EMPTY",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "JOIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "openrct2",
+              "artifact": {
+                "url": "https://codeload.github.com/OpenRCT2/OpenRCT2/tar.gz/refs/tags/v0.5.8",
+                "sha256": "5a62a2e18f04603ced27b8f12453e7af23a190f6e4a4e715042808d2eb3eafd6",
+                "bytes": 31488389,
+                "format": "tar.gz",
+                "maxEntries": 16000,
+                "maxUnpackedBytes": 134217728
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "consoleInput": true,
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60
             }
           }
         }

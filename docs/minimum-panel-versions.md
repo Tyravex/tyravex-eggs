@@ -117,3 +117,5 @@ First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.nat
 - `tyravex.operationharshdoorstop.vanilla` **1.0.0** requires panel **1.0.0-rc.42** and agent **0.5.0-rc.31**.
 
 - `tyravex.openra.vanilla` **1.0.0** requires panel **1.0.0-rc.43** and agent **0.5.0-rc.32**.
+
+- `tyravex.openrct2.vanilla` **1.0.0** requires panel **1.0.0-rc.44** and agent **0.5.0-rc.33**.
