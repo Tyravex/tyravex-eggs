@@ -91,3 +91,7 @@ First support requires panel `1.0.0-rc.31`, agent `0.5.0-rc.20` and `service.ste
 ## Garrys Mod
 
 First support requires panel `1.0.0-rc.32`, agent `0.5.0-rc.21` and `service.steamcmd.garrys-mod.v1`. Public Steam identity remains owner-controlled.
+
+## Left 4 Dead 2
+
+First support requires panel `1.0.0-rc.33`, agent `0.5.0-rc.22` and `service.steamcmd.left-4-dead-2.v1`. The official Steam platform download sequence always ends with native Linux validation.

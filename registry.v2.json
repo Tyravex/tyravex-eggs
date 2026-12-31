@@ -423,6 +423,15 @@
       "category": "games",
       "path": "eggs-v2/games/garrys-mod/egg.json",
       "minPanelVersion": "1.0.0-rc.32"
+    },
+    {
+      "id": "tyravex.left4dead2.vanilla",
+      "name": "Left 4 Dead 2",
+      "description": "Native Linux Left 4 Dead 2 dedicated server. One Egg selects stock Co-op, Realism or Versus on reviewed campaign starts. Official anonymous SteamCMD download, managed gameplay UDP and application terminal. LAN mode is the default; no third-party mods or account secrets are required for local acceptance.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/left-4-dead-2/egg.json",
+      "minPanelVersion": "1.0.0-rc.33"
     }
   ]
 }

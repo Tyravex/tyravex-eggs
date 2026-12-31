@@ -1726,6 +1726,21 @@
             "stopCommand": "quit",
             "terminal": true
           }
+        },
+        {
+          "const": {
+            "kind": "steamcmd",
+            "game": "left-4-dead-2",
+            "appId": 222860,
+            "login": "anonymous",
+            "branch": "public",
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 60,
+            "stopCommand": "quit",
+            "terminal": true
+          }
         }
       ]
     },
@@ -3618,6 +3633,119 @@
               "kind": "steamcmd",
               "game": "garrys-mod",
               "appId": 4020,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "quit",
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.left4dead2.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 27015
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "left-4-dead-2-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "srcds_linux",
+                "args": [
+                  "-game",
+                  "left4dead2",
+                  "-console",
+                  "-strictportbind",
+                  "-ip",
+                  "0.0.0.0",
+                  "-port",
+                  "{{port:game}}",
+                  "-nohltv",
+                  "+sv_lan",
+                  "{{env:LAN_ONLY}}",
+                  "+sv_allow_lobby_connect_only",
+                  "0",
+                  "+sv_gametypes",
+                  "{{env:GAME_MODE}}",
+                  "+mp_gamemode",
+                  "{{env:GAME_MODE}}",
+                  "+map",
+                  "{{env:STARTUP_MAP}}",
+                  "{{env:GAME_MODE}}"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "STARTUP_MAP",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "GAME_MODE",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "left-4-dead-2",
+              "appId": 222860,
               "login": "anonymous",
               "branch": "public",
               "platform": "linux",
