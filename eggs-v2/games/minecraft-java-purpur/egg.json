@@ -4,7 +4,7 @@
     "id": "tyravex.minecraft.java.purpur",
     "name": "Minecraft Java - Purpur",
     "description": "Minecraft Java Purpur server with a pinned official installer, version selection and persistent service data.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "games"
   },
   "runtime": {
@@ -44,8 +44,8 @@
   "variables": [],
   "artwork": {
     "banner": {
-      "path": "artwork/minecraft/vanilla/banner.png",
-      "sha256": "e9276ba9757d84122b960cc14869f0fda8cf42bbfcf1d8f40ef210534076326b"
+      "path": "artwork/minecraft/purpur/banner.png",
+      "sha256": "8cb1c1b4ed47064134ae72a84e17069df9de5df64245af7b321a87825991c920"
     },
     "icon": {
       "path": "artwork/minecraft/icons/01_blok_trawy_klasyczny.png",
