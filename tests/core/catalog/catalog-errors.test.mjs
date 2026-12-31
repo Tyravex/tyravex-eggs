@@ -44,6 +44,8 @@ const files = [
     'eggs-v2/games/minecraft-proxy-bungeecord/egg.json',
     'eggs-v2/games/minecraft-java-fabric/egg.json',
     'eggs-v2/games/minecraft-java-quilt/egg.json',
+    'eggs-v2/games/minecraft-java-folia/egg.json',
+    'artwork/minecraft/folia/banner.png',
     'artwork/minecraft/quilt/banner.png',
     'eggs-v2/games/minecraft-java-forge/egg.json',
     'eggs-v2/games/minecraft-java-neoforge/egg.json',

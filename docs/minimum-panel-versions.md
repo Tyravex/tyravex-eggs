@@ -65,3 +65,5 @@ First support requires panel `1.0.0-rc.24` and agent `0.5.0-rc.13`. Egg 1.0.0 is
 ## Quilt extension
 
 Quilt Egg 1.0.0 first requires panel `1.0.0-rc.25` and agent `0.5.0-rc.14` advertising `service.minecraft.quilt.v1`. Minecraft, Loader and installer versions remain separate. Earlier hosts cannot execute this compiled contract.
+
+- `tyravex.minecraft.java.folia`: **1.0.0-rc.26** (agent **0.5.0-rc.15**, `service.minecraft.folia.v1`).

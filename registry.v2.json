@@ -360,6 +360,15 @@
       "category": "games",
       "path": "eggs-v2/games/minecraft-java-quilt/egg.json",
       "minPanelVersion": "1.0.0-rc.25"
+    },
+    {
+      "id": "tyravex.minecraft.java.folia",
+      "name": "Minecraft Java - Folia",
+      "description": "Official checksum-pinned Folia server with regionized ticking, persistent worlds and managed TCP. Only explicitly Folia-compatible plugins may be installed manually; Paper plugin compatibility is not implied.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-folia/egg.json",
+      "minPanelVersion": "1.0.0-rc.26"
     }
   ]
 }

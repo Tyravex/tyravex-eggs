@@ -121,3 +121,5 @@ See [minimum panel versions](docs/minimum-panel-versions.md) for the per-Egg rel
 - [Luanti with Minetest Game](eggs-v2/games/luanti/README.md): small headless Linux engine, pinned game and persistent worlds.
 
 - [Minecraft Java - Quilt](eggs-v2/games/minecraft-java-quilt/README.md): official pinned installer, stable loader selection and persistent service data.
+
+Minecraft Java - Folia is available with a separate reviewed engine contract; see [its requirements and limits](eggs-v2/games/minecraft-java-folia/README.md).
