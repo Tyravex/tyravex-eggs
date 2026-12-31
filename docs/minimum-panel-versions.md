@@ -101,3 +101,7 @@ First support requires panel `1.0.0-rc.33`, agent `0.5.0-rc.22` and `service.ste
 ## RimWorld Together
 
 First support requires panel `1.0.0-rc.36`, agent `0.5.0-rc.25` and `service.native-archive.rimworld-together.v1`. The private Together profile requires an owner join password before startup.
+
+## Multi Theft Auto
+
+First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.native-archive.multi-theft-auto.v1`. All three reviewed vendor packages and private-output supervisor are required together.

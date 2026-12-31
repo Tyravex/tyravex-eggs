@@ -1792,6 +1792,43 @@
             "stopCommand": "quit",
             "terminal": true
           }
+        },
+        {
+          "const": {
+            "kind": "native-archive",
+            "game": "multi-theft-auto",
+            "artifact": {
+              "url": "https://linux.multitheftauto.com/dl/multitheftauto_linux_x64.tar.gz",
+              "sha256": "3258833f4f3b70e229841df6179ced37e65c50d461635402dc84553887893774",
+              "bytes": 12777771,
+              "format": "tar.gz",
+              "maxEntries": 32,
+              "maxUnpackedBytes": 50331648
+            },
+            "supportArtifact": {
+              "url": "https://mirror.multitheftauto.com/mtasa/resources/mtasa-resources-latest.zip",
+              "sha256": "e169afabef6b897f66d384c29aff41fedab4c22143e9adad05343236c9077622",
+              "bytes": 6228354,
+              "format": "zip",
+              "maxEntries": 4096,
+              "maxUnpackedBytes": 33554432
+            },
+            "configurationArtifact": {
+              "url": "https://linux.multitheftauto.com/dl/baseconfig.tar.gz",
+              "sha256": "161beb7823bc77df9952339e6e7048c61a426bd186ff6313e1e50b3b61804465",
+              "bytes": 11372,
+              "format": "tar.gz",
+              "maxEntries": 16,
+              "maxUnpackedBytes": 65536
+            },
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 60,
+            "consoleInput": true,
+            "stopCommand": "shutdown",
+            "terminal": true
+          }
         }
       ]
     },
@@ -4144,6 +4181,139 @@
               "stopTimeoutSeconds": 60,
               "consoleInput": true,
               "stopCommand": "quit",
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.multitheftauto.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game-udp",
+                  "protocol": "udp",
+                  "containerPort": 22003
+                },
+                {
+                  "name": "resource-http",
+                  "protocol": "tcp",
+                  "containerPort": 22005
+                },
+                {
+                  "name": "ase-query",
+                  "protocol": "udp",
+                  "containerPort": 22126
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "multi-theft-auto-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "multitheftauto_linux_x64/mta-server64",
+                "args": [
+                  "-n",
+                  "-t",
+                  "-u"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "SERVER_PASSWORD",
+                "type": "secret",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "multi-theft-auto",
+              "artifact": {
+                "url": "https://linux.multitheftauto.com/dl/multitheftauto_linux_x64.tar.gz",
+                "sha256": "3258833f4f3b70e229841df6179ced37e65c50d461635402dc84553887893774",
+                "bytes": 12777771,
+                "format": "tar.gz",
+                "maxEntries": 32,
+                "maxUnpackedBytes": 50331648
+              },
+              "supportArtifact": {
+                "url": "https://mirror.multitheftauto.com/mtasa/resources/mtasa-resources-latest.zip",
+                "sha256": "e169afabef6b897f66d384c29aff41fedab4c22143e9adad05343236c9077622",
+                "bytes": 6228354,
+                "format": "zip",
+                "maxEntries": 4096,
+                "maxUnpackedBytes": 33554432
+              },
+              "configurationArtifact": {
+                "url": "https://linux.multitheftauto.com/dl/baseconfig.tar.gz",
+                "sha256": "161beb7823bc77df9952339e6e7048c61a426bd186ff6313e1e50b3b61804465",
+                "bytes": 11372,
+                "format": "tar.gz",
+                "maxEntries": 16,
+                "maxUnpackedBytes": 65536
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "consoleInput": true,
+              "stopCommand": "shutdown",
               "terminal": true
             }
           }

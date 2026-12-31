@@ -143,3 +143,5 @@ Native Left 4 Dead Co-op requires panelrc34 /agentrc23. See [the recipe guide](e
 Native Project Zomboid requires panelrc35 /agentrc24. See [the recipe guide](eggs-v2/games/project-zomboid/README.md).
 
 - [RimWorld Together](eggs-v2/games/rimworld-together/README.md): pinned native server, private bootstrap credentials, authoritative TCP and application console. Requires panelrc36 /agentrc25.
+
+- [Multi Theft Auto](eggs-v2/games/multi-theft-auto/README.md): native MTA:SA play/Freeroam, three pinned vendor packages, allocated game/HTTP/ASE ports and private console. Requires panel RC.37 and agent RC.26.
