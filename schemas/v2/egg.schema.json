@@ -1696,6 +1696,21 @@
             "stopCommand": "quit",
             "terminal": true
           }
+        },
+        {
+          "const": {
+            "kind": "steamcmd",
+            "game": "quake-live",
+            "appId": 349090,
+            "login": "anonymous",
+            "branch": "public",
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 60,
+            "stopCommand": "quit",
+            "terminal": true
+          }
         }
       ]
     },
@@ -3368,6 +3383,116 @@
               "kind": "steamcmd",
               "game": "no-more-room-in-hell",
               "appId": 317670,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "quit",
+              "terminal": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.quakelive.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 27960
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "quake-live-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "qzeroded.x64",
+                "args": [
+                  "+set",
+                  "fs_homepath",
+                  "/app/project",
+                  "+set",
+                  "net_strict",
+                  "1",
+                  "+set",
+                  "net_ip",
+                  "0.0.0.0",
+                  "+set",
+                  "net_port",
+                  "{{port:game}}"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "STARTUP_MAP",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "FACTORY",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "SERVER_TYPE",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "quake-live",
+              "appId": 349090,
               "login": "anonymous",
               "branch": "public",
               "platform": "linux",

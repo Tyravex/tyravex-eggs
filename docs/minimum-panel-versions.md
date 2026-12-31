@@ -83,3 +83,7 @@ First support requires panel `1.0.0-rc.29`, agent `0.5.0-rc.18` and `service.ste
 ## No More Room in Hell
 
 First support requires panel `1.0.0-rc.30`, agent `0.5.0-rc.19` and `service.steamcmd.no-more-room-in-hell.v1`. One Egg covers objective/survival startup maps.
+
+## Quake Live
+
+First support requires panel `1.0.0-rc.31`, agent `0.5.0-rc.20` and `service.steamcmd.quake-live.v1`. One Egg covers four reviewed game-mode choices.

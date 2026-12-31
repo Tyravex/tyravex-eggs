@@ -405,6 +405,15 @@
       "category": "games",
       "path": "eggs-v2/games/no-more-room-in-hell/egg.json",
       "minPanelVersion": "1.0.0-rc.30"
+    },
+    {
+      "id": "tyravex.quakelive.vanilla",
+      "name": "Quake Live",
+      "description": "Original native Linux Quake Live server. Anonymous official SteamCMD installation, managed gameplay UDP and application terminal. One Egg selects FFA, Duel, Clan Arena or TDM with reviewed startup arenas. LAN mode is the default.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/quake-live/egg.json",
+      "minPanelVersion": "1.0.0-rc.31"
     }
   ]
 }
