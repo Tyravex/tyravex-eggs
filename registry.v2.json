@@ -468,6 +468,15 @@
       "category": "games",
       "path": "eggs-v2/games/multi-theft-auto/egg.json",
       "minPanelVersion": "1.0.0-rc.37"
+    },
+    {
+      "id": "tyravex.clonehero.vanilla",
+      "name": "Clone Hero Standalone Server",
+      "version": "1.0.0",
+      "description": "Official standalone Linux Clone Hero v1.1.0.6169 server only. One authoritative UDP listener, up to four players/four spectators, persistent lobby settings and disabled Redis/UDP-event integrations. No game client, songs, audio or charts; players provide their own lawful local content.",
+      "category": "games",
+      "path": "eggs-v2/games/clone-hero/egg.json",
+      "minPanelVersion": "1.0.0-rc.38"
     }
   ]
 }
