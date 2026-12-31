@@ -441,6 +441,15 @@
       "category": "games",
       "path": "eggs-v2/games/left-4-dead/egg.json",
       "minPanelVersion": "1.0.0-rc.34"
+    },
+    {
+      "id": "tyravex.projectzomboid.vanilla",
+      "name": "Project Zomboid",
+      "description": "Official native Linux Project Zomboid dedicated server with bundled Java, managed two-port UDP, private owner administrator credentials, persistent worlds, application console and saved quit. Stable public Steam branch; original Tyravex adapter.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/project-zomboid/egg.json",
+      "minPanelVersion": "1.0.0-rc.35"
     }
   ]
 }

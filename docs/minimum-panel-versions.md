@@ -96,3 +96,4 @@ First support requires panel `1.0.0-rc.32`, agent `0.5.0-rc.21` and `service.ste
 
 First support requires panel `1.0.0-rc.33`, agent `0.5.0-rc.22` and `service.steamcmd.left-4-dead-2.v1`. The official Steam platform download sequence always ends with native Linux validation.
 | `tyravex.left4dead.vanilla` | `1.0.0` | `1.0.0-rc.34` | Native Linux Left 4 Dead Co-op; agent0.5.0-rc.23 |
+| `tyravex.projectzomboid.vanilla` | `1.0.0` | `1.0.0-rc.35` | Native Project Zomboid; bundled Java, two UDP ports; agent0.5.0-rc.24 |
