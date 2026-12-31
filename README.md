@@ -141,3 +141,5 @@ Minecraft Java - Folia is available with a separate reviewed engine contract; se
 Native Left 4 Dead Co-op requires panelrc34 /agentrc23. See [the recipe guide](eggs-v2/games/left-4-dead/README.md).
 
 Native Project Zomboid requires panelrc35 /agentrc24. See [the recipe guide](eggs-v2/games/project-zomboid/README.md).
+
+- [RimWorld Together](eggs-v2/games/rimworld-together/README.md): pinned native server, private bootstrap credentials, authoritative TCP and application console. Requires panelrc36 /agentrc25.

@@ -450,6 +450,15 @@
       "category": "games",
       "path": "eggs-v2/games/project-zomboid/egg.json",
       "minPanelVersion": "1.0.0-rc.35"
+    },
+    {
+      "id": "tyravex.rimworld.together",
+      "name": "RimWorld Together",
+      "version": "1.0.0",
+      "description": "Pinned official native Linux RimWorld Together server, private join password before listen, managed TCP allocation, preserved owner configuration and application console. Matching client mod required; first owner join creates the world.",
+      "category": "games",
+      "path": "eggs-v2/games/rimworld-together/egg.json",
+      "minPanelVersion": "1.0.0-rc.36"
     }
   ]
 }
