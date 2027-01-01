@@ -1,7 +1,7 @@
 # Rising World — Unity
 
-Minimum Tyravex Panel: **1.0.0-rc.54**
-Minimum agent: **0.5.0-rc.43**
+Minimum Tyravex Panel: **1.0.0-rc.55**
+Minimum agent: **0.5.0-rc.44**
 
 Original native Linux amd64 integration for Steam dedicated App **339010**,
 public Unity server **0.9.4.5**. The Java legacy branch is a different runtime

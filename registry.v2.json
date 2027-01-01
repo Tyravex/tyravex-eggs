@@ -620,7 +620,7 @@
       "category": "games",
       "description": "Native Linux Rising World Unity with private PvE/PvP settings, retained SQLite worlds and allocated game/query ports.",
       "path": "eggs-v2/games/rising-world-unity/egg.json",
-      "minPanelVersion": "1.0.0-rc.54"
+      "minPanelVersion": "1.0.0-rc.55"
     }
   ]
 }
