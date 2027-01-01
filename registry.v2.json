@@ -576,6 +576,15 @@
       "description": "Official native Linux Longvinter server with assigned UDP, private INI restoration, preserved owner saves and PvP/PvE/co-op settings.",
       "path": "eggs-v2/games/longvinter/egg.json",
       "minPanelVersion": "1.0.0-rc.49"
+    },
+    {
+      "id": "tyravex.mordhau.vanilla",
+      "name": "Mordhau",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Official native Linux Mordhau server with reviewed stock maps, private owner credentials, retained rotations and assigned game/beacon UDP ports.",
+      "path": "eggs-v2/games/mordhau/egg.json",
+      "minPanelVersion": "1.0.0-rc.50"
     }
   ]
 }

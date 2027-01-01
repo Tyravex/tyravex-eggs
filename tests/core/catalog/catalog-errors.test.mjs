@@ -107,6 +107,8 @@ const files = [
     'eggs-v2/games/jc3mp/egg.json',
     'eggs-v2/games/nuclear-option/egg.json',
     'eggs-v2/games/longvinter/egg.json',
+    'eggs-v2/games/mordhau/egg.json',
+    'artwork/mordhau/banner.png',
     'artwork/longvinter/banner.png',
     'artwork/nuclear-option/banner.png',
     'eggs-v2/games/lac-online/egg.json',

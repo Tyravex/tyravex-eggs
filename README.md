@@ -169,3 +169,5 @@ Los Angeles Crimes Online **1.0.0** adds one native Linux server Egg with eight 
 Nuclear Option **1.0.0** adds a native Linux dedicated-server Egg with private configuration, preserved mission rotation, adjacent assigned UDP ports and one original banner.
 
 Longvinter **1.0.0** adds a native Linux dedicated-server Egg with private INI restoration, preserved owner saves, assigned UDP and PvP/PvE/co-op settings.
+
+Mordhau **1.0.0** adds a native Linux dedicated-server Egg with three stock startup maps, private credentials, preserved owner rotations and assigned game/beacon UDP ports.
