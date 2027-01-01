@@ -499,7 +499,7 @@
     {
       "id": "tyravex.insurgency.sandstorm",
       "name": "Insurgency: Sandstorm",
-      "description": "Official native Linux Insurgency: Sandstorm stock Farmhouse Checkpoint Security server. Authoritative adjacent UDP game/query ports, 1–8 human slots, private bounded owner configuration and verified signal shutdown. Voice and RCON disabled in this initial profile.",
+      "description": "Official native Linux Insurgency: Sandstorm stock Farmhouse Checkpoint Security server. Authoritative adjacent UDP game/query ports, 1\u20138 human slots, private bounded owner configuration and verified signal shutdown. Voice and RCON disabled in this initial profile.",
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/insurgency-sandstorm/egg.json",
@@ -508,7 +508,7 @@
     {
       "id": "tyravex.operationharshdoorstop.vanilla",
       "name": "Operation: Harsh Doorstop",
-      "description": "Official native Linux Operation: Harsh Doorstop dedicated server. Reviewed native Steam transport, stock AAS Test Map, 1–8 slots, authoritative adjacent UDP gameplay/query ports and verified native SIGTERM shutdown. Output-only console; remote RCON and Workshop automation are not enabled by this profile.",
+      "description": "Official native Linux Operation: Harsh Doorstop dedicated server. Reviewed native Steam transport, stock AAS Test Map, 1\u20138 slots, authoritative adjacent UDP gameplay/query ports and verified native SIGTERM shutdown. Output-only console; remote RCON and Workshop automation are not enabled by this profile.",
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/operation-harsh-doorstop/egg.json",
@@ -639,6 +639,15 @@
       "description": "Native Linux Satisfactory with private first-boot ownership, verified local TLS control, persistent worlds and assigned UDP/TCP ports.",
       "path": "eggs-v2/games/satisfactory/egg.json",
       "minPanelVersion": "1.0.0-rc.57"
+    },
+    {
+      "id": "tyravex.minecraft.java.canvas",
+      "name": "Minecraft Java - CanvasMC",
+      "description": "Checksum-pinned stable CanvasMC server with regionized ticking, Java 25, managed TCP and persistent worlds. Only Canvas/Folia-compatible plugins may be installed manually; Paper plugin compatibility is not implied.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-canvas/egg.json",
+      "minPanelVersion": "1.0.0-rc.58"
     }
   ]
 }
