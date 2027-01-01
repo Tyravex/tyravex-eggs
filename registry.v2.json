@@ -693,6 +693,15 @@
       "description": "Pinned native Linux DarkMultiPlayer server source build for KSP with .NET 10, bounded messages, managed TCP/UDP and persistent universe. Sandbox, Science and Career share this Egg.",
       "path": "eggs-v2/games/dmp/egg.json",
       "minPanelVersion": "1.0.0-rc.64"
+    },
+    {
+      "id": "tyravex.assetto.server",
+      "name": "Assetto Corsa - AssettoServer",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Reviewed native Linux AssettoServer source build with Freeroam and AI modes in one Egg, managed TCP/UDP and HTTP allocation, preserved Steam verification and owner-provided car/track data.",
+      "path": "eggs-v2/games/assetto-server/egg.json",
+      "minPanelVersion": "1.0.0-rc.65"
     }
   ]
 }

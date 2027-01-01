@@ -2239,6 +2239,24 @@
             "stopCommand": "/shutdown",
             "stopTimeoutSeconds": 60
           }
+        },
+        {
+          "const": {
+            "kind": "native-archive",
+            "game": "assetto-server",
+            "artifact": {
+              "url": "https://codeload.github.com/compujuckel/AssettoServer/zip/28ee0bbc33447a21e8049cb41d412340113b5ee1",
+              "sha256": "db8b8acc55042609551779527365fdbbed2a8e10bffde317b9a232f96f0c049b",
+              "bytes": 698471,
+              "format": "zip",
+              "maxEntries": 2000,
+              "maxUnpackedBytes": 52428800
+            },
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 60
+          }
         }
       ]
     },
@@ -7711,6 +7729,136 @@
               "consoleInput": true,
               "stopSignal": "SIGTERM",
               "stopCommand": "/shutdown",
+              "stopTimeoutSeconds": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.assetto.server"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "profiles"
+          ]
+        },
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "tcp",
+                  "containerPort": 9600
+                },
+                {
+                  "name": "game-udp",
+                  "protocol": "udp",
+                  "containerPort": 9600
+                },
+                {
+                  "name": "http",
+                  "protocol": "tcp",
+                  "containerPort": 9601
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "assetto-server-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "bin/assetto",
+                "args": []
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "ASSETTO_MODE",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "TRACK_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "TRACK_LAYOUT",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "JOIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "REGISTER_TO_LOBBY",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "assetto-server",
+              "artifact": {
+                "url": "https://codeload.github.com/compujuckel/AssettoServer/zip/28ee0bbc33447a21e8049cb41d412340113b5ee1",
+                "sha256": "db8b8acc55042609551779527365fdbbed2a8e10bffde317b9a232f96f0c049b",
+                "bytes": 698471,
+                "format": "zip",
+                "maxEntries": 2000,
+                "maxUnpackedBytes": 52428800
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
               "stopTimeoutSeconds": 60
             }
           }

@@ -197,3 +197,5 @@ Rust Egg **1.1.0** adds the **Staging** profile and its supplied banner, requiri
 Clusterio Standalone **1.0.0** requires panel **1.0.0-rc.63** / agent **0.5.0-rc.52**. It owns one native controller, local host and pinned Factorio instance with scoped HTTPS access and persistent saves.
 
 DarkMultiPlayer **1.0.0** requires panel **1.0.0-rc.64** / agent **0.5.0-rc.53**. One pinned native Linux .NET 10 source runtime supports Sandbox/Science/Career, immutable allocations, native console and persistent project/Universe data.
+
+AssettoServer **1.0.0** requires panel **1.0.0-rc.65** / agent **0.5.0-rc.54**. One pinned native Linux source runtime supports Freeroam/AI, managed TCP/UDP/HTTP, preserved Steam verification and legal owner-provided content.
