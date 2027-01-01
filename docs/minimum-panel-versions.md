@@ -131,3 +131,5 @@ First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.nat
 - `tyravex.longvinter.vanilla` **1.0.0** requires panel **1.0.0-rc.49** and agent **0.5.0-rc.38**.
 
 - `tyravex.mordhau.vanilla` **1.0.0** requires panel **1.0.0-rc.50** and agent **0.5.0-rc.39**.
+
+- `tyravex.renown.vanilla` **1.0.0** requires panel **1.0.0-rc.51** and agent **0.5.0-rc.40**.

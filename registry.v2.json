@@ -585,6 +585,15 @@
       "description": "Official native Linux Mordhau server with reviewed stock maps, private owner credentials, retained rotations and assigned game/beacon UDP ports.",
       "path": "eggs-v2/games/mordhau/egg.json",
       "minPanelVersion": "1.0.0-rc.50"
+    },
+    {
+      "id": "tyravex.renown.vanilla",
+      "name": "Renown",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Native Linux Survival server with private vendor integration, retained GVAS saves and assigned game/beacon UDP ports.",
+      "path": "eggs-v2/games/renown/egg.json",
+      "minPanelVersion": "1.0.0-rc.51"
     }
   ]
 }
