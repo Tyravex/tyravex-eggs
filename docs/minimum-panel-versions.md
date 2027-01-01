@@ -127,3 +127,5 @@ First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.nat
 - `tyravex.lac.online` **1.0.0** requires panel **1.0.0-rc.47** and agent **0.5.0-rc.36**.
 
 - `tyravex.nuclearoption.vanilla` **1.0.0** requires panel **1.0.0-rc.48** and agent **0.5.0-rc.37**.
+
+- `tyravex.longvinter.vanilla` **1.0.0** requires panel **1.0.0-rc.49** and agent **0.5.0-rc.38**.

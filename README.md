@@ -167,3 +167,5 @@ Just Cause 3 Multiplayer **1.0.0** adds a native Linux server with managed UDP/H
 Los Angeles Crimes Online **1.0.0** adds one native Linux server Egg with eight stock maps, private configuration, assigned UDP and two unchanged banner choices.
 
 Nuclear Option **1.0.0** adds a native Linux dedicated-server Egg with private configuration, preserved mission rotation, adjacent assigned UDP ports and one original banner.
+
+Longvinter **1.0.0** adds a native Linux dedicated-server Egg with private INI restoration, preserved owner saves, assigned UDP and PvP/PvE/co-op settings.

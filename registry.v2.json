@@ -499,7 +499,7 @@
     {
       "id": "tyravex.insurgency.sandstorm",
       "name": "Insurgency: Sandstorm",
-      "description": "Official native Linux Insurgency: Sandstorm stock Farmhouse Checkpoint Security server. Authoritative adjacent UDP game/query ports, 1\u20138 human slots, private bounded owner configuration and verified signal shutdown. Voice and RCON disabled in this initial profile.",
+      "description": "Official native Linux Insurgency: Sandstorm stock Farmhouse Checkpoint Security server. Authoritative adjacent UDP game/query ports, 1–8 human slots, private bounded owner configuration and verified signal shutdown. Voice and RCON disabled in this initial profile.",
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/insurgency-sandstorm/egg.json",
@@ -508,7 +508,7 @@
     {
       "id": "tyravex.operationharshdoorstop.vanilla",
       "name": "Operation: Harsh Doorstop",
-      "description": "Official native Linux Operation: Harsh Doorstop dedicated server. Reviewed native Steam transport, stock AAS Test Map, 1\u20138 slots, authoritative adjacent UDP gameplay/query ports and verified native SIGTERM shutdown. Output-only console; remote RCON and Workshop automation are not enabled by this profile.",
+      "description": "Official native Linux Operation: Harsh Doorstop dedicated server. Reviewed native Steam transport, stock AAS Test Map, 1–8 slots, authoritative adjacent UDP gameplay/query ports and verified native SIGTERM shutdown. Output-only console; remote RCON and Workshop automation are not enabled by this profile.",
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/operation-harsh-doorstop/egg.json",
@@ -567,6 +567,15 @@
       "description": "Official native Linux Nuclear Option dedicated server with assigned UDP ports, private joining configuration, preserved mission rotation and verified SIGINT lifecycle.",
       "path": "eggs-v2/games/nuclear-option/egg.json",
       "minPanelVersion": "1.0.0-rc.48"
+    },
+    {
+      "id": "tyravex.longvinter.vanilla",
+      "name": "Longvinter",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Official native Linux Longvinter server with assigned UDP, private INI restoration, preserved owner saves and PvP/PvE/co-op settings.",
+      "path": "eggs-v2/games/longvinter/egg.json",
+      "minPanelVersion": "1.0.0-rc.49"
     }
   ]
 }
