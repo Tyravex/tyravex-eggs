@@ -187,3 +187,5 @@ Satisfactory **1.0.0** adds a native Linux dedicated server with private initial
 Minecraft Java - CanvasMC uses a separately reviewed Java-25 engine contract; see [requirements and limits](eggs-v2/games/minecraft-java-canvas/README.md).
 
 Minecraft Java - Arclight offers the tested NeoForge/Fabric variants as profiles in one Egg; see [requirements and compatibility](eggs-v2/games/minecraft-java-arclight/README.md).
+
+Eco **1.0.0** adds the native Linux dedicated server with owner SLG token authentication, explicit private offline mode and assigned gameplay/HTTP ports.

@@ -2158,6 +2158,19 @@
             "stopSignal": "SIGTERM",
             "stopTimeoutSeconds": 180
           }
+        },
+        {
+          "const": {
+            "kind": "steamcmd",
+            "game": "eco",
+            "appId": 739590,
+            "login": "anonymous",
+            "branch": "public",
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGTERM",
+            "stopTimeoutSeconds": 180
+          }
         }
       ]
     },
@@ -7115,6 +7128,128 @@
                 "neoforge",
                 "fabric"
               ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.eco.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "profiles"
+          ]
+        },
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 3000
+                },
+                {
+                  "name": "web",
+                  "protocol": "tcp",
+                  "containerPort": 3001
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "eco-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "EcoServer",
+                "args": [
+                  "-nogui"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "WORLD_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "JOIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "SLG_TOKEN",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "ADVERTISE_ONLINE",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "eco",
+              "appId": 739590,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGTERM",
+              "stopTimeoutSeconds": 180
             }
           }
         }
