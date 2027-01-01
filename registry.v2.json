@@ -666,6 +666,15 @@
       "description": "Native Linux Eco with explicit SLG token authentication or private offline mode, persistent worlds, and panel-managed UDP/HTTP ports.",
       "path": "eggs-v2/games/eco/egg.json",
       "minPanelVersion": "1.0.0-rc.60"
+    },
+    {
+      "id": "tyravex.neverwinter.nights.enhanced",
+      "name": "Neverwinter Nights: Enhanced Edition",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Official native Linux NWN: Enhanced Edition dedicated environment with owner-supplied modules, private identity, assigned UDP and acknowledged persistent checkpoints. No campaign or module is bundled.",
+      "path": "eggs-v2/games/neverwinter-nights-ee/egg.json",
+      "minPanelVersion": "1.0.0-rc.61"
     }
   ]
 }

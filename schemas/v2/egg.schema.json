@@ -2171,6 +2171,27 @@
             "stopSignal": "SIGTERM",
             "stopTimeoutSeconds": 180
           }
+        },
+        {
+          "const": {
+            "kind": "native-archive",
+            "game": "neverwinter-nights-ee",
+            "artifact": {
+              "url": "https://nwn.beamdog.net/downloads/nwnee-dedicated-8193.37-17.zip",
+              "sha256": "e46444749cbd1f8238802b8c6d603ba8ed9252e6f1f835f2b5bd4933db6b96f3",
+              "bytes": 64780418,
+              "format": "zip",
+              "maxEntries": 64,
+              "maxUnpackedBytes": 402653184
+            },
+            "platform": "linux",
+            "architecture": "amd64",
+            "terminal": true,
+            "consoleInput": true,
+            "stopSignal": "SIGTERM",
+            "stopCommand": "quit",
+            "stopTimeoutSeconds": 90
+          }
         }
       ]
     },
@@ -7250,6 +7271,129 @@
               "architecture": "amd64",
               "stopSignal": "SIGTERM",
               "stopTimeoutSeconds": 180
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.neverwinter.nights.enhanced"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "profiles"
+          ]
+        },
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 5121
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "neverwinter-nights-ee-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "bin/linux-x86/nwserver-linux",
+                "args": []
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "MODULE_NAME",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "AUTOSAVE_MINUTES",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "ADVERTISE_ONLINE",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "JOIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "DM_PASSWORD",
+                "type": "secret",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "neverwinter-nights-ee",
+              "artifact": {
+                "url": "https://nwn.beamdog.net/downloads/nwnee-dedicated-8193.37-17.zip",
+                "sha256": "e46444749cbd1f8238802b8c6d603ba8ed9252e6f1f835f2b5bd4933db6b96f3",
+                "bytes": 64780418,
+                "format": "zip",
+                "maxEntries": 64,
+                "maxUnpackedBytes": 402653184
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "terminal": true,
+              "consoleInput": true,
+              "stopSignal": "SIGTERM",
+              "stopCommand": "quit",
+              "stopTimeoutSeconds": 90
             }
           }
         }

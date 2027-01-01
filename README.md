@@ -189,3 +189,5 @@ Minecraft Java - CanvasMC uses a separately reviewed Java-25 engine contract; se
 Minecraft Java - Arclight offers the tested NeoForge/Fabric variants as profiles in one Egg; see [requirements and compatibility](eggs-v2/games/minecraft-java-arclight/README.md).
 
 Eco **1.0.0** adds the native Linux dedicated server with owner SLG token authentication, explicit private offline mode and assigned gameplay/HTTP ports.
+
+Neverwinter Nights: Enhanced Edition **1.0.0** adds an official Linux dedicated environment, owner modules and acknowledged persistent checkpoints.
