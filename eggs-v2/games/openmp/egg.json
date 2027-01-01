@@ -3,7 +3,7 @@
   "metadata": {
     "id": "tyravex.openmp.vanilla",
     "name": "open.mp (GTA San Andreas)",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Official open.mp 1.6.7.3218 native Linux server for GTA San Andreas, with allocated UDP, preserved Pawn scripts and JSON settings. Static OpenSSL build; network RCON and custom-model HTTP are disabled.",
     "category": "games"
   },
@@ -58,7 +58,25 @@
     "banner": {
       "path": "artwork/openmp/banner.png",
       "sha256": "ef3ca805fe15d0f0cd975b3423784af5159eb98c482620216714794a3f3fe565"
-    }
+    },
+    "banners": [
+      {
+        "id": "openmp-original",
+        "name": "open.mp original",
+        "image": {
+          "path": "artwork/openmp/banner.png",
+          "sha256": "ef3ca805fe15d0f0cd975b3423784af5159eb98c482620216714794a3f3fe565"
+        }
+      },
+      {
+        "id": "san-andreas-multiplayer",
+        "name": "San Andreas Multiplayer",
+        "image": {
+          "path": "artwork/openmp/san-andreas-multiplayer.png",
+          "sha256": "f6438171edf1c6fe6a581f4360043b5b94095d3126448d5f6cd52fe550286e30"
+        }
+      }
+    ]
   },
   "provisioning": {
     "kind": "native-archive",

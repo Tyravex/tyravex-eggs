@@ -155,6 +155,7 @@ const files = [
     'artwork/sauerbraten/banner.png',
     'artwork/luanti/banner.png',
     'artwork/openmp/banner.png',
+    'artwork/openmp/san-andreas-multiplayer.png',
     'artwork/nanolimbo/banner.png',
     'artwork/limbo/banner.png',
     'eggs-v2/games/mindustry/egg.json',

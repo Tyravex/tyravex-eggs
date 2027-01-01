@@ -19,3 +19,7 @@ Convert legacy `Server/server.cfg` to JSON before starting. The adapter rejects 
 The exact release source is checked with real manager installation, stopped initial runtime, fresh start, actual SA:MP UDP information response with expected name/slots, actual agent console acknowledgement, clean normal stop with exit 0/no OOM, another start, persistent owner data and attempted-port-override correction. Tests use only their own labeled containers and volumes, never existing services. Full platform/source CI gates release tags. No migration or running-service deployment is needed.
 
 Real GTA client joins, third-party Pawn components, public routing and concurrent-player load require separate deployment acceptance. No GTA client assets are redistributed. Provider references: https://open.mp/docs/server/Installation and https://github.com/openmultiplayer/open.mp/releases/tag/v1.6.7.3218 .
+
+## Artwork 1.0.1
+
+The original default banner remains unchanged. The supplied San Andreas Multiplayer banner is a selectable gallery alternative in the same Egg. open.mp already supports SA-MP clients; this is not a second runtime or a legacy binary substitution. No game-client assets are redistributed. Minimum panel RC.23 / agent RC.12 is unchanged. Current runtime acceptance is repeated on the matching published HumanitZ agent source before this artwork release.

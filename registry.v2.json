@@ -337,7 +337,7 @@
     {
       "id": "tyravex.openmp.vanilla",
       "name": "open.mp (GTA San Andreas)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Official open.mp 1.6.7.3218 native Linux server for GTA San Andreas, with allocated UDP, preserved Pawn scripts and JSON settings. Static OpenSSL build; network RCON and custom-model HTTP are disabled.",
       "category": "games",
       "path": "eggs-v2/games/openmp/egg.json",
