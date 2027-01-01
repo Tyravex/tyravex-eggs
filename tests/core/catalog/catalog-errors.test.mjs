@@ -105,6 +105,8 @@ const files = [
     'eggs-v2/games/project-zomboid/egg.json',
     'eggs-v2/games/puck/egg.json',
     'eggs-v2/games/jc3mp/egg.json',
+    'eggs-v2/games/nuclear-option/egg.json',
+    'artwork/nuclear-option/banner.png',
     'eggs-v2/games/lac-online/egg.json',
     'artwork/lac-online/banner.png',
     'artwork/lac-online/banner-alternate.png',
