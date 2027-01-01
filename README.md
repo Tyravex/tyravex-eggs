@@ -173,3 +173,5 @@ Longvinter **1.0.0** adds a native Linux dedicated-server Egg with private INI r
 Mordhau **1.0.0** adds a native Linux dedicated-server Egg with three stock startup maps, private credentials, preserved owner rotations and assigned game/beacon UDP ports.
 
 Renown **1.0.0** adds a native Linux Survival Egg with private vendor integration, retained GVAS saves and assigned game/beacon UDP ports.
+
+HumanitZ **1.0.0** adds a native Linux PvE/PvP Egg with private configuration, retained GVAS saves and assigned game/query UDP ports.

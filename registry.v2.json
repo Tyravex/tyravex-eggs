@@ -594,6 +594,15 @@
       "description": "Native Linux Survival server with private vendor integration, retained GVAS saves and assigned game/beacon UDP ports.",
       "path": "eggs-v2/games/renown/egg.json",
       "minPanelVersion": "1.0.0-rc.51"
+    },
+    {
+      "id": "tyravex.humanitz.vanilla",
+      "name": "HumanitZ",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Native Linux HumanitZ server with selectable PvE/PvP, private credentials, preserved GVAS saves and assigned UDP game/query ports.",
+      "path": "eggs-v2/games/humanitz/egg.json",
+      "minPanelVersion": "1.0.0-rc.52"
     }
   ]
 }

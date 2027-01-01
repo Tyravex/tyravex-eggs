@@ -2056,6 +2056,19 @@
             "stopSignal": "SIGINT",
             "stopTimeoutSeconds": 120
           }
+        },
+        {
+          "const": {
+            "kind": "steamcmd",
+            "game": "humanitz",
+            "appId": 2728330,
+            "login": "anonymous",
+            "branch": "linuxbranch",
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 120
+          }
         }
       ]
     },
@@ -6118,6 +6131,130 @@
               "appId": 1512690,
               "login": "anonymous",
               "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 120
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.humanitz.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 7777
+                },
+                {
+                  "name": "query",
+                  "protocol": "udp",
+                  "containerPort": 27015
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "humanitz-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "HumanitZServer/Binaries/Linux/HumanitZServer-Linux-Shipping",
+                "args": [
+                  "HumanitZServer",
+                  "-stdout",
+                  "-FullStdOutLogOutput",
+                  "-unattended",
+                  "-nosound",
+                  "-NoCrashDialog",
+                  "-port={{port:game}}",
+                  "-queryport={{port:query}}"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "JOIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "ADMIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "SAVE_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "SERVER_MODE",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_TICK_RATE",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "humanitz",
+              "appId": 2728330,
+              "login": "anonymous",
+              "branch": "linuxbranch",
               "platform": "linux",
               "architecture": "amd64",
               "stopSignal": "SIGINT",
