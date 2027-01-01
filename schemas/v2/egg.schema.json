@@ -2302,6 +2302,24 @@
               "name": "Frontlines"
             }
           ]
+        },
+        {
+          "const": [
+            {
+              "id": "vanilla",
+              "name": "Vanilla"
+            },
+            {
+              "id": "rehlds",
+              "name": "ReHLDS + ReGameDLL",
+              "artwork": {
+                "banner": {
+                  "path": "artwork/counter-strike-1-6-vanilla/rehlds.png",
+                  "sha256": "5cbcef6980790b47292e060bd28d0c6cfb681e9c550af5a5071f95e9ae9926fa"
+                }
+              }
+            }
+          ]
         }
       ]
     }
@@ -3645,7 +3663,8 @@
               "id": {
                 "enum": [
                   "tyravex.rust.vanilla",
-                  "tyravex.holdfast.vanilla"
+                  "tyravex.holdfast.vanilla",
+                  "tyravex.counterstrike16.vanilla"
                 ]
               }
             },
@@ -7860,6 +7879,121 @@
               "architecture": "amd64",
               "stopSignal": "SIGINT",
               "stopTimeoutSeconds": 60
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.counterstrike16.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "profiles"
+        ],
+        "properties": {
+          "profiles": {
+            "const": [
+              {
+                "id": "vanilla",
+                "name": "Vanilla"
+              },
+              {
+                "id": "rehlds",
+                "name": "ReHLDS + ReGameDLL",
+                "artwork": {
+                  "banner": {
+                    "path": "artwork/counter-strike-1-6-vanilla/rehlds.png",
+                    "sha256": "5cbcef6980790b47292e060bd28d0c6cfb681e9c550af5a5071f95e9ae9926fa"
+                  }
+                }
+              }
+            ]
+          },
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 27015
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "counter-strike-1-6-vanilla-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "hlds_linux",
+                "args": [
+                  "-game",
+                  "cstrike",
+                  "-console",
+                  "-strictportbind",
+                  "-ip",
+                  "0.0.0.0",
+                  "-port",
+                  "{{port:game}}",
+                  "+map",
+                  "de_dust2",
+                  "+maxplayers",
+                  "{{env:MAX_PLAYERS}}"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "counter-strike-1-6-vanilla",
+              "appId": 90,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 120,
+              "stopCommand": "quit"
             }
           }
         }

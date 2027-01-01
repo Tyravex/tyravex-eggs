@@ -156,12 +156,12 @@
     },
     {
       "id": "tyravex.counterstrike16.vanilla",
-      "name": "Counter-Strike 1.6 - Vanilla",
-      "description": "Native Linux dedicated server installed anonymously with SteamCMD (App ID 90). Requires the matching Tyravex native Steam recipe. The panel assigns all game and query ports.",
-      "version": "1.0.0",
+      "name": "Counter-Strike 1.6",
+      "description": "One native Linux CS 1.6 Egg with current Vanilla and separately installed ReHLDS 3.15.0.896 / ReGameDLL 5.30.0.814 profiles. ReHLDS uses pinned headless steam_legacy depots, preserves Steam authentication and requires a fresh installation. The panel assigns the gameplay UDP port.",
+      "version": "1.1.0",
       "category": "games",
       "path": "eggs-v2/games/counter-strike-1-6-vanilla/egg.json",
-      "minPanelVersion": "1.0.0-rc.14"
+      "minPanelVersion": "1.0.0-rc.66"
     },
     {
       "id": "tyravex.counterstrike.source",

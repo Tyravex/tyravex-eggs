@@ -159,3 +159,5 @@ Clusterio Standalone **1.0.0** requires panel **1.0.0-rc.63** / agent **0.5.0-rc
 DarkMultiPlayer **1.0.0** requires panel **1.0.0-rc.64** / agent **0.5.0-rc.53**. One pinned native Linux .NET 10 source runtime supports Sandbox/Science/Career, immutable allocations, native console and persistent project/Universe data.
 
 AssettoServer **1.0.0** requires panel **1.0.0-rc.65** / agent **0.5.0-rc.54**. One pinned native Linux source runtime supports Freeroam/AI, managed TCP/UDP/HTTP, preserved Steam verification and legal owner-provided content.
+
+CS 1.6 Egg **1.1.0** adds a fresh-installation **ReHLDS + ReGameDLL** profile without duplicating Vanilla. It requires panel **1.0.0-rc.66** / agent **0.5.0-rc.55**; original 1.0.0 Vanilla remains historically available from panel RC.14.
