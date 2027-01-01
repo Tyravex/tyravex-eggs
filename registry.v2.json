@@ -603,6 +603,15 @@
       "description": "Native Linux HumanitZ server with selectable PvE/PvP, private credentials, preserved GVAS saves and assigned UDP game/query ports.",
       "path": "eggs-v2/games/humanitz/egg.json",
       "minPanelVersion": "1.0.0-rc.52"
+    },
+    {
+      "id": "tyravex.plainsofpain.vanilla",
+      "name": "Plains of Pain",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Native Linux Plains of Pain dedicated server with retained world selection, private joining password and assigned game/query UDP ports.",
+      "path": "eggs-v2/games/plains-of-pain/egg.json",
+      "minPanelVersion": "1.0.0-rc.53"
     }
   ]
 }

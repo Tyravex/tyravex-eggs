@@ -110,6 +110,8 @@ const files = [
     'eggs-v2/games/mordhau/egg.json',
     'eggs-v2/games/renown/egg.json',
     'eggs-v2/games/humanitz/egg.json',
+    'eggs-v2/games/plains-of-pain/egg.json',
+    'artwork/plains-of-pain/banner.png',
     'artwork/humanitz/banner.png',
     'artwork/renown/banner.png',
     'artwork/mordhau/banner.png',
