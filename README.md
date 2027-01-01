@@ -177,3 +177,5 @@ Renown **1.0.0** adds a native Linux Survival Egg with private vendor integratio
 HumanitZ **1.0.0** adds a native Linux PvE/PvP Egg with private configuration, retained GVAS saves and assigned game/query UDP ports.
 
 Plains of Pain **1.0.0** adds a native Linux Egg with retained world selection, bounded private JSON and assigned game/query UDP ports.
+
+Rising World Unity **1.0.0** adds a native Linux PvE/PvP Egg with retained SQLite worlds, private properties and allocated UDP/TCP/HTTP ports.
