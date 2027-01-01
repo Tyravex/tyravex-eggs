@@ -684,6 +684,15 @@
       "description": "Pinned native Linux Clusterio 2.1.2 controller, local host and one Factorio Headless 2.1.28 instance with scoped read-only web access, assigned ports and persistent saves.",
       "path": "eggs-v2/games/clusterio/egg.json",
       "minPanelVersion": "1.0.0-rc.63"
+    },
+    {
+      "id": "tyravex.kerbal.darkmultiplayer",
+      "name": "Kerbal Space Program - DarkMultiPlayer",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Pinned native Linux DarkMultiPlayer server source build for KSP with .NET 10, bounded messages, managed TCP/UDP and persistent universe. Sandbox, Science and Career share this Egg.",
+      "path": "eggs-v2/games/dmp/egg.json",
+      "minPanelVersion": "1.0.0-rc.64"
     }
   ]
 }

@@ -119,6 +119,8 @@ const files = [
     'eggs-v2/games/satisfactory/egg.json',
     'eggs-v2/games/eco/egg.json',
     'eggs-v2/games/clusterio/egg.json',
+    'eggs-v2/games/dmp/egg.json',
+    'artwork/dmp/banner.png',
     'artwork/clusterio/banner.png',
     'eggs-v2/games/neverwinter-nights-ee/egg.json',
     'artwork/neverwinter-nights-ee/banner.png',
