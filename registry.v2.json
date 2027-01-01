@@ -675,6 +675,15 @@
       "description": "Official native Linux NWN: Enhanced Edition dedicated environment with owner-supplied modules, private identity, assigned UDP and acknowledged persistent checkpoints. No campaign or module is bundled.",
       "path": "eggs-v2/games/neverwinter-nights-ee/egg.json",
       "minPanelVersion": "1.0.0-rc.61"
+    },
+    {
+      "id": "tyravex.clusterio.standalone",
+      "name": "Clusterio Standalone",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Pinned native Linux Clusterio 2.1.2 controller, local host and one Factorio Headless 2.1.28 instance with scoped read-only web access, assigned ports and persistent saves.",
+      "path": "eggs-v2/games/clusterio/egg.json",
+      "minPanelVersion": "1.0.0-rc.63"
     }
   ]
 }

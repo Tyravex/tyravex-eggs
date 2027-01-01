@@ -2192,6 +2192,32 @@
             "stopCommand": "quit",
             "stopTimeoutSeconds": 90
           }
+        },
+        {
+          "const": {
+            "kind": "native-archive",
+            "game": "clusterio",
+            "artifact": {
+              "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+              "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+              "bytes": 32331820,
+              "format": "tar.xz",
+              "maxEntries": 8000,
+              "maxUnpackedBytes": 536870912
+            },
+            "supportArtifact": {
+              "url": "https://factorio.com/get-download/2.1.28/headless/linux64",
+              "sha256": "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb",
+              "bytes": 62999124,
+              "format": "tar.xz",
+              "maxEntries": 8000,
+              "maxUnpackedBytes": 536870912
+            },
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGTERM",
+            "stopTimeoutSeconds": 180
+          }
         }
       ]
     },
@@ -7414,6 +7440,134 @@
               "stopSignal": "SIGTERM",
               "stopCommand": "quit",
               "stopTimeoutSeconds": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.clusterio.standalone"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "profiles"
+          ]
+        },
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 34197
+                },
+                {
+                  "name": "web",
+                  "protocol": "tcp",
+                  "containerPort": 34198
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "clusterio-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "bin/clusterio",
+                "args": []
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "LAN_ONLY",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "SERVER_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "FACTORIO_USERNAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "FACTORIO_TOKEN",
+                "type": "secret",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "clusterio",
+              "artifact": {
+                "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+                "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+                "bytes": 32331820,
+                "format": "tar.xz",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 536870912
+              },
+              "supportArtifact": {
+                "url": "https://factorio.com/get-download/2.1.28/headless/linux64",
+                "sha256": "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb",
+                "bytes": 62999124,
+                "format": "tar.xz",
+                "maxEntries": 8000,
+                "maxUnpackedBytes": 536870912
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGTERM",
+              "stopTimeoutSeconds": 180
             }
           }
         }

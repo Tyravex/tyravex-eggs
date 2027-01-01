@@ -193,3 +193,5 @@ Eco **1.0.0** adds the native Linux dedicated server with owner SLG token authen
 Neverwinter Nights: Enhanced Edition **1.0.0** adds an official Linux dedicated environment, owner modules and acknowledged persistent checkpoints.
 
 Rust Egg **1.1.0** adds the **Staging** profile and its supplied banner, requiring panel **1.0.0-rc.62** / agent **0.5.0-rc.51**. Standard and Auto Wipe remain public; existing Egg 1.0.0 keeps its earlier RC.27/RC.16 minimum. Profile selection never changes or wipes an installed world.
+
+Clusterio Standalone **1.0.0** requires panel **1.0.0-rc.63** / agent **0.5.0-rc.52**. It owns one native controller, local host and pinned Factorio instance with scoped HTTPS access and persistent saves.
