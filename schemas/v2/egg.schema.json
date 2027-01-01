@@ -233,10 +233,46 @@
                 "neoforge",
                 "quilt",
                 "folia",
-                "canvas"
+                "canvas",
+                "arclight"
+              ]
+            },
+            "profiles": {
+              "const": [
+                "neoforge",
+                "fabric"
               ]
             }
-          }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "engine": {
+                    "const": "arclight"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "profiles": {
+                    "const": [
+                      "neoforge",
+                      "fabric"
+                    ]
+                  }
+                },
+                "required": [
+                  "profiles"
+                ]
+              },
+              "else": {
+                "properties": {
+                  "profiles": false
+                }
+              }
+            }
+          ]
         },
         {
           "type": "object",
@@ -6988,6 +7024,97 @@
               "engine": {
                 "const": "canvas"
               }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "metadata"
+        ],
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "const": "tyravex.minecraft.java.arclight"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "runtime": {
+            "const": {
+              "reference": "docker.io/library/eclipse-temurin@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d",
+              "workingDirectory": "/app"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "minecraft",
+                  "protocol": "tcp",
+                  "containerPort": 25565
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "minecraft-data",
+                  "containerPath": "/data"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "java",
+                "args": [
+                  "-jar",
+                  "/data/server.jar",
+                  "nogui"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": []
+          },
+          "provisioning": {
+            "const": {
+              "kind": "minecraft",
+              "engine": "arclight",
+              "versions": {
+                "channels": [
+                  "release"
+                ],
+                "allowlist": [
+                  "1.21.1"
+                ]
+              },
+              "profiles": [
+                "neoforge",
+                "fabric"
+              ]
             }
           }
         }

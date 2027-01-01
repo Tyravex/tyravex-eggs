@@ -648,6 +648,15 @@
       "category": "games",
       "path": "eggs-v2/games/minecraft-java-canvas/egg.json",
       "minPanelVersion": "1.0.0-rc.58"
+    },
+    {
+      "id": "tyravex.minecraft.java.arclight",
+      "name": "Minecraft Java - Arclight",
+      "description": "Reviewed Arclight 1.21.1 hybrid server with NeoForge and Fabric profiles, pinned stable builds, managed TCP and persistent worlds. Third-party mods/plugins require explicit hybrid compatibility; the failing Forge build is unavailable.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-arclight/egg.json",
+      "minPanelVersion": "1.0.0-rc.59"
     }
   ]
 }

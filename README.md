@@ -185,3 +185,5 @@ Holdfast: Nations At War **1.0.0** adds one native Linux Egg with Nations At War
 Satisfactory **1.0.0** adds a native Linux dedicated server with private initial ownership, verified local TLS, persistent world saves and assigned UDP/TCP ports.
 
 Minecraft Java - CanvasMC uses a separately reviewed Java-25 engine contract; see [requirements and limits](eggs-v2/games/minecraft-java-canvas/README.md).
+
+Minecraft Java - Arclight offers the tested NeoForge/Fabric variants as profiles in one Egg; see [requirements and compatibility](eggs-v2/games/minecraft-java-arclight/README.md).
