@@ -1,10 +1,10 @@
-# Rust — Standard and Auto Wipe
+# Rust — Standard, Auto Wipe and Staging
 
-Minimum Tyravex Panel: **1.0.0-rc.27**. Requires agent **0.5.0-rc.16**
+Minimum Tyravex Panel: **1.0.0-rc.62**. Requires agent **0.5.0-rc.51**
 advertising `service.steamcmd.rust.v1` and its matching workspace helper.
 
-One original Tyravex Egg owns two profiles of the same official Linux amd64
-dedicated server (Steam App 258550, anonymous public branch). Standard is the
+One original Tyravex Egg owns three profiles of the same official Linux amd64
+dedicated server (Steam App 258550, anonymous public or staging branch). Standard is the
 default. Auto Wipe only makes reviewed schedule actions available: selecting
 or installing the profile never creates a schedule or deletes a world.
 The supplied Auto Wipe banner belongs only to that profile. Standard uses the
@@ -64,3 +64,25 @@ Official references:
 - https://wiki.facepunch.com/rust/Creating-a-server
 - https://wiki.facepunch.com/rust/server-wipe-timer
 - https://wiki.facepunch.com/rust/rust-companion-server
+
+## Separate Staging installation
+
+Egg 1.1.0 adds Staging as a profile of this same Egg, with its own supplied banner.
+It requires the agent capability service.steamcmd.rust.staging.v1. Standard and
+Auto Wipe explicitly install the public branch; Staging explicitly installs staging.
+No arbitrary beta name, install command or owner-supplied Steam credential is accepted.
+Existing Egg 1.0.0 definitions remain valid and keep their original two profiles.
+
+Choose a separate test service before installation. Profile selection does not
+switch an installed branch, reinstall, update at startup, wipe a world or create a
+schedule. A protected installation receipt prevents starting a selected profile
+against another installed branch. Existing stable services without this receipt
+remain compatible. Staging requires the receipt from a successful new installation.
+Do not downgrade or reuse a production world on staging without a verified backup
+and an explicit, reviewed migration. Staging never enables Auto Wipe schedules.
+
+Validation uses an isolated native Steam installation, two saved-world starts/stops,
+private WebRCON, assigned-port repair, persistent owner files and refusal of scheduled
+wipe. This is not a player-load, public-routing, mod or cross-branch world test.
+
+Final Rust Staging acceptance: native build 27807961, complete matching Steam BetaKey/installation receipt, two real-manager saved-world cycles in 64.41 seconds, private console, managed UDP, owner files and refused automatic wipe. Minimum available Windows RAM: 29059846144 bytes. Ten selected Linux boundary tests, 513 backend suites / 4102 tests, 337 frontend files / 1619 tests, 39 public-type tests and 70 isolated PostgreSQL/Redis suites / 375 tests passed. No live panel, agent or existing service was changed. Player joins, public routing, load and production-world conversion remain deployment-specific.

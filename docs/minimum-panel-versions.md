@@ -151,3 +151,5 @@ First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.nat
 - `tyravex.eco.vanilla` **1.0.0** requires panel **1.0.0-rc.60** and agent **0.5.0-rc.49**.
 
 - `tyravex.neverwinter.nights.enhanced` **1.0.0** requires panel **1.0.0-rc.61** and agent **0.5.0-rc.50**.
+
+Rust Egg **1.1.0** adds the **Staging** profile and its supplied banner, requiring panel **1.0.0-rc.62** / agent **0.5.0-rc.51**. Standard and Auto Wipe remain public; existing Egg 1.0.0 keeps its earlier RC.27/RC.16 minimum. Profile selection never changes or wipes an installed world.

@@ -4,9 +4,9 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {validateEggV2} from '../../../../src/core/validation/egg-v2.mjs';
 const egg=JSON.parse(await readFile(new URL('../../../../eggs-v2/games/rust/egg.json',import.meta.url)));
-test('one Rust Egg owns two profiles and only game/query public ports',()=>{
+test('one Rust Egg owns reviewed public and staging profiles and only game/query public ports',()=>{
  assert.equal(validateEggV2(egg).valid,true);assert.equal(egg.provisioning.appId,258550);
- assert.deepEqual(egg.profiles.map(p=>p.id),['standard','auto-wipe']);
+ assert.deepEqual(egg.profiles.map(p=>p.id),['standard','auto-wipe','staging']);
  assert.deepEqual(egg.network.ports.map(p=>[p.name,p.protocol]),[['game','udp'],['query','udp']]);
  assert.equal(egg.profiles[1].automation,'rust-wipe');assert.equal(egg.profiles[1].enabled,undefined);
  assert.ok(!JSON.stringify(egg).includes('rcon.password'));
