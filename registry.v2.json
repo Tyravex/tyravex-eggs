@@ -549,6 +549,15 @@
       "category": "games",
       "path": "eggs-v2/games/jc3mp/egg.json",
       "minPanelVersion": "1.0.0-rc.46"
+    },
+    {
+      "id": "tyravex.lac.online",
+      "name": "Los Angeles Crimes Online",
+      "description": "Official native Linux LAC 2.0.1 server. Eight reviewed stock maps, authoritative UDP allocation, persistent private operator and roleplay credentials, headless startup and native graceful shutdown. No public listing by default.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/lac-online/egg.json",
+      "minPanelVersion": "1.0.0-rc.47"
     }
   ]
 }

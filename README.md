@@ -163,3 +163,5 @@ OpenRCT2 **1.0.0** adds a reviewed native headless park server with saved-park r
 ClassiCube / MCGalaxy **1.0.0** adds a reviewed .NET10 SQLite server with authenticated identities, native console and saved maps.
 
 Just Cause 3 Multiplayer **1.0.0** adds a native Linux server with managed UDP/HTTP ports, private configuration and supervised native console.
+
+Los Angeles Crimes Online **1.0.0** adds one native Linux server Egg with eight stock maps, private configuration, assigned UDP and two unchanged banner choices.
