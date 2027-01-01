@@ -181,3 +181,5 @@ Plains of Pain **1.0.0** adds a native Linux Egg with retained world selection, 
 Rising World Unity **1.0.0** adds a native Linux PvE/PvP Egg with retained SQLite worlds, private properties and allocated UDP/TCP/HTTP ports.
 
 Holdfast: Nations At War **1.0.0** adds one native Linux Egg with Nations At War / Frontlines profiles, two assigned UDP ports and private retained rotations.
+
+Satisfactory **1.0.0** adds a native Linux dedicated server with private initial ownership, verified local TLS, persistent world saves and assigned UDP/TCP ports.

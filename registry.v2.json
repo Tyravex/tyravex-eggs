@@ -630,6 +630,15 @@
       "description": "Native Linux Holdfast with Nations At War and Frontlines profiles, private owner rotations and assigned game/query UDP ports.",
       "path": "eggs-v2/games/holdfast-naw/egg.json",
       "minPanelVersion": "1.0.0-rc.56"
+    },
+    {
+      "id": "tyravex.satisfactory.vanilla",
+      "name": "Satisfactory",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Native Linux Satisfactory with private first-boot ownership, verified local TLS control, persistent worlds and assigned UDP/TCP ports.",
+      "path": "eggs-v2/games/satisfactory/egg.json",
+      "minPanelVersion": "1.0.0-rc.57"
     }
   ]
 }

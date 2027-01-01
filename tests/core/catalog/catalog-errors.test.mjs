@@ -112,6 +112,8 @@ const files = [
     'eggs-v2/games/humanitz/egg.json',
     'eggs-v2/games/rising-world-unity/egg.json',
     'eggs-v2/games/holdfast-naw/egg.json',
+    'eggs-v2/games/satisfactory/egg.json',
+    'artwork/satisfactory/banner.png',
     'artwork/holdfast-naw/banner.png',
     'artwork/rising-world-unity/banner.png',
     'eggs-v2/games/plains-of-pain/egg.json',

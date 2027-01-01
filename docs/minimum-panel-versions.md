@@ -141,3 +141,5 @@ First support requires panel `1.0.0-rc.37`, agent `0.5.0-rc.26` and `service.nat
 - `tyravex.risingworld.unity.vanilla` **1.0.0** requires panel **1.0.0-rc.55** and agent **0.5.0-rc.44**.
 
 - `tyravex.holdfast.vanilla` **1.0.0** requires panel **1.0.0-rc.56** and agent **0.5.0-rc.45**.
+
+- `tyravex.satisfactory.vanilla` **1.0.0** requires panel **1.0.0-rc.57** and agent **0.5.0-rc.46**.
