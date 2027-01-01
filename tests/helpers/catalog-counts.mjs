@@ -1,2 +1,2 @@
-export const V2_EGG_COUNT = 69;
-export const TOTAL_EGG_COUNT = 75;
+export const V2_EGG_COUNT = 70;
+export const TOTAL_EGG_COUNT = 76;

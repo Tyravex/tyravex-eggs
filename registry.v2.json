@@ -621,6 +621,15 @@
       "description": "Native Linux Rising World Unity with private PvE/PvP settings, retained SQLite worlds and allocated game/query ports.",
       "path": "eggs-v2/games/rising-world-unity/egg.json",
       "minPanelVersion": "1.0.0-rc.55"
+    },
+    {
+      "id": "tyravex.holdfast.vanilla",
+      "name": "Holdfast: Nations At War",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Native Linux Holdfast with Nations At War and Frontlines profiles, private owner rotations and assigned game/query UDP ports.",
+      "path": "eggs-v2/games/holdfast-naw/egg.json",
+      "minPanelVersion": "1.0.0-rc.56"
     }
   ]
 }

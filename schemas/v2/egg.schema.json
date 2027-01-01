@@ -2095,25 +2095,54 @@
             "stopSignal": "SIGTERM",
             "stopTimeoutSeconds": 60
           }
+        },
+        {
+          "const": {
+            "kind": "steamcmd",
+            "game": "holdfast-naw",
+            "appId": 1424230,
+            "login": "anonymous",
+            "branch": "public",
+            "platform": "linux",
+            "architecture": "amd64",
+            "stopSignal": "SIGINT",
+            "stopTimeoutSeconds": 60
+          }
         }
       ]
     },
     "profiles": {
-      "const": [
+      "oneOf": [
         {
-          "id": "standard",
-          "name": "Standard"
+          "const": [
+            {
+              "id": "standard",
+              "name": "Standard"
+            },
+            {
+              "id": "auto-wipe",
+              "name": "Auto Wipe",
+              "automation": "rust-wipe",
+              "artwork": {
+                "banner": {
+                  "path": "artwork/rust/auto-wipe.png",
+                  "sha256": "e9367e7f5d86ddfb45db764e005cda30077ec1a4d4ff014bf58f62a951eb8add"
+                }
+              }
+            }
+          ]
         },
         {
-          "id": "auto-wipe",
-          "name": "Auto Wipe",
-          "automation": "rust-wipe",
-          "artwork": {
-            "banner": {
-              "path": "artwork/rust/auto-wipe.png",
-              "sha256": "e9367e7f5d86ddfb45db764e005cda30077ec1a4d4ff014bf58f62a951eb8add"
+          "const": [
+            {
+              "id": "nations",
+              "name": "Nations At War"
+            },
+            {
+              "id": "frontlines",
+              "name": "Frontlines"
             }
-          }
+          ]
         }
       ]
     }
@@ -2257,7 +2286,14 @@
         "executable": {
           "type": "string",
           "minLength": 1,
-          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[a-zA-Z0-9_./-]+$"
+          "anyOf": [
+            {
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[a-zA-Z0-9_./-]+$"
+            },
+            {
+              "const": "Holdfast NaW"
+            }
+          ]
         },
         "args": {
           "type": "array",
@@ -3448,7 +3484,10 @@
           "metadata": {
             "properties": {
               "id": {
-                "const": "tyravex.rust.vanilla"
+                "enum": [
+                  "tyravex.rust.vanilla",
+                  "tyravex.holdfast.vanilla"
+                ]
               }
             },
             "type": "object"
@@ -6533,6 +6572,195 @@
               "stopSignal": "SIGTERM",
               "stopTimeoutSeconds": 60
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.rust.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "profiles"
+        ],
+        "properties": {
+          "profiles": {
+            "const": [
+              {
+                "id": "standard",
+                "name": "Standard"
+              },
+              {
+                "id": "auto-wipe",
+                "name": "Auto Wipe",
+                "automation": "rust-wipe",
+                "artwork": {
+                  "banner": {
+                    "path": "artwork/rust/auto-wipe.png",
+                    "sha256": "e9367e7f5d86ddfb45db764e005cda30077ec1a4d4ff014bf58f62a951eb8add"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.holdfast.vanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "profiles"
+        ],
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 20100
+                },
+                {
+                  "name": "query",
+                  "protocol": "udp",
+                  "containerPort": 20101
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "holdfast-naw-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "Holdfast NaW",
+                "args": [
+                  "-startserver",
+                  "-batchmode",
+                  "-nographics",
+                  "--serverheadless",
+                  "-serverConfigFilePath",
+                  "configs/tyravex-{{profile:id}}.txt",
+                  "-logFile",
+                  "-",
+                  "-p",
+                  "{{port:game}}",
+                  "-framerate",
+                  "60",
+                  "-job-worker-count",
+                  "1",
+                  "-bannedPlayersFilePath",
+                  "state/bannedplayers.txt",
+                  "-mutedChatPlayersFilePath",
+                  "state/mutedchat.txt",
+                  "-mutedVoipPlayersFilePath",
+                  "state/mutedvoip.txt",
+                  "-micSpammersPlayersFilePath",
+                  "state/micspammers.txt",
+                  "-adminCommandsLogFilePath",
+                  "logs/admin.log",
+                  "-playersLogFilePath",
+                  "logs/players.log",
+                  "-logArchivesDirectory",
+                  "logs_archive"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "JOIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "ADMIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              },
+              {
+                "name": "SERVER_REGION",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "holdfast-naw",
+              "appId": 1424230,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60
+            }
+          },
+          "profiles": {
+            "const": [
+              {
+                "id": "nations",
+                "name": "Nations At War"
+              },
+              {
+                "id": "frontlines",
+                "name": "Frontlines"
+              }
+            ]
           }
         }
       }
