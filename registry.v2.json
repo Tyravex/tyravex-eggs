@@ -720,6 +720,15 @@
       "description": "Pinned native Linux Soldat Steam dedicated server 2.8.2 for client 1.7.1.1. One Egg exposes seven game modes, managed gameplay/admin/file ports and graceful signal shutdown. Console output is read-only.",
       "path": "eggs-v2/games/soldat/egg.json",
       "minPanelVersion": "1.0.0-rc.68"
+    },
+    {
+      "id": "tyravex.srb2.server",
+      "name": "Sonic Robo Blast 2",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Native Linux SRB2 dedicated source build with retained original licenses, non-music assets, managed UDP, console input and graceful shutdown.",
+      "path": "eggs-v2/games/srb2/egg.json",
+      "minPanelVersion": "1.0.0-rc.69"
     }
   ]
 }
