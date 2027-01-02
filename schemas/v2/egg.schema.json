@@ -2257,6 +2257,26 @@
             "stopSignal": "SIGINT",
             "stopTimeoutSeconds": 60
           }
+        },
+        {
+          "const": {
+            "kind": "native-archive",
+            "game": "nzp",
+            "artifact": {
+              "url": "https://github.com/nzp-team/quakec/releases/download/bleeding-edge/standard-nzp-qc.zip",
+              "sha256": "2213c6fcee888371087d5fae430d27c0f1943036024117659fc5b4d9492fbc52",
+              "bytes": 386949,
+              "format": "zip",
+              "maxEntries": 1,
+              "maxUnpackedBytes": 2097152
+            },
+            "platform": "linux",
+            "architecture": "amd64",
+            "consoleInput": true,
+            "stopSignal": "SIGTERM",
+            "stopCommand": "quit",
+            "stopTimeoutSeconds": 45
+          }
         }
       ]
     },
@@ -7994,6 +8014,113 @@
               "stopSignal": "SIGINT",
               "stopTimeoutSeconds": 120,
               "stopCommand": "quit"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.nzp.server"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "profiles"
+          ]
+        },
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 27500
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "nzp-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "bin/nzp",
+                "args": []
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAP_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "SKILL",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "nzp",
+              "artifact": {
+                "url": "https://github.com/nzp-team/quakec/releases/download/bleeding-edge/standard-nzp-qc.zip",
+                "sha256": "2213c6fcee888371087d5fae430d27c0f1943036024117659fc5b4d9492fbc52",
+                "bytes": 386949,
+                "format": "zip",
+                "maxEntries": 1,
+                "maxUnpackedBytes": 2097152
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "consoleInput": true,
+              "stopSignal": "SIGTERM",
+              "stopCommand": "quit",
+              "stopTimeoutSeconds": 45
             }
           }
         }

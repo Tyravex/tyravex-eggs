@@ -201,3 +201,5 @@ DarkMultiPlayer **1.0.0** requires panel **1.0.0-rc.64** / agent **0.5.0-rc.53**
 AssettoServer **1.0.0** requires panel **1.0.0-rc.65** / agent **0.5.0-rc.54**. One pinned native Linux source runtime supports Freeroam/AI, managed TCP/UDP/HTTP, preserved Steam verification and legal owner-provided content.
 
 CS 1.6 Egg **1.1.0** adds a fresh-installation **ReHLDS + ReGameDLL** profile without duplicating Vanilla. It requires panel **1.0.0-rc.66** / agent **0.5.0-rc.55**; original 1.0.0 Vanilla remains historically available from panel RC.14.
+
+Nazi Zombies: Portable **1.0.0** requires panel **1.0.0-rc.67** / agent **0.5.0-rc.56**. Its reviewed native Vril runtime pins corrected cJSON, bounded console I/O and an NDU starter map; no audio or client download pack is fetched.

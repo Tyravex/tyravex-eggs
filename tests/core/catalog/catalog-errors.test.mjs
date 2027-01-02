@@ -121,6 +121,8 @@ const files = [
     'eggs-v2/games/eco/egg.json',
     'eggs-v2/games/clusterio/egg.json',
     'eggs-v2/games/dmp/egg.json',
+    'eggs-v2/games/nzp/egg.json',
+    'artwork/nzp/banner.png',
     'eggs-v2/games/assetto-server/egg.json',
     'artwork/assetto-server/banner.png',
     'artwork/assetto-server/alternate.png',
