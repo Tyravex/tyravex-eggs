@@ -738,6 +738,15 @@
       "category": "games",
       "path": "eggs-v2/games/minecraft-java-spongevanilla/egg.json",
       "minPanelVersion": "1.0.0-rc.70"
+    },
+    {
+      "id": "tyravex.minecraft.java.spongeforge",
+      "name": "Minecraft Java - SpongeForge",
+      "description": "Pinned SpongeForge API-22 release candidate with Forge 68.0.0, Java 25, managed TCP, persistent worlds and a private plain console. Third-party Forge mods and SpongeAPI plugins require owner compatibility checks; Bukkit plugins are unsupported.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-spongeforge/egg.json",
+      "minPanelVersion": "1.0.0-rc.71"
     }
   ]
 }

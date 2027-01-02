@@ -50,6 +50,8 @@ const files = [
     'artwork/minecraft/folia/banner.png',
     'eggs-v2/games/minecraft-java-canvas/egg.json',
     'eggs-v2/games/minecraft-java-spongevanilla/egg.json',
+    'eggs-v2/games/minecraft-java-spongeforge/egg.json',
+    'artwork/minecraft/spongeforge/banner.png',
     'artwork/minecraft/spongevanilla/banner.png',
     'eggs-v2/games/minecraft-java-arclight/egg.json',
     'artwork/minecraft/arclight/banner.png',
