@@ -207,4 +207,6 @@ Nazi Zombies: Portable **1.0.0** requires panel **1.0.0-rc.67** / agent **0.5.0-
 Soldat **1.0.0** requires panel **1.0.0-rc.68** / agent **0.5.0-rc.57**. Seven modes share one reviewed native Linux Steam server with managed UDP/TCP allocation and output-only console.
 
 SpongeVanilla **1.0.0** requires panel **1.0.0-rc.70** / agent **0.5.0-rc.60**. Its accepted Java-25 API-22 release candidate has managed TCP, persistent worlds and a fixed plain console; see [requirements and limits](eggs-v2/games/minecraft-java-spongevanilla/README.md).
-SpongeForge **1.0.0** requires panel **1.0.0-rc.70** / agent **0.5.0-rc.60**. Its accepted Java-25 API-22 release candidate has managed TCP, persistent worlds and a fixed plain console; see [requirements and limits](eggs-v2/games/minecraft-java-spongeforge/README.md).
+SpongeForge **1.0.0** requires panel **1.0.0-rc.71** / agent **0.5.0-rc.61**. Its accepted Java-25 API-22 release candidate has managed TCP, persistent worlds and a fixed plain console; see [requirements and limits](eggs-v2/games/minecraft-java-spongeforge/README.md).
+
+Sven Co-op **1.0.0** requires panel **1.0.0-rc.72** / agent **0.5.0-rc.62**. Its pinned native Linux server uses managed UDP, Steam/VAC authentication, private terminal commands and retained owner configuration; see [requirements and limits](eggs-v2/games/svencoop/README.md).

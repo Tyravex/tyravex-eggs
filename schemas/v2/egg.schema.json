@@ -2319,6 +2319,58 @@
             "stopCommand": "quit",
             "stopTimeoutSeconds": 45
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "game",
+            "appId",
+            "login",
+            "branch",
+            "platform",
+            "architecture",
+            "stopSignal",
+            "stopTimeoutSeconds",
+            "stopCommand",
+            "terminal"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steamcmd"
+            },
+            "game": {
+              "const": "svencoop"
+            },
+            "appId": {
+              "const": 276060
+            },
+            "login": {
+              "const": "anonymous"
+            },
+            "branch": {
+              "const": "public"
+            },
+            "platform": {
+              "const": "linux"
+            },
+            "architecture": {
+              "const": "amd64"
+            },
+            "stopSignal": {
+              "const": "SIGINT"
+            },
+            "stopTimeoutSeconds": {
+              "const": 60
+            },
+            "stopCommand": {
+              "const": "quit"
+            },
+            "terminal": {
+              "const": true
+            }
+          }
         }
       ]
     },
@@ -8579,6 +8631,107 @@
                   "26.4.1"
                 ]
               }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.svencoop.server"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 27015
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "svencoop-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "svends_i686",
+                "args": [
+                  "-console",
+                  "-game",
+                  "svencoop",
+                  "-strictportbind",
+                  "-ip",
+                  "0.0.0.0",
+                  "-port",
+                  "{{port:game}}",
+                  "+maxplayers",
+                  "{{env:MAX_PLAYERS}}",
+                  "+map",
+                  "stadium4",
+                  "+log",
+                  "on",
+                  "+sv_allowdownload",
+                  "0",
+                  "+sv_allowupload",
+                  "0"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "steamcmd",
+              "game": "svencoop",
+              "appId": 276060,
+              "login": "anonymous",
+              "branch": "public",
+              "platform": "linux",
+              "architecture": "amd64",
+              "stopSignal": "SIGINT",
+              "stopTimeoutSeconds": 60,
+              "stopCommand": "quit",
+              "terminal": true
             }
           }
         }

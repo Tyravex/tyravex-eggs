@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "metadata": {
+    "id": "tyravex.svencoop.server",
+    "name": "Sven Co-op",
+    "description": "Pinned native Linux Sven Co-op 5.26 server with maintained system cURL, assigned UDP, private console and persistent owner configuration. Audio is excluded from installation; players require the official game. Steam authentication and VAC remain enabled.",
+    "version": "1.0.0",
+    "category": "games"
+  },
+  "runtime": {
+    "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+    "workingDirectory": "/app"
+  },
+  "source": {
+    "kind": "none"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "protocol": "udp",
+        "containerPort": 27015
+      }
+    ]
+  },
+  "storage": {
+    "mounts": [
+      {
+        "name": "svencoop-data",
+        "containerPath": "/app"
+      }
+    ]
+  },
+  "lifecycle": {
+    "start": {
+      "executable": "svends_i686",
+      "args": [
+        "-console",
+        "-game",
+        "svencoop",
+        "-strictportbind",
+        "-ip",
+        "0.0.0.0",
+        "-port",
+        "{{port:game}}",
+        "+maxplayers",
+        "{{env:MAX_PLAYERS}}",
+        "+map",
+        "stadium4",
+        "+log",
+        "on",
+        "+sv_allowdownload",
+        "0",
+        "+sv_allowupload",
+        "0"
+      ]
+    }
+  },
+  "variables": [
+    {
+      "name": "MAX_PLAYERS",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "artwork": {
+    "banner": {
+      "path": "artwork/svencoop/banner.png",
+      "sha256": "dfcc18c90b70a8640aa7a1f0eb9e1fca9fe8189869e0eabc17945b51702262c5"
+    }
+  },
+  "provisioning": {
+    "kind": "steamcmd",
+    "game": "svencoop",
+    "appId": 276060,
+    "login": "anonymous",
+    "branch": "public",
+    "platform": "linux",
+    "architecture": "amd64",
+    "stopSignal": "SIGINT",
+    "stopTimeoutSeconds": 60,
+    "stopCommand": "quit",
+    "terminal": true
+  }
+}
