@@ -499,7 +499,7 @@
     {
       "id": "tyravex.insurgency.sandstorm",
       "name": "Insurgency: Sandstorm",
-      "description": "Official native Linux Insurgency: Sandstorm stock Farmhouse Checkpoint Security server. Authoritative adjacent UDP game/query ports, 1–8 human slots, private bounded owner configuration and verified signal shutdown. Voice and RCON disabled in this initial profile.",
+      "description": "Official native Linux Insurgency: Sandstorm stock Farmhouse Checkpoint Security server. Authoritative adjacent UDP game/query ports, 1\u20138 human slots, private bounded owner configuration and verified signal shutdown. Voice and RCON disabled in this initial profile.",
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/insurgency-sandstorm/egg.json",
@@ -508,7 +508,7 @@
     {
       "id": "tyravex.operationharshdoorstop.vanilla",
       "name": "Operation: Harsh Doorstop",
-      "description": "Official native Linux Operation: Harsh Doorstop dedicated server. Reviewed native Steam transport, stock AAS Test Map, 1–8 slots, authoritative adjacent UDP gameplay/query ports and verified native SIGTERM shutdown. Output-only console; remote RCON and Workshop automation are not enabled by this profile.",
+      "description": "Official native Linux Operation: Harsh Doorstop dedicated server. Reviewed native Steam transport, stock AAS Test Map, 1\u20138 slots, authoritative adjacent UDP gameplay/query ports and verified native SIGTERM shutdown. Output-only console; remote RCON and Workshop automation are not enabled by this profile.",
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/operation-harsh-doorstop/egg.json",
@@ -756,6 +756,15 @@
       "category": "games",
       "path": "eggs-v2/games/svencoop/egg.json",
       "minPanelVersion": "1.0.0-rc.72"
+    },
+    {
+      "id": "tyravex.supertuxkart.server",
+      "name": "SuperTuxKart",
+      "description": "Pinned SuperTuxKart 1.5 Linux dedicated source build with paired UDP allocations, optional private joining password, application console and normal quit. Direct-IP mode; no music is installed.",
+      "category": "games",
+      "version": "1.0.0",
+      "path": "eggs-v2/games/supertuxkart/egg.json",
+      "minPanelVersion": "1.0.0-rc.74"
     }
   ]
 }
