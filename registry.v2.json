@@ -765,6 +765,15 @@
       "version": "1.0.0",
       "path": "eggs-v2/games/supertuxkart/egg.json",
       "minPanelVersion": "1.0.0-rc.74"
+    },
+    {
+      "id": "tyravex.teeworlds.server",
+      "name": "Teeworlds",
+      "description": "Pinned Teeworlds 0.7.5 Linux dedicated source build with managed UDP, stock game modes, two reviewed maps and a private application console. No client or audio payload.",
+      "category": "games",
+      "version": "1.0.0",
+      "path": "eggs-v2/games/teeworlds/egg.json",
+      "minPanelVersion": "1.0.0-rc.75"
     }
   ]
 }

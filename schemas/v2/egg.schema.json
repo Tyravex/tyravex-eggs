@@ -2399,6 +2399,26 @@
             "stopCommand": "quit",
             "stopTimeoutSeconds": 45
           }
+        },
+        {
+          "const": {
+            "kind": "native-archive",
+            "game": "teeworlds",
+            "artifact": {
+              "url": "https://github.com/Tyravex/tyravex-eggs/releases/download/tyravex.teeworlds.server-v1.0.0/teeworlds-0.7.5-server-source.zip",
+              "format": "zip",
+              "bytes": 919346,
+              "sha256": "585f5888faad7f38290008e5ce487f970787b94ac417afa39f1de5ae9ffcddb9",
+              "maxEntries": 362,
+              "maxUnpackedBytes": 3220739
+            },
+            "platform": "linux",
+            "architecture": "amd64",
+            "consoleInput": true,
+            "stopSignal": "SIGTERM",
+            "stopCommand": "shutdown",
+            "stopTimeoutSeconds": 45
+          }
         }
       ]
     },
@@ -8884,6 +8904,118 @@
               "consoleInput": true,
               "stopSignal": "SIGTERM",
               "stopCommand": "quit",
+              "stopTimeoutSeconds": 45
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "tyravex.teeworlds.server"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "profiles"
+          ]
+        },
+        "properties": {
+          "runtime": {
+            "const": {
+              "reference": "docker.io/steamcmd/steamcmd@sha256:a42d62fd3bf4f0a70d4d83c16dfd03a080a50ab02dab91cf2e32e6084e14a509",
+              "workingDirectory": "/app"
+            }
+          },
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "game",
+                  "protocol": "udp",
+                  "containerPort": 8303
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "teeworlds-data",
+                  "containerPath": "/app"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "bin/teeworlds_srv",
+                "args": []
+              }
+            }
+          },
+          "variables": {
+            "const": [
+              {
+                "name": "SERVER_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAX_PLAYERS",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "GAME_MODE",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "MAP_NAME",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "JOIN_PASSWORD",
+                "type": "secret",
+                "required": false
+              }
+            ]
+          },
+          "provisioning": {
+            "const": {
+              "kind": "native-archive",
+              "game": "teeworlds",
+              "artifact": {
+                "url": "https://github.com/Tyravex/tyravex-eggs/releases/download/tyravex.teeworlds.server-v1.0.0/teeworlds-0.7.5-server-source.zip",
+                "format": "zip",
+                "bytes": 919346,
+                "sha256": "585f5888faad7f38290008e5ce487f970787b94ac417afa39f1de5ae9ffcddb9",
+                "maxEntries": 362,
+                "maxUnpackedBytes": 3220739
+              },
+              "platform": "linux",
+              "architecture": "amd64",
+              "consoleInput": true,
+              "stopSignal": "SIGTERM",
+              "stopCommand": "shutdown",
               "stopTimeoutSeconds": 45
             }
           }

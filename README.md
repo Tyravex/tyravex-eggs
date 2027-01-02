@@ -212,3 +212,5 @@ SpongeForge **1.0.0** requires panel **1.0.0-rc.71** / agent **0.5.0-rc.61**. It
 Sven Co-op **1.0.0** requires panel **1.0.0-rc.72** / agent **0.5.0-rc.62**. Its pinned native Linux server uses managed UDP, Steam/VAC authentication, private terminal commands and retained owner configuration; see [requirements and limits](eggs-v2/games/svencoop/README.md).
 
 SuperTuxKart **1.0.0** requires panel **1.0.0-rc.74** / agent **0.5.0-rc.63**. One pinned native headless engine provides race modes, paired UDP and private console; see [requirements, source/data provenance and acceptance limits](eggs-v2/games/supertuxkart/README.md).
+
+Teeworlds **1.0.0** requires panel **1.0.0-rc.75** / agent **0.5.0-rc.64**. One native engine offers stock modes, two verified maps, managed UDP and private console; read [requirements and upstream security limits](eggs-v2/games/teeworlds/README.md).

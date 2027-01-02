@@ -132,6 +132,8 @@ const files = [
     'eggs-v2/games/srb2/egg.json',
     'eggs-v2/games/svencoop/egg.json',
     'eggs-v2/games/supertuxkart/egg.json',
+    'eggs-v2/games/teeworlds/egg.json',
+    'artwork/teeworlds/banner.png',
     'artwork/supertuxkart/banner.png',
     'artwork/svencoop/banner.png',
     'artwork/srb2/banner.png',
