@@ -711,6 +711,15 @@
       "description": "Reviewed native Linux Vril source build for NZ:P with a NDU starter map, managed UDP, bounded console input and graceful shutdown. No audio/client pack is downloaded; matching native clients are required.",
       "path": "eggs-v2/games/nzp/egg.json",
       "minPanelVersion": "1.0.0-rc.67"
+    },
+    {
+      "id": "tyravex.soldat.server",
+      "name": "Soldat",
+      "version": "1.0.0",
+      "category": "games",
+      "description": "Pinned native Linux Soldat Steam dedicated server 2.8.2 for client 1.7.1.1. One Egg exposes seven game modes, managed gameplay/admin/file ports and graceful signal shutdown. Console output is read-only.",
+      "path": "eggs-v2/games/soldat/egg.json",
+      "minPanelVersion": "1.0.0-rc.68"
     }
   ]
 }
