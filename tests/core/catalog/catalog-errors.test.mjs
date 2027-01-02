@@ -63,6 +63,8 @@ const files = [
     'artwork/minecraft/fabric/banner.png',
     'artwork/minecraft/neoforge/banner.png',
     'artwork/minecraft/paper/banner.png',
+    'artwork/minecraft/spigot/banner-1.png',
+    'artwork/minecraft/spigot/banner-2.png',
     'artwork/minecraft/purpur/banner.png',
     'eggs-v2/games/valheim-vanilla/egg.json',
     'artwork/valheim/banner.png',

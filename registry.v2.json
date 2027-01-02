@@ -32,7 +32,7 @@
       "id": "tyravex.minecraft.java.spigot",
       "name": "Minecraft Java - Spigot",
       "description": "Minecraft Java Spigot server compiled from official BuildTools. Select the game version before installation.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "games",
       "path": "eggs-v2/games/minecraft-java-spigot/egg.json",
       "minPanelVersion": "1.0.0-rc.8"

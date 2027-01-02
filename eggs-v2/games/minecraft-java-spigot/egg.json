@@ -4,7 +4,7 @@
     "id": "tyravex.minecraft.java.spigot",
     "name": "Minecraft Java - Spigot",
     "description": "Minecraft Java Spigot server compiled from official BuildTools. Select the game version before installation.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "games"
   },
   "runtime": {
@@ -44,8 +44,8 @@
   "variables": [],
   "artwork": {
     "banner": {
-      "path": "artwork/minecraft/vanilla/banner.png",
-      "sha256": "e9276ba9757d84122b960cc14869f0fda8cf42bbfcf1d8f40ef210534076326b"
+      "path": "artwork/minecraft/spigot/banner-1.png",
+      "sha256": "abe9f7c78612f9fd1fe4c65bed07b9a1f703a8a5c8d58cef47e820554dac8234"
     },
     "icon": {
       "path": "artwork/minecraft/icons/01_blok_trawy_klasyczny.png",
@@ -210,6 +210,24 @@
         "image": {
           "path": "artwork/minecraft/icons/21_magiczny_beacon.png",
           "sha256": "7676b3c4b5a814dbacaa9a3c4b7c8e0e469bed4ec4d8af43978a050eedf3139f"
+        }
+      }
+    ],
+    "banners": [
+      {
+        "id": "spigot-1",
+        "name": "Spigot 1",
+        "image": {
+          "path": "artwork/minecraft/spigot/banner-1.png",
+          "sha256": "abe9f7c78612f9fd1fe4c65bed07b9a1f703a8a5c8d58cef47e820554dac8234"
+        }
+      },
+      {
+        "id": "spigot-2",
+        "name": "Spigot 2",
+        "image": {
+          "path": "artwork/minecraft/spigot/banner-2.png",
+          "sha256": "f208f72233153d907fa57fad05ca0899da2ae7eaa5ff4805060ac1b801218d72"
         }
       }
     ]
