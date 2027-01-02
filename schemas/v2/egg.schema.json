@@ -234,7 +234,8 @@
                 "quilt",
                 "folia",
                 "canvas",
-                "arclight"
+                "arclight",
+                "spongevanilla"
               ]
             },
             "profiles": {
@@ -8403,6 +8404,93 @@
               "stopSignal": "SIGTERM",
               "stopCommand": "quit",
               "stopTimeoutSeconds": 45
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "metadata"
+        ],
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "const": "tyravex.minecraft.java.spongevanilla"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "const": {
+              "kind": "none"
+            }
+          },
+          "runtime": {
+            "const": {
+              "reference": "docker.io/library/eclipse-temurin@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a",
+              "workingDirectory": "/app"
+            }
+          },
+          "network": {
+            "const": {
+              "ports": [
+                {
+                  "name": "minecraft",
+                  "protocol": "tcp",
+                  "containerPort": 25565
+                }
+              ]
+            }
+          },
+          "storage": {
+            "const": {
+              "mounts": [
+                {
+                  "name": "minecraft-data",
+                  "containerPath": "/data"
+                }
+              ]
+            }
+          },
+          "lifecycle": {
+            "const": {
+              "start": {
+                "executable": "java",
+                "args": [
+                  "-jar",
+                  "/data/server.jar",
+                  "nogui"
+                ]
+              }
+            }
+          },
+          "variables": {
+            "const": []
+          },
+          "provisioning": {
+            "const": {
+              "kind": "minecraft",
+              "engine": "spongevanilla",
+              "versions": {
+                "channels": [
+                  "release"
+                ],
+                "allowlist": [
+                  "26.4.1"
+                ]
+              }
             }
           }
         }

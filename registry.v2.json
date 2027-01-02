@@ -499,7 +499,7 @@
     {
       "id": "tyravex.insurgency.sandstorm",
       "name": "Insurgency: Sandstorm",
-      "description": "Official native Linux Insurgency: Sandstorm stock Farmhouse Checkpoint Security server. Authoritative adjacent UDP game/query ports, 1–8 human slots, private bounded owner configuration and verified signal shutdown. Voice and RCON disabled in this initial profile.",
+      "description": "Official native Linux Insurgency: Sandstorm stock Farmhouse Checkpoint Security server. Authoritative adjacent UDP game/query ports, 1\u20138 human slots, private bounded owner configuration and verified signal shutdown. Voice and RCON disabled in this initial profile.",
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/insurgency-sandstorm/egg.json",
@@ -508,7 +508,7 @@
     {
       "id": "tyravex.operationharshdoorstop.vanilla",
       "name": "Operation: Harsh Doorstop",
-      "description": "Official native Linux Operation: Harsh Doorstop dedicated server. Reviewed native Steam transport, stock AAS Test Map, 1–8 slots, authoritative adjacent UDP gameplay/query ports and verified native SIGTERM shutdown. Output-only console; remote RCON and Workshop automation are not enabled by this profile.",
+      "description": "Official native Linux Operation: Harsh Doorstop dedicated server. Reviewed native Steam transport, stock AAS Test Map, 1\u20138 slots, authoritative adjacent UDP gameplay/query ports and verified native SIGTERM shutdown. Output-only console; remote RCON and Workshop automation are not enabled by this profile.",
       "version": "1.0.0",
       "category": "games",
       "path": "eggs-v2/games/operation-harsh-doorstop/egg.json",
@@ -729,6 +729,15 @@
       "description": "Native Linux SRB2 dedicated source build with retained original licenses, non-music assets, managed UDP, console input and graceful shutdown.",
       "path": "eggs-v2/games/srb2/egg.json",
       "minPanelVersion": "1.0.0-rc.69"
+    },
+    {
+      "id": "tyravex.minecraft.java.spongevanilla",
+      "name": "Minecraft Java - SpongeVanilla",
+      "description": "Pinned SpongeVanilla server with Java 25, managed TCP, persistent worlds and a plain private console. SpongeAPI plugins must be installed manually; Bukkit plugin compatibility is not implied. Initial support is limited to the accepted 26.4.1 / API 22 release candidate.",
+      "version": "1.0.0",
+      "category": "games",
+      "path": "eggs-v2/games/minecraft-java-spongevanilla/egg.json",
+      "minPanelVersion": "1.0.0-rc.70"
     }
   ]
 }
